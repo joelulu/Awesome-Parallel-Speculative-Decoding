@@ -562,5 +562,17 @@
     "sourceUrl": "https://arxiv.org/abs/2606.31315",
     "translatedAt": "2026-11-28",
     "kind": "translated-summary"
+  },
+  "papaspec": {
+    "text": "PaPaSpec 通过前缀和深度因果条件，把一个多层并行草稿模型与目标验证重叠运行。草稿层读取验证器已经产出的隐状态，并可在等待新层的过程中循环计算，提高接受长度而不增加草稿参数。单请求 H100 实验的七项平均相对 AR 加速在 3.44–5.98×，对 DFlash 提升 19–31%、对 D-PACE 提升 9–18%。并发 vLLM 变体以无锚点草稿和轻量修正降低缓存未命中的影响，负载较高时收益不稳定。",
+    "sourceUrl": "https://arxiv.org/abs/2611.37439",
+    "translatedAt": "2026-12-01",
+    "kind": "translated-summary"
+  },
+  "dice": {
+    "text": "DICE 把验证时的随机数提前生成，并将相同随机量交给草拟和验证。草稿器利用这些随机量和预测概率，在候选树扩展和跨轮预取中，将计算优先投入更可能被实际采样采用的路径，无需额外训练。论文报告在其候选树实验中最高比基线快 24.6%，并在高并发实验中以 DFlash 2 和 DSpark 作独立对照。该随机数信息在贪心设置下不带来相同收益。",
+    "sourceUrl": "https://arxiv.org/abs/2611.27891",
+    "translatedAt": "2026-12-01",
+    "kind": "translated-summary"
   }
 }

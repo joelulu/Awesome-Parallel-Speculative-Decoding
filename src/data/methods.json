@@ -2995,5 +2995,60 @@
     "importance": 3,
     "pinned": false,
     "updatedAt": "2026-11-28"
+  },
+  {
+    "id": "papaspec",
+    "name": "PaPaSpec",
+    "title": "Parallel-Parallel Speculative Decoding",
+    "date": "2026-11-27",
+    "category": "systems",
+    "tags": [
+      "DFlash",
+      "target latents",
+      "异步草拟",
+      "vLLM",
+      "layer looping"
+    ],
+    "summary": "在验证上一块时启动下一块草拟，逐层吸收刚计算出的 target latent。",
+    "problem": "DFlash 虽然一次前向并行生成整块，但下一块草拟要等验证完成才能读到新的多层 target latent，草拟延迟仍在关键路径。",
+    "solution": "通过前缀与深度因果约束，让草稿每层只读取当时可用的 target latent；等待期间循环中间层。并发 vLLM 变体用可训练占位符先起草，真实 bonus token 到来后以 Markov 头修正。",
+    "reason": "使用 DFlash 架构骨干并重做条件与调度。单请求 H100 七项平均较 DFlash 高 19–31%。vLLM 的 Gemma-4-26B-A4B-it 并发 16 较 D-PACE 高 1.7–2.7%，并发 32 低 1.5–2.3%（两档输入长度）。值得进入重叠草拟与验证路线，收益需按负载验证。",
+    "dateLabel": "2026-11-27",
+    "paperUrl": "https://arxiv.org/abs/2611.37439",
+    "sourceUrl": "https://arxiv.org/abs/2611.37439",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "pinned": false,
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "dice",
+    "name": "DICE",
+    "title": "Speculative Decoding Is Less Speculative Than You Think",
+    "date": "2026-11-20",
+    "category": "tree",
+    "tags": [
+      "候选树",
+      "随机采样",
+      "验证预算",
+      "异步预取"
+    ],
+    "summary": "预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。",
+    "problem": "固定候选预算通常依赖草稿概率，采样时却忽略已经可以事先确定的随机门槛，预算可能用在实际不会走到的路径。",
+    "solution": "预生成并在草拟与验证之间共享随机数，将随机门槛或 Gumbel 扰动与草稿预测结合，优先扩展更可能被本轮采用的节点，并用相同信号预判下轮预取。",
+    "reason": "图 4 在相同 Qwen3.8-27B、SPEED-Bench 设置中直接对照 DFlash 2 和 DSpark。并发 64 时论文报告 DICE 在 SGLang/vLLM 分别为 AR 的 1.19×/1.28×。值得作为随机采样的候选预算对照；论文未在 DFlash 草稿器上验证组合收益。",
+    "dateLabel": "2026-11-20",
+    "paperUrl": "https://arxiv.org/abs/2611.27891",
+    "sourceUrl": "https://arxiv.org/abs/2611.27891",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "pinned": false,
+    "updatedAt": "2026-12-01"
   }
 ]

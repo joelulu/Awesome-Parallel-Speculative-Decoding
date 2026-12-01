@@ -1545,5 +1545,31 @@
     "pdfUrl": "https://arxiv.org/pdf/2606.31315v1",
     "fetchedAt": "2026-11-28T00:00:00Z",
     "thumbnail": "papers/blockpilot.jpg"
+  },
+  "papaspec": {
+    "sourceUrl": "https://arxiv.org/abs/2611.37439",
+    "status": "fetched",
+    "title": "Parallel-Parallel Speculative Decoding",
+    "authors": [
+      "Michael Hersche",
+      "Ilias Mc Auliffe",
+      "Nicolas Menet",
+      "Abbas Rahimi"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.37439v1",
+    "fetchedAt": "2026-12-01T00:00:00Z",
+    "thumbnail": "papers/papaspec.jpg"
+  },
+  "dice": {
+    "sourceUrl": "https://arxiv.org/abs/2611.27891",
+    "status": "fetched",
+    "title": "Speculative Decoding Is Less Speculative Than You Think",
+    "authors": [
+      "Guanning Zeng",
+      "Andrea Zanette"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.27891v1",
+    "fetchedAt": "2026-12-01T00:00:00Z",
+    "thumbnail": "papers/dice.jpg"
   }
 }

@@ -19,5 +19,9 @@
   {"source":"forespark","target":"dspark","role":"实验对照","location":"原文 PDF 第 8 页","evidenceUrl":"https://arxiv.org/pdf/2611.13442v2#page=8","note":"论文直接比较 DSpark 的验证长度调度与 ForeSpark 的联合预算。"},
   {"source":"libraspec","target":"dflash","role":"实验对照","location":"原文 PDF 第 6 页","evidenceUrl":"https://arxiv.org/pdf/2608.08721v1#page=6","note":"表 2 对照 DFlash 及叠加边际收益验证预算后的结果。"},
   {"source":"libraspec","target":"ddtree","role":"实验对照","location":"原文 PDF 第 6 页","evidenceUrl":"https://arxiv.org/pdf/2608.08721v1#page=6","note":"表 2 单列 DDTree 及接入 LibraSpec 的配对实验。"},
-  {"source":"blockpilot","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2606.31315v1#page=7","note":"用 prefill 预测块大小，将 DFlash 固定推理块长替换为按请求选择。"}
+  {"source":"blockpilot","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2606.31315v1#page=7","note":"用 prefill 预测块大小，将 DFlash 固定推理块长替换为按请求选择。"},
+  {"source":"papaspec","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=7","note":"§3 改造前缀与深度条件，§4 同架构训练；表 1 比较 DFlash 检查点。"},
+  {"source":"papaspec","target":"d-pace","role":"实验对照","location":"原文 PDF 第 8 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=8","note":"表 2–3 用 D-PACE 作为同论文训练的目标及服务对照。"},
+  {"source":"dice","target":"dflash-2","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DFlash 2 的高并发吞吐，DICE 未叠加到 DFlash 2。"},
+  {"source":"dice","target":"dspark","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DSpark 的高并发吞吐。"}
 ]

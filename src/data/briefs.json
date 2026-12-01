@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "PaPaSpec 重叠草拟与验证，补录 DICE 随机候选搜索",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-01.md",
+    "items": [
+      {
+        "title": "PaPaSpec · Parallel-Parallel Speculative Decoding",
+        "summary": "在验证上一块时启动下一块草拟，逐层吸收刚计算出的 target latent。",
+        "sourceUrl": "https://arxiv.org/abs/2611.37439",
+        "methodIds": [
+          "papaspec"
+        ]
+      },
+      {
+        "title": "DICE · Speculative Decoding Is Less Speculative Than You Think",
+        "summary": "预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。",
+        "sourceUrl": "https://arxiv.org/abs/2611.27891",
+        "methodIds": [
+          "dice"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-11-28",
     "title": "Wavefront 块内校正与三项自适应预算补录",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-11-28.md",
