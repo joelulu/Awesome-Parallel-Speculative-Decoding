@@ -702,7 +702,7 @@
     ],
     "status": "imported",
     "citationStatus": "unconfirmed",
-    "importance": 2,
+    "importance": 3,
     "importanceBasis": "1 组可核验实验",
     "pinned": false,
     "reason": "编辑关注 · 验证与动态预算",
@@ -3321,7 +3321,7 @@
     "code": [],
     "status": "verified",
     "citationStatus": "confirmed",
-    "importance": 2,
+    "importance": 3,
     "importanceBasis": "1 组可核验实验",
     "pinned": false,
     "updatedAt": "2026-11-13"
@@ -3405,7 +3405,7 @@
     "code": [],
     "status": "verified",
     "citationStatus": "confirmed",
-    "importance": 2,
+    "importance": 3,
     "importanceBasis": "1 组可核验实验",
     "pinned": false,
     "updatedAt": "2026-11-13"
@@ -4362,7 +4362,7 @@
     "status": "verified",
     "citationStatus": "confirmed",
     "benchmarkReview": "verified",
-    "importance": 3,
+    "importance": 4,
     "importanceBasis": "1 组可核验实验 · 一线机构工作",
     "pinned": false,
     "updatedAt": "2026-11-28"
@@ -4456,5 +4456,353 @@
     "importanceBasis": "1 组可核验实验 · 主流引擎已适配",
     "pinned": false,
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "dmtp",
+    "benchmarkReview": "pending",
+    "name": "DMTP",
+    "title": "DMTP: A Better First Token for Block Drafting via MTP",
+    "date": "2026-11-27",
+    "dateLabel": "2026-11-27",
+    "affiliation": "阿里",
+    "category": "draft-architecture",
+    "anchor": true,
+    "tags": [
+      "DFlash",
+      "DFlash 2",
+      "native MTP",
+      "dual-anchor",
+      "vLLM",
+      "SGLang",
+      "SpecForge"
+    ],
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [
+        "native_mtp",
+        "moe_mla"
+      ],
+      "engineering": [
+        "vllm",
+        "sglang",
+        "specforge",
+        "tier1_lab"
+      ]
+    },
+    "summary": "用目标模型原生 MTP 提出首 token 并注入其隐状态，再由 DFlash 并行起草剩余块，兼得首 token 精度与块并行速度。",
+    "problem": "DFlash 块扩散草稿器首 token 精度不如原生 MTP，一旦首个位置被拒便浪费整块；而原生 MTP 仅能单步或串行延伸。",
+    "solution": "采用双锚点协作框架：原生 MTP 提出 T1 并以轻量残差将其隐状态注入 T1 嵌入，DFlash 以具体 T1 为条件并行生成后续块 token，并可进一步做联合微调。",
+    "paperUrl": "https://arxiv.org/abs/2611.37561",
+    "sourceUrl": "https://arxiv.org/abs/2611.37561",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 3,
+    "importanceBasis": "主流引擎已适配 · 一线机构工作",
+    "pinned": false,
+    "reason": "直接融合原生 MTP 与 DFlash/DFlash2 块并行草拟，并已获 vLLM、SGLang 与 SpecForge 跟进适配。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "vishead-spec",
+    "benchmarkReview": "pending",
+    "name": "VisHead-Spec",
+    "title": "VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding",
+    "date": "2026-11-16",
+    "dateLabel": "2026-11-16",
+    "affiliation": "Meta",
+    "category": "multimodal",
+    "anchor": false,
+    "tags": [
+      "DSpark",
+      "DFlash",
+      "multimodal",
+      "VLM",
+      "visual attention",
+      "high concurrency"
+    ],
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [
+        "sparse_attn"
+      ],
+      "engineering": [
+        "tier1_lab"
+      ]
+    },
+    "summary": "仅让多模态草稿器中少量固定 KV 头读取目标顶层视觉特征，其余头只看文本，显著降低高并发 VLM 草拟开销。",
+    "problem": "DFlash / DSpark 等块扩散草稿器在 VLM 高并发场景下吞吐收益有限（<9%），因为所有草稿注意力头都重复读取冗长的视觉特征。",
+    "solution": "分析跨模态注意力稀疏性后，固定选取少量 KV 头（如 40 个中的 8 个）读取目标模型顶层视觉特征，其余头仅关注文本特征；在 Qwen3-VL-8B 上保持与 DSpark 几乎相同的接受长度，batch 64 下吞吐增益从 9.5% 提至 16.0%。",
+    "paperUrl": "https://arxiv.org/abs/2611.21839",
+    "sourceUrl": "https://arxiv.org/abs/2611.21839",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 2,
+    "importanceBasis": "一线机构工作",
+    "pinned": false,
+    "reason": "直接面向 DSpark / DFlash 在 VLM 高并发场景下的视觉注意力开销瓶颈提出头级路由稀疏化。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "hybrid-spark",
+    "benchmarkReview": "pending",
+    "name": "Hybrid Spark",
+    "title": "Hybrid Spark: Adaptive Speculative Decoding That Lets the Content Choose the Drafter",
+    "date": "2026-11-03",
+    "dateLabel": "2026-11-03",
+    "affiliation": "Cohere",
+    "category": "retrieval-grammar",
+    "anchor": false,
+    "tags": [
+      "DSpark",
+      "n-gram",
+      "adaptive routing",
+      "model-free drafter"
+    ],
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "code_or_structured",
+        "long_context"
+      ],
+      "mechanisms": [
+        "verify_only_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "tier1_lab"
+      ]
+    },
+    "summary": "根据当前生成内容在 DSpark 神经草稿器与免模型 n-gram 检索草稿器之间自适应切换，兼顾泛化与复制场景。",
+    "problem": "现有自适应验证只决定验证多长，却假定草稿器固定不变；面对代码/摘要等高复现片段，神经草稿器不如零成本 n-gram 匹配长。",
+    "solution": "将带置信度头的 DSpark 与请求级 n-gram 匹配草稿器结合，根据内容实时选择或切换更合适的草稿来源。",
+    "paperUrl": "https://arxiv.org/abs/2611.05611",
+    "sourceUrl": "https://arxiv.org/abs/2611.05611",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 3,
+    "importanceBasis": "方向首篇 · 一线机构工作",
+    "pinned": false,
+    "reason": "将 DSpark 与免模型 n-gram 草稿器融合为内容自适应的混合投机解码方案。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "weights-that-stay",
+    "benchmarkReview": "pending",
+    "name": "Weights That Stay",
+    "title": "Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding",
+    "date": "2026-10-31",
+    "dateLabel": "2026-10-31",
+    "affiliation": "UCSD",
+    "category": "intra-block-causality",
+    "anchor": false,
+    "tags": [
+      "DSpark",
+      "Domino",
+      "megakernel",
+      "SGLang",
+      "Markov head"
+    ],
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "tier1_lab"
+      ]
+    },
+    "summary": "用片上常驻持久 Megakernel 消除 DSpark / Domino 串行因果头每步重复搬运词表投影权重的显存带宽瓶颈。",
+    "problem": "DSpark 与 Domino 在并行骨干后用轻量串行头恢复块内因果，但每步都要反复从显存读取庞大的词表投影矩阵，成为显著延迟来源。",
+    "solution": "设计 Weights That Stay 持久 Megakernel，将词表投影分片常驻片上并在 GPU 端耦合选词与状态推进，在 SGLang 中使 DSpark 串行头加速高达 11.6×、端到端吞吐最高提升 12.3%。",
+    "paperUrl": "https://arxiv.org/abs/2611.00506",
+    "sourceUrl": "https://arxiv.org/abs/2611.00506",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 3,
+    "importanceBasis": "主流引擎已适配 · 一线机构工作",
+    "pinned": false,
+    "reason": "直接面向 DSpark / Domino 串行因果头的 GPU 访存瓶颈给出片上常驻 Megakernel 系统解法。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "tvp",
+    "benchmarkReview": "pending",
+    "name": "TVP",
+    "title": "TVP: TV is Almost All You Need for Speculative Decoding",
+    "date": "2026-10-31",
+    "dateLabel": "2026-10-31",
+    "affiliation": "Baseten",
+    "category": "training-objective",
+    "anchor": false,
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "DFlash 2",
+      "total variation",
+      "training objective"
+    ],
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "summary": "在 DFlash / DSpark / DFlash2 等架构上系统验证总变差（TV）损失，指出 TV 几乎足以作为投机草稿器的核心训练目标。",
+    "problem": "投机草稿器训练常混合交叉熵、KL 与启发式位置衰减，缺少对不同架构下与接受率直接相关的分布距离目标的系统比较。",
+    "solution": "围绕总变差距离（Total Variation）推导 TVP 训练目标，在 DFlash、DSpark 与 DFlash2 等主流并行草稿架构及不同学习率、块长与预算下做对照验证。",
+    "paperUrl": "https://arxiv.org/abs/2611.00588",
+    "sourceUrl": "https://arxiv.org/abs/2611.00588",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 2,
+    "importanceBasis": "暂无结构与实验证据，层级由时间与来源定位",
+    "pinned": false,
+    "reason": "在 DFlash、DSpark 与 DFlash2 上直接评测总变差训练目标，与 D-PACE / D-PAL 形成对照。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "two-tradeoffs",
+    "benchmarkReview": "pending",
+    "name": "Speculative Diffusion Tradeoffs",
+    "title": "Speculative Diffusion is a Tale of Two Tradeoffs",
+    "date": "2026-10-22",
+    "dateLabel": "2026-10-22",
+    "affiliation": "UCLA",
+    "category": "other",
+    "anchor": false,
+    "tags": [
+      "DFlash",
+      "lossy verification",
+      "diffusion effort",
+      "Pareto frontier"
+    ],
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "lossy",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "summary": "联合调节扩散去噪步数与验证宽松度两个旋钮，刻画有损投机扩散解码的速度–质量 Pareto 前沿。",
+    "problem": "单步扩散草拟与严格无损验证分别锁定了两个维度的折中，尚不清楚联合放宽验证与增加扩散步数能否拓展整体速度–质量边界。",
+    "solution": "建立 diffusion effort 与 acceptance leniency 的双参数框架，实证表明联合调节二者能将速度–质量 Pareto 前沿推进到单步无损草拟之外。",
+    "paperUrl": "https://arxiv.org/abs/2610.31819",
+    "sourceUrl": "https://arxiv.org/abs/2610.31819",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 2,
+    "importanceBasis": "暂无结构与实验证据，层级由时间与来源定位",
+    "pinned": false,
+    "reason": "从有损验证与扩散步数双旋钮角度剖析扩散投机解码的 Pareto 边界，与 ASD 同属有损/分析路线。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "multimodal-diffusion-sd-eval",
+    "benchmarkReview": "pending",
+    "name": "Multimodal Diffusion SD Diagnosis",
+    "title": "Is Multimodal Speculative Decoding Ready for Diffusion-Based Parallel Drafting? A Survey and Empirical Diagnosis",
+    "date": "2026-08-21",
+    "dateLabel": "2026-08-21",
+    "affiliation": "华为",
+    "category": "other",
+    "anchor": false,
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "multimodal",
+      "VLM",
+      "empirical diagnosis"
+    ],
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "tier1_lab"
+      ]
+    },
+    "summary": "面向多模态 VLM 投机解码的实证诊断与综述，系统评测 DFlash / DSpark 块扩散草稿器在图文任务中的瓶颈。",
+    "problem": "多模态投机解码是否已准备好全面转向块扩散并行草拟、在不同视觉任务与并发下卡点在哪，缺乏系统实证诊断。",
+    "solution": "系统梳理并实测包括 DFlash、DSpark 在内的块扩散草稿器与传统自回归草稿器在多模态基准上的接受长度与端到端加速，定位视觉条件化与并发瓶颈。",
+    "paperUrl": "https://arxiv.org/abs/2608.20743",
+    "sourceUrl": "https://arxiv.org/abs/2608.20743",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 2,
+    "importanceBasis": "一线机构工作",
+    "pinned": false,
+    "reason": "直接评测 DFlash 与 DSpark 在多模态 VLM 场景下的表现与诊断瓶颈。",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "adversarial-draft",
+    "benchmarkReview": "pending",
+    "name": "Adversarial Speculative Reasoning",
+    "title": "Adversarial Speculative Reasoning Improves Long Horizon Agents",
+    "date": "2026-11-03",
+    "dateLabel": "2026-11-03",
+    "affiliation": "Subconscious",
+    "category": "other",
+    "anchor": false,
+    "tags": [
+      "DSpark",
+      "DFlash",
+      "agent reasoning",
+      "adversarial drafter"
+    ],
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "code_or_structured"
+      ],
+      "mechanisms": [],
+      "backbones": [
+        "moe_mla"
+      ],
+      "engineering": []
+    },
+    "summary": "用对抗草稿器在关键决策点主动触发拒绝以重分配上下文编码精度，不改变目标分布却提升长程 Agent 推理通过率。",
+    "problem": "传统投机解码只追求最大化接受长度，忽略了验证块边界对目标模型上下文编码精度的隐性影响。",
+    "solution": "训练对抗草稿器在关键决策点提出易被目标拒绝的草稿、其余位置保持高接受率，在不改变目标输出分布的前提下显著提升 GLM-5.3 与 DeepSeek-V4.1-Flash 在 DeepSWE 和 NL2Repo-Bench 上的通过率。",
+    "paperUrl": "https://arxiv.org/abs/2611.05345",
+    "sourceUrl": "https://arxiv.org/abs/2611.05345",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "importance": 2,
+    "importanceBasis": "暂无结构与实验证据，层级由时间与来源定位",
+    "pinned": false,
+    "reason": "引用 DFlash/DSpark 提出投机解码除加速之外的新视角：通过草稿器重分配长程 Agent 推理的上下文精度。",
+    "updatedAt": "2026-12-02"
   }
 ]

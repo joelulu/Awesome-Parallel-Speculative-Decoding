@@ -574,5 +574,53 @@
     "sourceUrl": "https://arxiv.org/abs/2611.27891",
     "translatedAt": "2026-12-01",
     "kind": "translated-summary"
+  },
+  "dmtp": {
+    "text": "提出 DMTP 协作投机解码框架：由目标模型原生 MTP 提出每块首个 token 并通过轻量残差将其隐藏状态注入 DFlash，再由 DFlash 以具体首 token 为条件并行生成剩余块。在 Qwen3.6-27B、Qwen3.6-35B-A3B 和 Qwen3.8-Next-120B 的短/长上下文基准上持续超越 DFlash、DFlash2 与原生 MTP，长上下文接受长度较 DFlash2 最高提升 35.64%，服务吞吐较 DFlash 提升 17.10%–23.75%。",
+    "sourceUrl": "https://arxiv.org/abs/2611.37561",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "vishead-spec": {
+    "text": "针对块扩散草稿器（DFlash/DSpark）在视觉语言模型高并发下加速有限的问题，发现草稿器仅需少量 KV 头关注目标模型顶层视觉特征。提出 VisHead-Spec，固定分配 8/40 个草稿 KV 头读取顶层图像特征、其余头专注文本特征；在 Qwen3-VL-8B 上接受长度与 DSpark 偏差在 0.3% 以内，batch 64 下相对自回归吞吐增益由 9.5% 提升至 16.0%。",
+    "sourceUrl": "https://arxiv.org/abs/2611.21839",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "hybrid-spark": {
+    "text": "提出 Hybrid Spark 自适应投机解码框架，不再固定单一草稿器，而是让当前生成内容动态决定选用半自回归神经草稿器（DSpark）还是零开销的上下文 n-gram 匹配草稿器，在需要推理的片段与大量复用上下文的片段上分别发挥各自优势。",
+    "sourceUrl": "https://arxiv.org/abs/2611.05611",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "weights-that-stay": {
+    "text": "针对 DSpark、Domino 等并行草稿器后端串行因果头每步反复加载大词表投影矩阵导致的带宽瓶颈，提出 Weights That Stay 片上常驻持久 Megakernel。在完整串行步进期间保持权重分片驻留片上并耦合选词与状态更新，集成至 SGLang 后在 Qwen3-4B/8B 上使 DSpark 串行头提速高达 11.6×，端到端吞吐提升最高 12.3%。",
+    "sourceUrl": "https://arxiv.org/abs/2611.00506",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "tvp": {
+    "text": "系统研究并行投机草稿器的训练目标设计，指出直接对齐接受概率的总变差距离（Total Variation, TV）几乎足以替代复杂的混合损失。在 DFlash、DSpark 与 DFlash2 等架构以及不同训练预算、学习率和草稿长度设置下验证了 TVP 的有效性。",
+    "sourceUrl": "https://arxiv.org/abs/2611.00588",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "two-tradeoffs": {
+    "text": "研究扩散草稿器在投机解码中的双重权衡：扩散去噪开销（diffusion effort）与验证接受宽松度（acceptance leniency）。通过联合扫描这两个参数，证明在允许可控质量折中的有损投机设置下，可以显著扩展单步扩散草拟的速度–质量 Pareto 前沿。",
+    "sourceUrl": "https://arxiv.org/abs/2610.31819",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "multimodal-diffusion-sd-eval": {
+    "text": "围绕“多模态投机解码是否已准备好采用扩散式并行草拟”展开综述与实证诊断，系统对比 DFlash、DSpark 等块扩散草稿器在多模态任务中的接受率与端到端加速表现，揭示视觉输入依赖与系统瓶颈。",
+    "sourceUrl": "https://arxiv.org/abs/2608.20743",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
+  },
+  "adversarial-draft": {
+    "text": "提出对抗式投机推理（Adversarial Speculative Reasoning）：在保持目标模型输出分布严格不变的前提下，训练草稿器在关键决策点提出会被目标拒绝的草稿以触发更精确的块起点编码，而在普通位置维持高接受率，从而在 DeepSWE 与 NL2Repo-Bench 上显著提升 GLM-5.3 和 DeepSeek-V4.1-Flash 的长程 Agent 推理通过率。",
+    "sourceUrl": "https://arxiv.org/abs/2611.05345",
+    "translatedAt": "2026-12-02",
+    "kind": "translated-summary"
   }
 }

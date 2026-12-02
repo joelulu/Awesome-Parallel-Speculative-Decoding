@@ -47,8 +47,15 @@
       "summary": "在 Model Runner V2 新增 method=\"dmtp\"：由 target 原生 MTP 层先提出 T1，再由 DFlash2 一次并行起草 T2..T7，避免块扩散首 token 失准。",
       "caveat": "刚提交的开放 PR，仍需核查不同模型 MTP 权重与 KV 路径兼容性。",
       "url": "https://github.com/vllm-project/vllm/pull/71185",
-      "models": ["Qwen3/3.8", "通用"],
-      "methodIds": ["dflash-2", "dflash"]
+      "models": [
+        "Qwen3/3.8",
+        "通用"
+      ],
+      "methodIds": [
+        "dmtp",
+        "dflash-2",
+        "dflash"
+      ]
     },
     {
       "id": "specforge-1020",
@@ -62,8 +69,13 @@
       "summary": "为 DFlash 训练加入 training.weighting: {kind: dpal}，从 teacher–draft 分布重叠推导平滑位置权重并配合标准 token 分布损失。",
       "caveat": "已于 2026-12-02 合并至 SpecForge 主分支；实际接受长度增益依赖数据分布与温度配置。",
       "url": "https://github.com/sgl-project/SpecForge/pull/1020",
-      "models": ["通用"],
-      "methodIds": ["d-pal", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "d-pal",
+        "dflash"
+      ]
     },
     {
       "id": "sglang-54229",
@@ -77,8 +89,13 @@
       "summary": "实现 NarrowSpec 的半宽/四分之一宽 DFlash 推理路径，通过 input_adapter 将 target hidden 映射到窄草稿残差流，降低每轮草拟延迟。",
       "caveat": "仍在审查中，依赖配套窄草稿权重（SpecForge #1259）。",
       "url": "https://github.com/sgl-project/sglang/pull/54229",
-      "models": ["通用"],
-      "methodIds": ["narrowspec", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "narrowspec",
+        "dflash"
+      ]
     },
     {
       "id": "sglang-53538",
@@ -92,8 +109,12 @@
       "summary": "注册 DFLY 投机算法与 block-size 选项，草稿器直接复用 target KV cache，不单独分配 draft KV cache。",
       "caveat": "PR 尚未合并；需核查高并发与 DP/TP 组合下的吞吐实测。",
       "url": "https://github.com/sgl-project/sglang/pull/53538",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["angelspec"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "angelspec"
+      ]
     },
     {
       "id": "vllm-70113",
@@ -107,8 +128,13 @@
       "summary": "在 Model Runner V2 新增 method=\"dneo\"，支持读取 speculators 格式的 DNeo 权重（MoFA 特征融合、拒绝记忆与因果修正头）。",
       "caveat": "开放 PR，训练端配套 PR 为 speculators #1426。",
       "url": "https://github.com/vllm-project/vllm/pull/70113",
-      "models": ["通用"],
-      "methodIds": ["dneo", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dneo",
+        "dflash"
+      ]
     },
     {
       "id": "specforge-1259",
@@ -122,8 +148,13 @@
       "summary": "在 SpecForge 训练框架支持窄隐藏宽度 DFlash 草稿模型，并保留与 target 词表头的适配映射与 SGLang 导出。",
       "caveat": "功能仍在审查阶段，与 SGLang #54229 配套。",
       "url": "https://github.com/sgl-project/SpecForge/pull/1259",
-      "models": ["通用"],
-      "methodIds": ["narrowspec", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "narrowspec",
+        "dflash"
+      ]
     },
     {
       "id": "trtllm-22908",
@@ -137,8 +168,12 @@
       "summary": "在 modeling_dspark 中打通 Kimi-K3.1-Pro 的 DFlash2 MLA 草稿服务，并支持 PD 分离部署中跨 head split 重分片 draft KV。",
       "caveat": "位于特性分支 feat/kimi-k3.1-pro，尚未合入主分支。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22908",
-      "models": ["Kimi-K3"],
-      "methodIds": ["dflash-2"]
+      "models": [
+        "Kimi-K3"
+      ],
+      "methodIds": [
+        "dflash-2"
+      ]
     },
     {
       "id": "trtllm-22866",
@@ -152,8 +187,12 @@
       "summary": "使 V4.1 context worker 仅加载草稿器 KV 投影与归一化权重，经原生分离式 KV 路径将 DSpark KV 传给 generation worker。",
       "caveat": "标记为 BREAKING 的开放 PR，尚未合并。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22866",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "specforge-1225",
@@ -167,8 +206,13 @@
       "summary": "将 MMFlash 的图像依赖 KL 损失加权接入 SpecForge 标准训练流程，提供 Qwen3.5-4B 评分、训练与导出 recipe。",
       "caveat": "开放 PR，需结合实际 VLM 评测复核不同分辨率下的接受率收益。",
       "url": "https://github.com/sgl-project/SpecForge/pull/1225",
-      "models": ["Qwen3/3.8", "通用"],
-      "methodIds": ["mmflash"]
+      "models": [
+        "Qwen3/3.8",
+        "通用"
+      ],
+      "methodIds": [
+        "mmflash"
+      ]
     },
     {
       "id": "speculators-1426",
@@ -182,8 +226,13 @@
       "summary": "以 --speculator-type dneo 继承 DFlashDraftModel，可配置开启 MoFA、非均匀抽层、拒绝记忆与轻量因果头。",
       "caveat": "仅含训练侧实现，Serving 侧需配合 vLLM #70113。",
       "url": "https://github.com/vllm-project/speculators/pull/1426",
-      "models": ["通用"],
-      "methodIds": ["dneo", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dneo",
+        "dflash"
+      ]
     },
     {
       "id": "specforge-1189",
@@ -197,8 +246,14 @@
       "summary": "正式合并公开 DMTP checkpoint 至 SpecBundle，为 Qwen3.6/3.8 提供原生 MTP + 并行块草拟的现成权重。",
       "caveat": "已于 2026-11-16 合并；推理端需搭配 SGLang #50270 或 vLLM #71185。",
       "url": "https://github.com/sgl-project/SpecForge/pull/1189",
-      "models": ["Qwen3/3.8"],
-      "methodIds": ["dflash-2", "dflash"]
+      "models": [
+        "Qwen3/3.8"
+      ],
+      "methodIds": [
+        "dmtp",
+        "dflash-2",
+        "dflash"
+      ]
     },
     {
       "id": "vllm-67094",
@@ -212,8 +267,12 @@
       "summary": "在 vLLM 主分支支持 DSpine 并行草稿推理，将前驱特征逐层注入后继位置以补齐块内因果依赖。",
       "caveat": "已于 2026-11-16 合并；端到端吞吐受模型规模与 batch 大小影响。",
       "url": "https://github.com/vllm-project/vllm/pull/67094",
-      "models": ["通用"],
-      "methodIds": ["dspine"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspine"
+      ]
     },
     {
       "id": "trtllm-22371",
@@ -227,8 +286,12 @@
       "summary": "面向 DeepSeek-V4.1 的高性能 DSpark 草稿实现，整合 vocab-split head、stage-0 token table、Markov 因果链与 MoE 草稿层。",
       "caveat": "开放中的性能优化 PR，基于主分支持续 rebase 中。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22371",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "sglang-50270",
@@ -242,8 +305,15 @@
       "summary": "实现原生 MTP 预测 T1 + DFlash/DFlash2 并行起草剩余块 token 的双锚点服务路径。",
       "caveat": "PR 仍在审查中；对应权重见 SpecForge #1189。",
       "url": "https://github.com/sgl-project/sglang/pull/50270",
-      "models": ["Qwen3/3.8", "通用"],
-      "methodIds": ["dflash-2", "dflash"]
+      "models": [
+        "Qwen3/3.8",
+        "通用"
+      ],
+      "methodIds": [
+        "dmtp",
+        "dflash-2",
+        "dflash"
+      ]
     },
     {
       "id": "sglang-49547",
@@ -257,8 +327,12 @@
       "summary": "面向 GLM-5 系列模型与 NPU 后端打通 DSpark 紧凑验证与草拟执行路径。",
       "caveat": "针对特定 NPU 平台与 GLM-5.2，尚未合并。",
       "url": "https://github.com/sgl-project/sglang/pull/49547",
-      "models": ["GLM-5"],
-      "methodIds": ["dspark"]
+      "models": [
+        "GLM-5"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "trtllm-21758",
@@ -272,8 +346,13 @@
       "summary": "将一体化模型投机解码的拒绝采样折叠为少量融合 Triton Kernel，降低小开销启动延迟。",
       "caveat": "当前仅覆盖 no_topk_no_topp（纯温度采样）路径，仍在审查中。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/21758",
-      "models": ["通用"],
-      "methodIds": ["dspark", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspark",
+        "dflash"
+      ]
     },
     {
       "id": "speculators-1346",
@@ -287,8 +366,13 @@
       "summary": "解耦全注意力与滑窗注意力的因果默认假设，允许在 Speculators 中显式配置块因果训练掩码。",
       "caveat": "已于 2026-11-05 合并；需与推理端逐层因果配置保持一致。",
       "url": "https://github.com/vllm-project/speculators/pull/1346",
-      "models": ["通用"],
-      "methodIds": ["dflash", "dflash-2"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash",
+        "dflash-2"
+      ]
     },
     {
       "id": "trtllm-20486",
@@ -302,8 +386,12 @@
       "summary": "让满足布局/精度/并行条件的 target 与 draft 层共享统一 KV manager，降低重复显存与管理开销。",
       "caveat": "已于 2026-11-03 合并；具体加速收益依赖模型与长上下文配置。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/20486",
-      "models": ["通用"],
-      "methodIds": ["dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash"
+      ]
     },
     {
       "id": "speculators-1343",
@@ -317,8 +405,13 @@
       "summary": "在 DFlash 骨干上通过逐层覆写实现 DSpine 因果注意力、相邻特征注入、候选精炼与课程训练。",
       "caveat": "开放 PR，与已合并的 vLLM #67094 推理端呼应。",
       "url": "https://github.com/vllm-project/speculators/pull/1343",
-      "models": ["通用"],
-      "methodIds": ["dspine", "dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspine",
+        "dflash"
+      ]
     },
     {
       "id": "sglang-47359",
@@ -332,8 +425,12 @@
       "summary": "为 SGLang 接入 DSpine 相邻因果注入并行草稿器与候选精炼路径。",
       "caveat": "仍在持续更新审查中，尚未合入主分支。",
       "url": "https://github.com/sgl-project/sglang/pull/47359",
-      "models": ["通用"],
-      "methodIds": ["dspine"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspine"
+      ]
     },
     {
       "id": "trtllm-20072",
@@ -347,8 +444,12 @@
       "summary": "为置信度动态验证引入 exact-shape/ragged graph，减少无效 Verify Rows 并处理 padding request 与 KV ownership。",
       "caveat": "已于 2026-10-29 合并；实际吞吐收益随并发与置信度阈值变化。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/20072",
-      "models": ["通用"],
-      "methodIds": ["dspark"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "vllm-64214",
@@ -362,8 +463,13 @@
       "summary": "通过现有 DFlash 推理路径加载 Qwen3-8B-AdaFlash 权重，支持固定步数验证接入。",
       "caveat": "开放 PR，尚未包含完整动态长度头调度。",
       "url": "https://github.com/vllm-project/vllm/pull/64214",
-      "models": ["Qwen3/3.8"],
-      "methodIds": ["adaflash", "dflash"]
+      "models": [
+        "Qwen3/3.8"
+      ],
+      "methodIds": [
+        "adaflash",
+        "dflash"
+      ]
     },
     {
       "id": "sglang-44676",
@@ -377,8 +483,13 @@
       "summary": "使 SpecForge MLA Draft 复用 Target DeepSeek MLA 的 backend、absorb 与 latent KV 路径，统一处理非因果/滑窗语义。",
       "caveat": "已于 2026-10-27 合并；不同 MLA 后端与导出配置仍需按文档核对。",
       "url": "https://github.com/sgl-project/sglang/pull/44676",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dflash", "dflash-2"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dflash",
+        "dflash-2"
+      ]
     },
     {
       "id": "vllm-58984",
@@ -392,8 +503,14 @@
       "summary": "DeepSeek-V4.1-Flash / H20：分离真实请求数与 graph capacity，避免 draft 选中过大 CUDA Graph；PR 报告 C8 吞吐 +14.31%。",
       "caveat": "已于 2026-10-20 合并；C64 增益约 +1.06%，具体效果取决于并发与硬件。",
       "url": "https://github.com/vllm-project/vllm/pull/58984",
-      "models": ["DeepSeek-V4/V4.1", "通用"],
-      "methodIds": ["dspark", "dflash"]
+      "models": [
+        "DeepSeek-V4/V4.1",
+        "通用"
+      ],
+      "methodIds": [
+        "dspark",
+        "dflash"
+      ]
     },
     {
       "id": "vllm-62131",
@@ -407,8 +524,12 @@
       "summary": "MI355X 上把 DeepSeek-V4.1 三层 DSpark Draft 路径融入 monokernel，减少单请求 ITL 开销。",
       "caveat": "已于 2026-10-19 合并；面向 ROCm 硬件，kernel 节省不能直接等价于全并发端到端增益。",
       "url": "https://github.com/vllm-project/vllm/pull/62131",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "speculators-1248",
@@ -422,8 +543,13 @@
       "summary": "通过 torch.compile 选用融合 flex_attention 内核，修复 8K 长序列 DFlash/DSpark 训练 OOM。",
       "caveat": "已于 2026-10-19 合并；不同 PyTorch/CUDA 版本下编译开销不同。",
       "url": "https://github.com/vllm-project/speculators/pull/1248",
-      "models": ["通用"],
-      "methodIds": ["dflash", "dspark"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash",
+        "dspark"
+      ]
     },
     {
       "id": "specforge-785",
@@ -437,8 +563,14 @@
       "summary": "面向 Qwen3.5-4B 等 VLM 的 image+text verifier 训练支持；视觉在 Target captured hidden 中融合，Drafter 无需直读像素。",
       "caveat": "已于 2026-10-18 合并；需与推理侧视觉特征 capture 路径对齐。",
       "url": "https://github.com/sgl-project/SpecForge/pull/785",
-      "models": ["Qwen3/3.8", "通用"],
-      "methodIds": ["dspark", "glance"]
+      "models": [
+        "Qwen3/3.8",
+        "通用"
+      ],
+      "methodIds": [
+        "dspark",
+        "glance"
+      ]
     },
     {
       "id": "specforge-981",
@@ -452,8 +584,12 @@
       "summary": "支持三层原生 Draft、mtp.* 权重格式、attention sinks、mHC、MoE、Markov/confidence head、官方权重 warm-start 与导出。",
       "caveat": "功能仍在 PR 阶段，不能当成已正式支持。",
       "url": "https://github.com/sgl-project/SpecForge/pull/981",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "trtllm-20374",
@@ -467,8 +603,12 @@
       "summary": "当 B≤32 时将 block 的 query 展为 B×block_size decode 行，改善长上下文并行度，但可能重复读取 KV。",
       "caveat": "硬件相关优化；必须按 batch、block、KV 长度同时测算。",
       "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/20374",
-      "models": ["通用"],
-      "methodIds": ["dflash"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash"
+      ]
     },
     {
       "id": "specforge-969",
@@ -482,8 +622,15 @@
       "summary": "训练端加入 conditioning_source，覆盖 DSpark/DFlash/DFlash2/Domino；保留原来的架构/目标函数，不另设 DSpark-KV 方法。",
       "caveat": "是训练输入接口，不能据此断言 serving 可用或吞吐更优。",
       "url": "https://github.com/sgl-project/SpecForge/pull/969",
-      "models": ["通用"],
-      "methodIds": ["dflash", "dspark", "dflash-2", "domino"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash",
+        "dspark",
+        "dflash-2",
+        "domino"
+      ]
     },
     {
       "id": "specforge-971",
@@ -497,8 +644,13 @@
       "summary": "配合 #969 的 KV 特征协议、几何和 RoPE 等校验，加入在线 capture；PR 明确没有添加 serving consumer。",
       "caveat": "PR 自述单测通过，但未进行完整 GPU 训练或线上 capture 实测。",
       "url": "https://github.com/sgl-project/SpecForge/pull/971",
-      "models": ["Qwen3/3.8"],
-      "methodIds": ["dflash", "dspark"]
+      "models": [
+        "Qwen3/3.8"
+      ],
+      "methodIds": [
+        "dflash",
+        "dspark"
+      ]
     },
     {
       "id": "speculators-1233",
@@ -512,8 +664,14 @@
       "summary": "纠正 converter 丢失 full/bidirectional、sliding/causal 设置的问题，影响 Kimi K3、Qwen3.5-MoE 等多模态/混合模型。",
       "caveat": "这是正确性修复；转换前后要对照输出和 acceptance。",
       "url": "https://github.com/vllm-project/speculators/pull/1233",
-      "models": ["Kimi-K3", "Qwen3/3.8"],
-      "methodIds": ["dflash", "dflash-2"]
+      "models": [
+        "Kimi-K3",
+        "Qwen3/3.8"
+      ],
+      "methodIds": [
+        "dflash",
+        "dflash-2"
+      ]
     },
     {
       "id": "speculators-1230",
@@ -527,8 +685,12 @@
       "summary": "两个训练框架的 weighted-loss 归一化一致性问题，可能影响复现可比性。",
       "caveat": "Draft PR，尚缺充分实测。",
       "url": "https://github.com/vllm-project/speculators/pull/1230",
-      "models": ["通用"],
-      "methodIds": ["dflash-2"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash-2"
+      ]
     },
     {
       "id": "sglang-44050",
@@ -542,8 +704,12 @@
       "summary": "接入 inclusionAI/Ling-3.0-tiny-UBTree 等公开 UBTree 权重，提供 unigram+bigram 候选树原生推理支持。",
       "caveat": "开放 PR，持续更新至 2026-12-02，尚未合并。",
       "url": "https://github.com/sgl-project/sglang/pull/44050",
-      "models": ["通用"],
-      "methodIds": ["ubtree"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "ubtree"
+      ]
     },
     {
       "id": "vllm-61455",
@@ -557,8 +723,13 @@
       "summary": "替代对 KV groups 的推断，修复混合模型、DeepSeek-V4/V4.1、多级 Pipeline Parallel 的 KV group 误判。",
       "caveat": "已合并（2026-10-17 UTC）；代表工程正确性，不是直接速度收益。",
       "url": "https://github.com/vllm-project/vllm/pull/61455",
-      "models": ["DeepSeek-V4/V4.1", "通用"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1",
+        "通用"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "specforge-949",
@@ -572,8 +743,14 @@
       "summary": "官方路线图指出已有 KV-based 相对 hidden-state-based 验证约下降 2%；VLM 为较低优先级，LongSpark 与 MoE Draft 属探索。",
       "caveat": "路线图/已有验证，不代表最终模型性能。",
       "url": "https://github.com/sgl-project/SpecForge/issues/949",
-      "models": ["通用"],
-      "methodIds": ["dflash", "dspark", "longspark"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dflash",
+        "dspark",
+        "longspark"
+      ]
     },
     {
       "id": "vllm-61261",
@@ -587,8 +764,15 @@
       "summary": "Kimi-K3 DSpark 在 128K+ 长上下文 acceptance 掉得明显；提议只裁剪 Draft attention，Target 不变，PR 自报长上下文输出吞吐提升。",
       "caveat": "所列收益是 PR 自报，需以长上下文 × 并发 × 显卡复核。",
       "url": "https://github.com/vllm-project/vllm/pull/61261",
-      "models": ["Kimi-K3", "通用"],
-      "methodIds": ["dflash", "dspark", "short-context-long-drafting"]
+      "models": [
+        "Kimi-K3",
+        "通用"
+      ],
+      "methodIds": [
+        "dflash",
+        "dspark",
+        "short-context-long-drafting"
+      ]
     },
     {
       "id": "sglang-43599",
@@ -602,8 +786,12 @@
       "summary": "修复 Draft KV pool 高估和 Host→GPU 还原位置错误，后者会降低 Acceptance 但不改变最终验证正确性。",
       "caveat": "针对具体 K3/MLA/DCP 场景，尚未合并。",
       "url": "https://github.com/sgl-project/sglang/pull/43599",
-      "models": ["Kimi-K3"],
-      "methodIds": ["dflash"]
+      "models": [
+        "Kimi-K3"
+      ],
+      "methodIds": [
+        "dflash"
+      ]
     },
     {
       "id": "sglang-43265",
@@ -617,8 +805,12 @@
       "summary": "修复 Context Parallel 下 KV head 按错误 TP 切分、draft CUDA graph crash 和 KV 预算不足风险。",
       "caveat": "正在审查中，部署时要区分 Target 的 CP/TP 与 Drafter 的 TP。",
       "url": "https://github.com/sgl-project/sglang/pull/43265",
-      "models": ["DeepSeek-V4/V4.1"],
-      "methodIds": ["dspark"]
+      "models": [
+        "DeepSeek-V4/V4.1"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "vllm-60544",
@@ -632,8 +824,12 @@
       "summary": "允许迁移 attention KV、conv/SSM 状态，同时处理推测 scratch slots 与 N-1 提交长度。",
       "caveat": "已合并（2026-10-17 UTC），值得跟踪 PD/Disaggregated 场景。",
       "url": "https://github.com/vllm-project/vllm/pull/60544",
-      "models": ["通用"],
-      "methodIds": ["dspark"]
+      "models": [
+        "通用"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "speculators-1099",
@@ -647,8 +843,13 @@
       "summary": "沿 Anchor 分块计算 vocab loss/accept，PR 报告 8K、Qwen3-8B 下 GPU 显存 50GB→45GB。",
       "caveat": "需兼顾 throughput、梯度等价与 chunk size。",
       "url": "https://github.com/vllm-project/speculators/pull/1099",
-      "models": ["Qwen3/3.8", "通用"],
-      "methodIds": ["dspark"]
+      "models": [
+        "Qwen3/3.8",
+        "通用"
+      ],
+      "methodIds": [
+        "dspark"
+      ]
     },
     {
       "id": "speculators-1053",
@@ -662,8 +863,13 @@
       "summary": "通过 --draft-arch glm5 提供可选 Dense MLA 解码器，用于 DFlash/DSpark 的 GLM-5 草稿训练与导出。",
       "caveat": "开放 PR，持续更新至 2026-12-01，尚未合入主分支。",
       "url": "https://github.com/vllm-project/speculators/pull/1053",
-      "models": ["GLM-5"],
-      "methodIds": ["dspark", "dflash"]
+      "models": [
+        "GLM-5"
+      ],
+      "methodIds": [
+        "dspark",
+        "dflash"
+      ]
     }
   ]
 }

@@ -102,5 +102,13 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.31112v1#page=2",
     "note": "引言与图 1：保留 DFlash 块并行骨干，在固定候选列表上添加前缀校正及辅助自回归监督。"
+  },
+  {
+    "source": "dflash",
+    "target": "blockpilot",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2606.31315v1#page=7",
+    "note": "用 prefill 预测块大小，将 DFlash 固定推理块长替换为按请求选择。"
   }
 ]

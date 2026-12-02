@@ -790,5 +790,69 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.27891v1#page=7",
     "note": "§4.2 图 4 对照 DSpark 的高并发吞吐。"
+  },
+  {
+    "source": "dflash",
+    "target": "dmtp",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.37561",
+    "note": "DMTP 将原生 MTP 的首 token 与隐藏状态作为条件接入 DFlash 块并行草稿器。"
+  },
+  {
+    "source": "dspark",
+    "target": "vishead-spec",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.21839",
+    "note": "VisHead-Spec 在 DSpark 块扩散草稿器基础上对视觉注意力做头级稀疏路由。"
+  },
+  {
+    "source": "dspark",
+    "target": "hybrid-spark",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.05611",
+    "note": "Hybrid Spark 以 DSpark 为神经草稿分支，与上下文 n-gram 草稿器做内容自适应切换。"
+  },
+  {
+    "source": "dspark",
+    "target": "weights-that-stay",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.00506",
+    "note": "Weights That Stay 为 DSpark 与 Domino 的串行因果头提供片上常驻 Megakernel 加速。"
+  },
+  {
+    "source": "dflash",
+    "target": "tvp",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.00588",
+    "note": "TVP 直接在 DFlash、DSpark 与 DFlash2 架构上评估总变差训练目标。"
+  },
+  {
+    "source": "dflash",
+    "target": "two-tradeoffs",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2610.31819",
+    "note": "在 DFlash 等单步扩散草拟基础上分析扩散步数与有损验证宽松度的联合 Pareto 边界。"
+  },
+  {
+    "source": "dflash",
+    "target": "multimodal-diffusion-sd-eval",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2608.20743",
+    "note": "实证诊断 DFlash 与 DSpark 在多模态 VLM 投机解码中的表现与瓶颈。"
+  },
+  {
+    "source": "dspark",
+    "target": "adversarial-draft",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/abs/2611.05345",
+    "note": "在 DFlash/DSpark 块并行验证框架下提出对抗草稿器以改善长程 Agent 推理精度。"
   }
 ]

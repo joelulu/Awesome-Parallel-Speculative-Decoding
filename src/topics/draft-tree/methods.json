@@ -785,5 +785,59 @@
     "importanceBasis": "2 组可核验实验 · 主流引擎已适配",
     "pinned": false,
     "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "blockpilot",
+    "name": "BlockPilot",
+    "title": "BlockPilot: Instance-Adaptive Policy Learning for Diffusion-based Speculative Decoding",
+    "date": "2026-06-30",
+    "dateLabel": "2026-06-30",
+    "affiliation": "阿里",
+    "category": "dynamic-budgeting",
+    "anchor": false,
+    "tags": [
+      "DFlash",
+      "动态草稿长度",
+      "prefill",
+      "策略学习"
+    ],
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "joint_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "code_open",
+        "tier1_lab"
+      ]
+    },
+    "summary": "在 prefill 后为每个请求选一次 DFlash 草稿块长。",
+    "problem": "最佳块长因输入而异，整个服务统一使用固定块长会错过请求间差异。",
+    "solution": "先离线评估离散块长，再用 prefill 表征训练轻量分类策略；推理仅在 prefill 之后预测一次，解码过程中复用。",
+    "reason": "直接比较 DFlash 固定块长。表 2 中 Qwen3-4B、T=1 平均接受长度 5.92，相对 AR 加速 4.20×，固定块长 16 为 5.35 和 3.80×。值得作为请求级自适应基线，与逐轮调度分别比较。",
+    "paperUrl": "https://arxiv.org/abs/2606.31315",
+    "sourceUrl": "https://arxiv.org/abs/2606.31315",
+    "code": [
+      {
+        "url": "https://github.com/AMAP-ML/BlockPilot",
+        "repo": "AMAP-ML/BlockPilot",
+        "kind": "official",
+        "evidenceUrl": "https://arxiv.org/pdf/2606.31315v1#page=1",
+        "checkedAt": "2026-11-28",
+        "availability": "available"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "1 组可核验实验 · 一线机构工作",
+    "pinned": false,
+    "updatedAt": "2026-11-28"
   }
 ]

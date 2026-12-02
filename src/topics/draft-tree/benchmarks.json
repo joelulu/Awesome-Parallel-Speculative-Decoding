@@ -344,5 +344,22 @@
       }
     ],
     "takeaway": "贪心并发 32 时 CPA、DSpark、DFlash 分别为 986.39、921.46、883.01 tok/s。"
+  },
+  {
+    "methodId": "blockpilot",
+    "context": "表 2 · Qwen3-4B / T=1",
+    "source": "https://arxiv.org/pdf/2606.31315v1#page=7",
+    "primary": {
+      "methodId": "dflash",
+      "label": "DFlash (16)",
+      "note": "表中较强的固定块长对照。"
+    },
+    "others": [
+      {
+        "label": "EAGLE-3",
+        "note": "自回归草稿对照。"
+      }
+    ],
+    "takeaway": "平均接受长度 5.35→5.92，相对 AR 加速 3.80×→4.20×。"
   }
 ]

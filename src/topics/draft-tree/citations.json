@@ -38,5 +38,13 @@
     "location": "§1，引文 Cheng et al. 2026",
     "evidenceUrl": "https://arxiv.org/pdf/2611.31112v1#page=1",
     "note": "用 DSpark 说明 Markov 块内修正，同列于主表。"
+  },
+  {
+    "source": "blockpilot",
+    "target": "dflash",
+    "role": "方法基础",
+    "location": "原文 PDF 第 7 页",
+    "evidenceUrl": "https://arxiv.org/pdf/2606.31315v1#page=7",
+    "note": "用 prefill 预测块大小，将 DFlash 固定推理块长替换为按请求选择。"
   }
 ]

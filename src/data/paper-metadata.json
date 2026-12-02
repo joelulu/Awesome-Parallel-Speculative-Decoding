@@ -1580,5 +1580,143 @@
     "pdfUrl": "https://arxiv.org/pdf/2611.27891v1",
     "fetchedAt": "2026-12-01T00:00:00Z",
     "thumbnail": "papers/dice.jpg"
+  },
+  "dmtp": {
+    "sourceUrl": "https://arxiv.org/abs/2611.37561",
+    "status": "fetched",
+    "title": "DMTP: A Better First Token for Block Drafting via MTP",
+    "authors": [
+      "Shen, Yuhao",
+      "Huang, Jianuo",
+      "Zhang, Yi",
+      "Xu, Yang",
+      "Yu, Hao",
+      "Wang, Xin",
+      "Li, Yucheng",
+      "Jiang, Huiqiang",
+      "Lin, Xi",
+      "Liu, Di",
+      "Zhang, Jun",
+      "Liu, Tianyu",
+      "Zheng, Bo",
+      "Liu, Dayiheng",
+      "Zhang, Jianwei",
+      "Wang, Cong"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.37561",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/dmtp.jpg"
+  },
+  "vishead-spec": {
+    "sourceUrl": "https://arxiv.org/abs/2611.21839",
+    "status": "fetched",
+    "title": "VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding",
+    "authors": [
+      "Guo, Xin",
+      "Rai, Arushi",
+      "Zhou, Xiang",
+      "Zhang, Qiang",
+      "Lin, Siyu",
+      "Fan, Xiangjun",
+      "Zhang, Lizhu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.21839",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/vishead-spec.jpg"
+  },
+  "hybrid-spark": {
+    "sourceUrl": "https://arxiv.org/abs/2611.05611",
+    "status": "fetched",
+    "title": "Hybrid Spark: Adaptive Speculative Decoding That Lets the Content Choose the Drafter",
+    "authors": [
+      "Ranjan, Ekagra",
+      "Venkitesh, Bharat"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.05611",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/hybrid-spark.jpg"
+  },
+  "weights-that-stay": {
+    "sourceUrl": "https://arxiv.org/abs/2611.00506",
+    "status": "fetched",
+    "title": "Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding",
+    "authors": [
+      "Qiang, Xinwei",
+      "Xu, Ziyi",
+      "Pan, Zaifeng",
+      "Chen, Chang",
+      "Ding, Yufei"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.00506",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/weights-that-stay.jpg"
+  },
+  "tvp": {
+    "sourceUrl": "https://arxiv.org/abs/2611.00588",
+    "status": "fetched",
+    "title": "TVP: TV is Almost All You Need for Speculative Decoding",
+    "authors": [
+      "Sharma, Aaryam"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.00588",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/tvp.jpg"
+  },
+  "two-tradeoffs": {
+    "sourceUrl": "https://arxiv.org/abs/2610.31819",
+    "status": "fetched",
+    "title": "Speculative Diffusion is a Tale of Two Tradeoffs",
+    "authors": [
+      "Zorel, Aaron",
+      "Broeck, Guy Van den",
+      "Grover, Aditya",
+      "Israel, Daniel"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2610.31819",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/two-tradeoffs.jpg"
+  },
+  "multimodal-diffusion-sd-eval": {
+    "sourceUrl": "https://arxiv.org/abs/2608.20743",
+    "status": "fetched",
+    "title": "Is Multimodal Speculative Decoding Ready for Diffusion-Based Parallel Drafting? A Survey and Empirical Diagnosis",
+    "authors": [
+      "Li, Yantao",
+      "Gao, Huanlin",
+      "Zhao, Fang",
+      "Tan, Chao",
+      "Hui, Qiang",
+      "Liu, Shuting",
+      "Shi, Fuyuan",
+      "Lu, Ting",
+      "Zhao, Shaoan",
+      "Guo, Xueqiang",
+      "Su, Xinpei",
+      "Zhang, Jianbing",
+      "Dai, Xinyu",
+      "Wang, Kai",
+      "Lian, Shiguo"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2608.20743",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/multimodal-diffusion-sd-eval.jpg"
+  },
+  "adversarial-draft": {
+    "sourceUrl": "https://arxiv.org/abs/2611.05345",
+    "status": "fetched",
+    "title": "Adversarial Speculative Reasoning Improves Long Horizon Agents",
+    "authors": [
+      "Luo, Hongyin",
+      "Fang, Wei",
+      "Yang, Lijie",
+      "Stepan, Owen",
+      "Suit, Daniel",
+      "Krapf, Jeff",
+      "Wensberg, Dana",
+      "O&#39;Brien, Jack"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.05345",
+    "fetchedAt": "2026-12-02",
+    "thumbnail": "papers/adversarial-draft.jpg"
   }
 }

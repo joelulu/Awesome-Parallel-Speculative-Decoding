@@ -64,12 +64,15 @@ check(
   `方法全景思维导图渲染正常（${mindmapInit.groups} 大类 / ${mindmapInit.cats} 子类 / 默认露出 ${mindmapInit.leaves} 篇标杆）`,
 );
 
+const totalMethods = JSON.parse(fs.readFileSync(new URL('../src/data/methods.json', import.meta.url), 'utf8')).length;
+const archCount = JSON.parse(fs.readFileSync(new URL('../src/data/methods.json', import.meta.url), 'utf8')).filter(m => m.category === 'draft-architecture').length;
+
 const modeToggle = await page.$('[data-mindmap-mode-toggle]');
 if (modeToggle) {
   await modeToggle.click();
   await sleep(400);
   const fullLeaves = await page.$$eval('[data-mindmap-method]', els => els.length);
-  check(fullLeaves === 96, `思维导图「展开全部」展示全部 96 篇方法（实际 ${fullLeaves}）`);
+  check(fullLeaves === totalMethods, `思维导图「展开全部」展示全部 ${totalMethods} 篇方法（实际 ${fullLeaves}）`);
   await modeToggle.click();
   await sleep(400);
 }
@@ -81,7 +84,7 @@ if (mapCatBtn) {
   await sleep(500);
 }
 const expandedMethods = await page.$$eval('[data-category-card="draft-architecture"] .direction-method-item', els => els.length);
-check(expandedMethods === 10, `点击思维导图子类联动展开下方卡片，展示 ${expandedMethods} 篇方法`);
+check(expandedMethods === archCount, `点击思维导图子类联动展开下方卡片，展示 ${expandedMethods} 篇方法`);
 
 // 点击快捷胶囊「免训练」，验证工作台计数与思维导图叶子同步过滤
 const quickBtn = await page.$('[data-quick-tag="training_free"]');
@@ -91,7 +94,7 @@ if (quickBtn) {
   await sleep(500);
   const statText = await page.$eval('.workbench-match-stat', el => el.textContent.trim());
   const filteredLeaves = await page.$$eval('[data-mindmap-method]', els => els.length);
-  check(statText.includes('匹配') && !statText.includes('96 / 96') && filteredLeaves > 0 && filteredLeaves < 96, `快捷胶囊「免训练」工作台与导图同步过滤：${statText}（导图 ${filteredLeaves} 篇）`);
+  check(statText.includes('匹配') && !statText.includes(`${totalMethods} / ${totalMethods}`) && filteredLeaves > 0 && filteredLeaves < totalMethods, `快捷胶囊「免训练」工作台与导图同步过滤：${statText}（导图 ${filteredLeaves} 篇）`);
   // 取消「免训练」以便后续星图节点链完整测试
   await quickBtn.click();
   await sleep(500);
