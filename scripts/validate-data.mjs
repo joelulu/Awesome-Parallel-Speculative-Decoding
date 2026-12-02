@@ -1,8 +1,26 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+
+export const FACET_ENUMS = {
+  trainingCost: new Set(['training_free', 'light_calibration', 'post_train_only', 'train_from_scratch']),
+  losslessness: new Set(['strict_lossless', 'greedy_only_lossless', 'lossy']),
+  regimes: new Set(['high_concurrency', 'long_context', 'code_or_structured', 'rl_rollout']),
+  mechanisms: new Set(['tree', 'verify_only_dynamic', 'joint_dynamic', 'no_draft_kv', 'loop']),
+  backbones: new Set(['moe_mla', 'sparse_attn', 'linear_hybrid', 'native_mtp']),
+  engineering: new Set(['vllm', 'sglang', 'trt_llm', 'specforge', 'speculators', 'code_open', 'tier1_lab']),
+};
+
 export function validateData({methods,categories,relations,citations=[],benchmarks=[],briefs,stars,abstracts={},metadata={}}) {
   const errors=[];const ids=new Set();const cats=new Set(categories.map(c=>c.id));const papers=new Set();
+  const hasGroupedTaxonomy = categories.some(c => Boolean(c.groupId));
   const url=(value,label)=>{try{if(new URL(value).protocol!=='https:')errors.push(`${label}: HTTPS required`);}catch{errors.push(`${label}: invalid URL`);}};
+  for (const c of categories) {
+    if (hasGroupedTaxonomy) {
+      if (!c.groupId || !c.groupName || !c.groupColor || !Number.isInteger(c.groupOrder)) {
+        errors.push(`Category ${c.id}: missing groupId/groupName/groupColor/groupOrder`);
+      }
+    }
+  }
   for(const m of methods){
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m.id)||ids.has(m.id))errors.push(`Invalid or duplicate method id: ${m.id}`);ids.add(m.id);
     for(const field of ['name','title','summary','problem','solution','dateLabel','sourceUrl','reason','updatedAt'])if(typeof m[field]!=='string'||!m[field].trim())errors.push(`${m.id}: missing ${field}`);
@@ -11,6 +29,30 @@ export function validateData({methods,categories,relations,citations=[],benchmar
     if(!['root','confirmed','unconfirmed'].includes(m.citationStatus))errors.push(`${m.id}: unknown citation status`);
     if(!Number.isInteger(m.importance)||m.importance<1||m.importance>5)errors.push(`${m.id}: importance must be 1–5`);
     if(m.date&&!/^\d{4}-\d{2}(-\d{2})?$/.test(m.date))errors.push(`${m.id}: invalid date`);
+    if (m.anchor !== undefined || hasGroupedTaxonomy) {
+      if (typeof m.anchor !== 'boolean') errors.push(`${m.id}: anchor must be boolean`);
+    }
+    if (m.facets !== undefined || hasGroupedTaxonomy) {
+      if (!m.facets || typeof m.facets !== 'object') {
+        errors.push(`${m.id}: missing facets object`);
+      } else {
+        if (!FACET_ENUMS.trainingCost.has(m.facets.trainingCost)) errors.push(`${m.id}: invalid facets.trainingCost (${m.facets.trainingCost})`);
+        if (!FACET_ENUMS.losslessness.has(m.facets.losslessness)) errors.push(`${m.id}: invalid facets.losslessness (${m.facets.losslessness})`);
+        for (const listKey of ['regimes', 'mechanisms', 'backbones', 'engineering']) {
+          const arr = m.facets[listKey];
+          if (!Array.isArray(arr)) {
+            errors.push(`${m.id}: facets.${listKey} must be an array`);
+          } else {
+            const seen = new Set();
+            for (const val of arr) {
+              if (!FACET_ENUMS[listKey].has(val)) errors.push(`${m.id}: invalid facets.${listKey} value (${val})`);
+              if (seen.has(val)) errors.push(`${m.id}: duplicate facets.${listKey} value (${val})`);
+              seen.add(val);
+            }
+          }
+        }
+      }
+    }
     url(m.sourceUrl,`${m.id} source`);
     if(m.paperUrl){url(m.paperUrl,`${m.id} paper`);const key=m.paperUrl.replace(/v\d+$/,'');if(papers.has(key))errors.push(`${m.id}: duplicate paper URL`);papers.add(key);}
     for(const c of m.code){url(c.url,`${m.id} code`);if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo)||!c.url.startsWith(`https://github.com/${c.repo}`))errors.push(`${m.id}: invalid repo`);if(!['official','third-party','integration'].includes(c.kind))errors.push(`${m.id}: invalid code kind`);}

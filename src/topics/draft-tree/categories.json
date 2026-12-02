@@ -1,30 +1,46 @@
 [
   {
-    "id": "architecture",
-    "name": "能力与架构",
-    "description": "更强的并行 drafter",
+    "id": "draft-architecture",
+    "name": "草稿器结构与特征注入",
+    "description": "改并行草稿器骨干、宽度或目标隐藏层特征注入，提升单次前向的草稿上限",
     "color": "#2563ad",
-    "english": "Draft Quality"
+    "english": "Draft Architecture",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "causality",
-    "name": "因果与相关性",
-    "description": "找回块内 token 依赖",
-    "color": "#168071",
-    "english": "Causality"
+    "id": "intra-block-causality",
+    "name": "块内因果修正",
+    "description": "在保持并行起草的同时补回块内 token 依赖，减少独立预测拼出的错误前缀",
+    "color": "#1d4ed8",
+    "english": "Intra-block Causality",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "tree",
-    "name": "树与路径选择",
-    "description": "从单一路径到候选树",
-    "color": "#b44864",
-    "english": "Candidate Search"
+    "id": "tree-search",
+    "name": "树与多路径",
+    "description": "从单链走向前缀闭合候选树，在固定验证预算下把概率质量押在更高收益路径",
+    "color": "#3b82f6",
+    "english": "Tree & Multi-path",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "systems",
-    "name": "验证与动态预算",
-    "description": "让接受收益覆盖验证成本",
-    "color": "#7359a5",
-    "english": "Verification Cost"
+    "id": "dynamic-budgeting",
+    "name": "动态预算与调度",
+    "description": "按并发负载、请求难度与硬件延迟模型动态分配草稿长度和验证预算，避免高并发浪费",
+    "color": "#0f766e",
+    "english": "Dynamic Budgeting",
+    "groupId": "budget-memory",
+    "groupName": "长度调度与显存",
+    "groupColor": "#0f766e",
+    "groupOrder": 4
   }
 ]

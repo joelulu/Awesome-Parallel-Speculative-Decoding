@@ -9,8 +9,8 @@
   },
   "seeds": ["ddtree", "dspark"],
   "categories": {
-    "include": ["architecture", "tree", "systems", "causality"],
-    "exclude": ["training", "reuse", "extensions"]
+    "include": ["draft-architecture", "tree-search", "dynamic-budgeting", "intra-block-causality"],
+    "exclude": ["training-objective", "post-training-opd", "rejected-state-reuse", "macro-parallel-loop", "long-context-memory", "looped-transformer", "multimodal", "other"]
   },
   "expand": {
     "hops": 2,

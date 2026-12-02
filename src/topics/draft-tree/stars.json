@@ -11,9 +11,21 @@
     "count": 397,
     "updatedAt": "2026-09-09T09:02:47.043018+00:00"
   },
+  "jianuo-huang/Domino": {
+    "count": 138,
+    "updatedAt": "2026-09-09T09:02:47.201896+00:00"
+  },
   "VILA-Lab/DARTree": {
     "count": 9,
     "updatedAt": "2026-09-09T09:02:32.392512+00:00"
+  },
+  "ZhangShuai1230/CaDDTree": {
+    "count": 3,
+    "updatedAt": "2026-09-09T09:02:31.764820+00:00"
+  },
+  "Tencent/AngelSlim": {
+    "count": 1637,
+    "updatedAt": "2026-09-09T09:02:14.952123+00:00"
   },
   "deepseek-ai/DeepSpec": {
     "count": 7088,
@@ -23,20 +35,8 @@
     "count": 91323,
     "updatedAt": "2026-09-09T09:02:55.608425+00:00"
   },
-  "kaist-ai-osi-lab/BASTION": {
-    "count": 12,
-    "updatedAt": "2026-09-24T01:04:39.058Z"
-  },
   "Tencent/AngelSpec": {
     "count": 272,
     "updatedAt": "2026-09-24T01:04:39.059Z"
-  },
-  "LUMIA-Group/ncp_olmo_eval": {
-    "count": 23,
-    "updatedAt": "2026-09-28T02:14:44.292Z"
-  },
-  "Hao-Yuan-He/LongSpark": {
-    "count": 5,
-    "updatedAt": "2026-09-30T01:22:49.620Z"
   }
 }

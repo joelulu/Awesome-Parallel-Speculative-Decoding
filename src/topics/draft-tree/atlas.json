@@ -17,10 +17,10 @@
   "base": "/Awesome-Parallel-Speculative-Decoding/",
   "updatedAt": "2026-11-19",
   "categoryIds": [
-    "architecture",
-    "causality",
-    "tree",
-    "systems"
+    "draft-architecture",
+    "intra-block-causality",
+    "tree-search",
+    "dynamic-budgeting"
   ],
   "features": {
     "briefs": false,
@@ -35,9 +35,9 @@
   },
   "scope": "以 DDTree 与 DSpark 为起点，追踪草稿树在并发负载与验证预算约束下的取舍：树开多大划算、什么时候必须裁剪、收益究竟来自接受长度还是端到端吞吐。",
   "counts": {
-    "methods": 39,
-    "relations": 47,
-    "benchmarks": 43,
-    "briefs": 26
+    "methods": 15,
+    "relations": 13,
+    "benchmarks": 18,
+    "briefs": 15
   }
 }

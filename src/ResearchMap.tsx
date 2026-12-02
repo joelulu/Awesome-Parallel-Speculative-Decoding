@@ -53,8 +53,13 @@ function MapCanvas({ methods, categories, relations, focusId, focusKey, onRead }
   const nodesReady = useNodesInitialized();
   const latestMethods = useMemo(() => [...methods].filter(method => method.id !== atlas.rootId && method.date).sort((a,b) => comparePublication(b,a)).slice(0,3), [methods]);
   const latestIds = useMemo(() => new Set(latestMethods.map(method => method.id)), [latestMethods]);
+  const activeCategories = useMemo(() => {
+    const used = new Set(methods.filter(m => m.id !== atlas.rootId).map(m => m.category));
+    const nonEmpty = categories.filter(c => used.has(c.id));
+    return nonEmpty.length ? nonEmpty : categories;
+  }, [methods, categories]);
   // NEW 徽标会和标题挤在同一行，节点宽度必须先知道哪几篇要带徽标。
-  const timeline = useMemo(() => buildTimeline(methods, categories, atlas.rootId, latestIds), [methods, categories, latestIds]);
+  const timeline = useMemo(() => buildTimeline(methods, activeCategories, atlas.rootId, latestIds), [methods, activeCategories, latestIds]);
   const latestMethod = latestMethods[0] ?? null;
   const methodIndex = useMemo(() => new Map([timeline.root, ...timeline.methods].map(node => [node.id, node])), [timeline]);
   const duration = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;

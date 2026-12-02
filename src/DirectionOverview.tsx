@@ -1,0 +1,311 @@
+import { useMemo, useState, type CSSProperties } from 'react';
+import { ArrowUpRight, ChevronDown, ChevronRight, LocateFixed, Sparkles, Star } from 'lucide-react';
+import type { Category, DirectionSortMode, Method, Stars } from './types';
+import { dateValue, groupCategories, isRecentMethod, sortDirectionMethods } from './lib/catalog.mjs';
+import { methodFacetChips, relatedRadarEvents } from './lib/facets';
+
+type Props = {
+  methods: Method[];
+  allMethods: Method[];
+  categories: Category[];
+  stars: Stars;
+  rootId: string;
+  referenceDate: string;
+  hasActiveFilters: boolean;
+  onRead: (id: string) => void;
+  onLocate: (id: string) => void;
+};
+
+const SORT_OPTIONS: { id: DirectionSortMode; label: string }[] = [
+  { id: 'default', label: '默认（标杆+最新）' },
+  { id: 'importance', label: '按影响力' },
+  { id: 'chronological', label: '按时间正序' },
+];
+
+export default function DirectionOverview({
+  methods,
+  allMethods,
+  categories,
+  stars,
+  rootId,
+  referenceDate,
+  hasActiveFilters,
+  onRead,
+  onLocate,
+}: Props) {
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [sortByCategory, setSortByCategory] = useState<Record<string, DirectionSortMode>>({});
+
+  const groups = useMemo(() => groupCategories(categories), [categories]);
+
+  const byCategory = useMemo(() => {
+    const map = new Map<string, Method[]>();
+    for (const c of categories) map.set(c.id, []);
+    for (const m of methods) {
+      const list = map.get(m.category);
+      if (list) list.push(m);
+    }
+    return map;
+  }, [methods, categories]);
+
+  const totalByCategory = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const m of allMethods) map.set(m.category, (map.get(m.category) ?? 0) + 1);
+    return map;
+  }, [allMethods]);
+
+  const allExpanded = useMemo(
+    () => categories.length > 0 && categories.every(c => Boolean(expanded[c.id])),
+    [categories, expanded],
+  );
+
+  function toggleCategory(id: string) {
+    setExpanded(prev => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  function toggleAll() {
+    const next = !allExpanded;
+    const state: Record<string, boolean> = {};
+    for (const c of categories) state[c.id] = next;
+    setExpanded(state);
+  }
+
+  if (!methods.length) {
+    return (
+      <div className="direction-empty">
+        <p>当前筛选条件下暂无匹配方法。可尝试减少快捷标签组合或关闭“只看标杆与近 30 天新增”。</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="direction-overview" data-view="directions">
+      <div className="direction-overview-bar">
+        <p>
+          按 <b>{groups.length}</b> 个一级主题、<b>{categories.length}</b> 个互斥方向收纳{' '}
+          <b>{methods.length}</b>
+          {hasActiveFilters ? ` / ${allMethods.length}` : ''} 篇工作；折叠态先看方向定位、标杆与近 30 天动态，展开后可切换排序直达卡片或关系图。
+        </p>
+        <button type="button" className="direction-expand-all" onClick={toggleAll}>
+          {allExpanded ? '全部收起' : '展开全部子类'}
+        </button>
+      </div>
+
+      <div className="direction-groups">
+        {groups.map(group => {
+          const groupMethodCount = group.categories.reduce(
+            (sum, cat) => sum + (byCategory.get(cat.id)?.length ?? 0),
+            0,
+          );
+          if (hasActiveFilters && groupMethodCount === 0) return null;
+
+          return (
+            <section
+              key={group.id}
+              className="direction-group"
+              style={{ '--group-color': group.color } as CSSProperties}
+              aria-labelledby={`group-${group.id}`}
+            >
+              <header className="direction-group-header">
+                <div className="direction-group-title">
+                  <span className="direction-group-dot" aria-hidden="true" />
+                  <h3 id={`group-${group.id}`}>{group.name}</h3>
+                  <span className="direction-group-meta">
+                    {group.categories.length} 个子类 · {groupMethodCount} 篇
+                  </span>
+                </div>
+              </header>
+
+              <div className="direction-subgrid">
+                {group.categories.map(cat => {
+                  const items = byCategory.get(cat.id) ?? [];
+                  if (hasActiveFilters && items.length === 0) return null;
+
+                  const totalCount = totalByCategory.get(cat.id) ?? items.length;
+                  const isOpen = Boolean(expanded[cat.id]);
+                  const sortMode: DirectionSortMode = sortByCategory[cat.id] ?? 'default';
+                  const sorted = sortDirectionMethods(items, sortMode, stars, rootId);
+                  const anchors = sortDirectionMethods(
+                    items.filter(m => m.anchor),
+                    'default',
+                    stars,
+                    rootId,
+                  );
+                  const recentItems = [...items]
+                    .filter(m => isRecentMethod(m, referenceDate, 30))
+                    .sort((a, b) => dateValue(b.date) - dateValue(a.date) || a.id.localeCompare(b.id));
+                  const latestTwo = [...items]
+                    .filter(m => m.date)
+                    .sort((a, b) => dateValue(b.date) - dateValue(a.date) || a.id.localeCompare(b.id))
+                    .slice(0, 2);
+
+                  return (
+                    <article
+                      key={cat.id}
+                      className={`direction-card ${isOpen ? 'is-expanded' : ''}`}
+                      style={{ '--branch': cat.color } as CSSProperties}
+                      data-category-card={cat.id}
+                    >
+                      <div className="direction-card-head">
+                        <button
+                          type="button"
+                          className="direction-card-toggle"
+                          aria-expanded={isOpen}
+                          onClick={() => toggleCategory(cat.id)}
+                        >
+                          <span className="direction-card-chevron" aria-hidden="true">
+                            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                          </span>
+                          <span className="direction-card-name">
+                            <strong>{cat.name}</strong>
+                            <small>{cat.english}</small>
+                          </span>
+                        </button>
+                        <div className="direction-card-badges">
+                          {recentItems.length > 0 && (
+                            <span className="direction-recent-badge" title="近 30 天新增">
+                              <Sparkles size={11} /> 近 30 天 +{recentItems.length}
+                            </span>
+                          )}
+                          <span className="direction-count-badge">
+                            {hasActiveFilters ? `${items.length}/${totalCount}` : `${items.length} 篇`}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="direction-card-desc">{cat.description}</p>
+
+                      <div className="direction-preview-rows">
+                        {anchors.length > 0 && (
+                          <div className="direction-preview-line">
+                            <span className="direction-preview-label">
+                              <Star size={11} /> 标杆
+                            </span>
+                            <div className="direction-preview-links">
+                              {anchors.map(m => (
+                                <button
+                                  key={m.id}
+                                  type="button"
+                                  className="direction-anchor-chip"
+                                  onClick={() => onRead(m.id)}
+                                  title={`${m.name} · ${m.summary}`}
+                                >
+                                  ★ {m.name}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {latestTwo.length > 0 && (
+                          <div className="direction-preview-line">
+                            <span className="direction-preview-label">最新</span>
+                            <div className="direction-preview-links">
+                              {latestTwo.map(m => (
+                                <button
+                                  key={m.id}
+                                  type="button"
+                                  className="direction-latest-chip"
+                                  onClick={() => onRead(m.id)}
+                                  title={`${m.name} (${m.dateLabel}) · ${m.summary}`}
+                                >
+                                  <span>{m.name}</span>
+                                  <time>{m.date ? m.date.slice(5) : m.dateLabel}</time>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {isOpen && (
+                        <div className="direction-expanded-body">
+                          <div className="direction-sort-bar" role="group" aria-label={`${cat.name} 排序方式`}>
+                            <span className="direction-sort-label">排序</span>
+                            {SORT_OPTIONS.map(opt => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                className={sortMode === opt.id ? 'selected' : ''}
+                                aria-pressed={sortMode === opt.id}
+                                onClick={() => setSortByCategory(prev => ({ ...prev, [cat.id]: opt.id }))}
+                              >
+                                {opt.label}
+                              </button>
+                            ))}
+                          </div>
+
+                          <ul className="direction-method-list">
+                            {sorted.map(method => {
+                              const recent = isRecentMethod(method, referenceDate, 30);
+                              const chips = methodFacetChips(method).slice(0, 4);
+                              const prs = relatedRadarEvents(method.id);
+                              return (
+                                <li key={method.id} className="direction-method-item">
+                                  <div className="direction-method-main">
+                                    <div className="direction-method-title-row">
+                                      <button
+                                        type="button"
+                                        className="direction-method-name"
+                                        onClick={() => onRead(method.id)}
+                                      >
+                                        {method.name}
+                                      </button>
+                                      {method.anchor && <span className="anchor-badge">★ 标杆</span>}
+                                      {recent && <span className="recent-pill">NEW</span>}
+                                      <span className="direction-method-imp" title={method.importanceBasis}>
+                                        ★ {method.importance}
+                                      </span>
+                                      <time className="direction-method-date">{method.dateLabel}</time>
+                                    </div>
+                                    <p className="direction-method-summary">{method.summary}</p>
+                                    {(chips.length > 0 || prs.length > 0) && (
+                                      <div className="direction-method-chips">
+                                        {chips.map(chip => (
+                                          <span key={chip.key} className={`facet-chip facet-tone-${chip.tone}`}>
+                                            {chip.label}
+                                          </span>
+                                        ))}
+                                        {prs.length > 0 && (
+                                          <span className="facet-chip facet-tone-pr">
+                                            {prs.length} 条工程 PR
+                                          </span>
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
+                                  <div className="direction-method-actions">
+                                    <button
+                                      type="button"
+                                      className="direction-action-btn"
+                                      onClick={() => onRead(method.id)}
+                                      title={`阅读 ${method.name} 详情卡片`}
+                                    >
+                                      详情 <ArrowUpRight size={13} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="direction-action-btn"
+                                      onClick={() => onLocate(method.id)}
+                                      title={`在星球关系图中定位 ${method.name}`}
+                                    >
+                                      <LocateFixed size={13} /> 地图
+                                    </button>
+                                  </div>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

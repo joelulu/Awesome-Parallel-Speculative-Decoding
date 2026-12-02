@@ -1,14 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recommend,filterMethods,chooseBrief,todayInShanghai } from '../src/lib/catalog.mjs';
+import { recommend, filterMethods, filterWorkbenchMethods, sortDirectionMethods, groupCategories, chooseBrief, todayInShanghai } from '../src/lib/catalog.mjs';
 import { validateData,loadData } from '../scripts/validate-data.mjs';
 import { updateStars } from '../scripts/update-stars.mjs';
 import { parseBrief } from '../scripts/sync-briefs.mjs';
 const data=await loadData();
 test('catalog and all deep-link targets are valid',()=>assert.deepEqual(validateData(data),[]));
 test('broken cross-reference prevents publication',()=>assert.ok(validateData({...data,relations:[...data.relations,{...data.relations[0],target:'missing'}]}).length));
+test('invalid anchor or facets enum prevents publication',()=>{
+  const badAnchor=[{...data.methods[0],anchor:'yes'},...data.methods.slice(1)];
+  assert.ok(validateData({...data,methods:badAnchor}).some(e=>e.includes('anchor')));
+  const badFacet=[{...data.methods[0],facets:{...data.methods[0].facets,trainingCost:'unknown'}},...data.methods.slice(1)];
+  assert.ok(validateData({...data,methods:badFacet}).some(e=>e.includes('trainingCost')));
+});
 test('recommendations retain the foundation and cover all research directions',()=>{const result=recommend(data.methods,{},data.categories.length,Date.parse('2026-09-24'));assert.equal(result[0].id,'dflash');assert.equal(result.length,data.categories.length);assert.equal(new Set(result.map(m=>m.category)).size,data.categories.length);assert.equal(new Set(result.map(m=>m.id)).size,data.categories.length);});
 test('search combines Chinese questions, category and code filters',()=>{assert.ok(filterMethods(data.methods,'并行').length);assert.ok(filterMethods(data.methods,'dflash','all',true).every(m=>m.code.length));assert.equal(filterMethods(data.methods,'nonexistent-paper').length,0);});
+test('direction sorting keeps dflash first and groups categories into 5+1 parent groups',()=>{
+  const def=sortDirectionMethods(data.methods,'default',data.stars,'dflash');
+  assert.equal(def[0].id,'dflash');
+  assert.ok(def[1].anchor);
+  const imp=sortDirectionMethods(data.methods,'importance',data.stars,'dflash');
+  assert.equal(imp[0].id,'dflash');
+  const chr=sortDirectionMethods(data.methods,'chronological',data.stars,'dflash');
+  assert.equal(chr[0].id,'dflash');
+  const groups=groupCategories(data.categories);
+  assert.equal(groups.length,6);
+  assert.equal(groups.reduce((n,g)=>n+g.categories.length,0),13);
+});
+test('workbench quick tags filter accurately and preserve root for map views',()=>{
+  const tf=filterWorkbenchMethods(data.methods,{quickTags:['training_free']});
+  assert.ok(tf.length>0 && tf.every(m=>m.facets.trainingCost==='training_free'));
+  const tfWithRoot=filterWorkbenchMethods(data.methods,{quickTags:['training_free'],alwaysKeepRootId:'dflash'});
+  assert.equal(tfWithRoot[0].id,'dflash');
+  const recent=filterWorkbenchMethods(data.methods,{anchorOrRecentOnly:true,referenceDate:'2026-12-02'});
+  assert.ok(recent.length>=30 && recent.length<data.methods.length);
+});
 test('brief selection does not label stale or future data as today',()=>{const result=chooseBrief([{date:'2026-09-08'},{date:'2026-09-10'}],'2026-09-09');assert.equal(result.date,'2026-09-08');assert.equal(todayInShanghai(new Date('2026-09-08T17:00:00Z')),'2026-09-09');});
 test('failed GitHub request preserves known stars without inventing zero',async()=>{const old={'z-lab/dflash':{count:123,updatedAt:'2026-09-08'}};const result=await updateStars([data.methods[0]],old,async()=>({ok:false,status:403}));assert.deepEqual(result.output,old);assert.equal(result.failures.length,1);});
 test('star refresh skips unavailable code and removes stale snapshots',async()=>{const unavailable={...data.methods[0],code:[{...data.methods[0].code[0],repo:'naver-ai/VAT',availability:'unavailable'}]};let calls=0;const result=await updateStars([unavailable],{'naver-ai/VAT':{count:2,updatedAt:'2026-10-08'}},async()=>{calls++;throw new Error('unexpected request')});assert.deepEqual(result.output,{});assert.equal(calls,0);assert.deepEqual(result.failures,[]);});

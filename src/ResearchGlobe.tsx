@@ -19,11 +19,22 @@ const citationEdges: GraphEdge[] = atlas.features.citations
   ? citations.map(edge => ({ ...edge, type: 'cites', note: edge.note ?? '', evidenceUrl: edge.evidenceUrl ?? '' }))
   : [];
 const neutralView = { x: 0, y: 0, zoom: 1 };
-// 深色星图需要比日间配色更亮的点。按分类顺序取色，这样任何专题都能拿到一套
-// 可读的调色板；默认专题的 7 个分类顺序与历史配色一一对应，视觉不变。
+// 深色星图需要比日间配色更亮的点。优先按 5 大类（+其他）父色系映射，保证大类内视觉一致；
+// 没有 groupId 的独立专题按分类顺序从 7 色调色板取色。
+const groupDarkPalette: Record<string, string> = {
+  'draft-generation': '#77b8ff',
+  'draft-training': '#ffcb79',
+  'cross-round-loop': '#c4a6ff',
+  'budget-memory': '#5fe0cf',
+  'special-multimodal': '#ff8eb8',
+  'other-group': '#a5b4c7',
+};
 const darkPalette = ['#77b8ff', '#ffcb79', '#6ce0ba', '#ff8ea9', '#b6a0ff', '#f28de5', '#69dce9'];
 const globeColors: Record<string, string> = Object.fromEntries(
-  catalogCategories.map((category, index) => [category.id, darkPalette[index % darkPalette.length]]),
+  catalogCategories.map((category, index) => [
+    category.id,
+    (category.groupId && groupDarkPalette[category.groupId]) || darkPalette[index % darkPalette.length],
+  ]),
 );
 
 export default function ResearchGlobe({ methods, categories, relations, focusId, focusKey, onRead }: Props) {
@@ -44,8 +55,9 @@ export default function ResearchGlobe({ methods, categories, relations, focusId,
     ['extends', 'combines', 'related'].includes(relation.type) && catalog.has(relation.source) && catalog.has(relation.target)), [relations, catalog]);
   const latest = useMemo(() => new Set(methods.filter(method => method.id !== rootId && method.date)
     .sort((a, b) => b.date!.localeCompare(a.date!)).slice(0, 3).map(method => method.id)), [methods]);
-  const current = catalog.get(selected);
-  const local = focused && !!current;
+  const effectiveSelected = catalog.has(selected) ? selected : rootId;
+  const current = catalog.get(effectiveSelected);
+  const local = focused && catalog.has(selected) && !!current;
   const layerEdges: GraphEdge[] = layer === 'citations' ? citationEdges : verified;
   const direct = local ? layerEdges.filter(edge => edge.source === selected || edge.target === selected) : [];
   const upstream = direct.filter(edge => edge.type !== 'related' && (layer === 'lineage' ? edge.target : edge.source) === selected);

@@ -6,5 +6,37 @@
     "location": "§1，引文 [4]",
     "evidenceUrl": "https://liranringel.github.io/ddtree/DDTree.pdf#page=2",
     "note": "将 DFlash 的逐位置草稿分布用于候选树构建。"
+  },
+  {
+    "source": "domino",
+    "target": "dflash",
+    "role": "技术背景",
+    "location": "§1，Chen et al. (2026)",
+    "evidenceUrl": "https://arxiv.org/pdf/2605.29707#page=2",
+    "note": "以 DFlash 说明全并行起草及其块内依赖建模问题。"
+  },
+  {
+    "source": "dneo",
+    "target": "dflash",
+    "role": "架构与实验对照",
+    "location": "§3–5",
+    "evidenceUrl": "https://arxiv.org/html/2611.21925v1",
+    "note": "原文以 DFlash、DFlash 2 和 DSpark 为架构与实验对照。值得纳入 Draft Quality 长期路线；Qwen3-4B 的优势在采样下更明显，贪心时 GPQA 与 MT-Bench 的速度低于 DFlash。"
+  },
+  {
+    "source": "cpa",
+    "target": "dflash",
+    "role": "方法背景与对照",
+    "location": "§1，引文 Chen et al. 2026a",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.31112v1#page=1",
+    "note": "DFlash 是本文讨论和改进的并行块骨干。"
+  },
+  {
+    "source": "cpa",
+    "target": "dspark",
+    "role": "方法背景与对照",
+    "location": "§1，引文 Cheng et al. 2026",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.31112v1#page=1",
+    "note": "用 DSpark 说明 Markov 块内修正，同列于主表。"
   }
 ]

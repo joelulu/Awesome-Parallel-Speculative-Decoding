@@ -35,6 +35,8 @@ export const WEIGHTS = {
   ancestor: 0.5,      // 它继承了多少前序工作（越会站在别人肩上越靠后）
   categoryFirst: 1.5, // 是否开创了所在研究方向
   code: 1.5,          // 是否有可用代码
+  engineReady: 1.4,   // 是否已进入主流推理/训练框架（vLLM/SGLang/TRT-LLM/SpecForge/Speculators）
+  tier1Lab: 0.8,      // 是否来自一线工业或顶尖研究机构
   verified: 0.8,      // 条目本身是否已核验
   confirmed: 0.6,     // 论文身份是否已确认
   pinned: 2.0,        // 编辑置顶（人工信号，权重刻意低于结构信号）
@@ -42,6 +44,8 @@ export const WEIGHTS = {
 
 /** 目标分布：8% / 23% / 38%，剩下归入 2 分。任何一层都不允许再次通胀。 */
 export const TIER_SHARE = { 5: 0.10, 4: 0.23, 3: 0.38 };
+
+const ENGINE_FACETS = new Set(['vllm', 'sglang', 'trt_llm', 'specforge', 'speculators']);
 
 /** 计算每个方法的结构分与信号明细。纯函数，测试与 CI 都复用它。 */
 export function scoreMethods({ methods, relations, benchmarks, citations = [], categories = [] }) {
@@ -75,6 +79,7 @@ export function scoreMethods({ methods, relations, benchmarks, citations = [], c
   const firstIds = new Set([...firstInCategory.values()].map(method => method.id));
 
   return methods.map(method => {
+    const engFacets = method.facets?.engineering ?? [];
     const signals = {
       baseline: baselineIn.get(method.id) ?? 0,
       inherit: inherit.get(method.id) ?? 0,
@@ -83,6 +88,8 @@ export function scoreMethods({ methods, relations, benchmarks, citations = [], c
       ancestor: ancestor.get(method.id) ?? 0,
       categoryFirst: firstIds.has(method.id),
       code: method.code.some(link => !['unavailable', 'placeholder'].includes(link.availability ?? 'available')),
+      engineReady: engFacets.some(item => ENGINE_FACETS.has(item)),
+      tier1Lab: engFacets.includes('tier1_lab'),
       verified: method.status === 'verified',
       confirmed: method.citationStatus === 'confirmed',
       pinned: Boolean(method.pinned),
@@ -138,6 +145,8 @@ export function describeBasis(signals) {
   if (signals.cited) parts.push(`被库内 ${signals.cited} 篇引用`);
   if (signals.benchmark) parts.push(`${signals.benchmark} 组可核验实验`);
   if (signals.categoryFirst) parts.push('方向首篇');
+  if (signals.engineReady) parts.push('主流引擎已适配');
+  if (signals.tier1Lab) parts.push('一线机构工作');
   if (!parts.length) parts.push('暂无结构与实验证据，层级由时间与来源定位');
   return parts.join(' · ');
 }

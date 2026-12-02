@@ -1,51 +1,145 @@
 [
   {
-    "id": "architecture",
-    "name": "能力与架构",
-    "description": "更强的并行 drafter",
+    "id": "draft-architecture",
+    "name": "草稿器结构与特征注入",
+    "description": "改并行草稿器骨干、宽度或目标隐藏层特征注入，提升单次前向的草稿上限",
     "color": "#2563ad",
-    "english": "Draft Quality"
+    "english": "Draft Architecture",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "training",
-    "name": "训练目标对齐",
-    "description": "让训练关注连续接受",
-    "color": "#a6650a",
-    "english": "Training"
+    "id": "intra-block-causality",
+    "name": "块内因果修正",
+    "description": "在保持并行起草的同时补回块内 token 依赖，减少独立预测拼出的错误前缀",
+    "color": "#1d4ed8",
+    "english": "Intra-block Causality",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "causality",
-    "name": "因果与相关性",
-    "description": "找回块内 token 依赖",
-    "color": "#168071",
-    "english": "Causality"
+    "id": "tree-search",
+    "name": "树与多路径",
+    "description": "从单链走向前缀闭合候选树，在固定验证预算下把概率质量押在更高收益路径",
+    "color": "#3b82f6",
+    "english": "Tree & Multi-path",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "tree",
-    "name": "树与路径选择",
-    "description": "从单一路径到候选树",
-    "color": "#b44864",
-    "english": "Candidate Search"
+    "id": "retrieval-grammar",
+    "name": "检索与语法辅助",
+    "description": "用上下文 n-gram 检索或确定性语法约束替代无效 mask，减少可预知 token 的草拟与验证开销",
+    "color": "#0284c7",
+    "english": "Retrieval & Grammar",
+    "groupId": "draft-generation",
+    "groupName": "草稿怎么生成",
+    "groupColor": "#2563ad",
+    "groupOrder": 1
   },
   {
-    "id": "systems",
-    "name": "验证与动态预算",
-    "description": "让接受收益覆盖验证成本",
-    "color": "#7359a5",
-    "english": "Verification Cost"
+    "id": "training-objective",
+    "name": "改损失与训练目标",
+    "description": "把静态逐位置 CE 改为对齐连续接受长度、首拒位置与期望解码轮数的目标函数",
+    "color": "#b45309",
+    "english": "Training Objectives",
+    "groupId": "draft-training",
+    "groupName": "草稿怎么训练",
+    "groupColor": "#b45309",
+    "groupOrder": 2
   },
   {
-    "id": "reuse",
-    "name": "跨轮状态复用",
-    "description": "保留拒绝轨迹与 verifier 信息",
-    "color": "#b56bc5",
-    "english": "Cross-round Reuse"
+    "id": "post-training-opd",
+    "name": "后训练与 OPD",
+    "description": "用 on-policy rollout 蒸馏、在线协同训练或推理期适配消除训练与真实投机分布偏移",
+    "color": "#d97706",
+    "english": "Post-training & OPD",
+    "groupId": "draft-training",
+    "groupName": "草稿怎么训练",
+    "groupColor": "#b45309",
+    "groupOrder": 2
   },
   {
-    "id": "extensions",
-    "name": "多模态与扩展",
-    "description": "走向更广的模型与场景",
-    "color": "#168296",
-    "english": "Beyond text"
+    "id": "rejected-state-reuse",
+    "name": "被拒状态复用",
+    "description": "回收上一轮已计算但被拒绝的 verifier 隐藏状态，作为下一轮草稿的条件或移位锚点",
+    "color": "#7c3aed",
+    "english": "Rejected State Reuse",
+    "groupId": "cross-round-loop",
+    "groupName": "跨轮复用与循环",
+    "groupColor": "#7c3aed",
+    "groupOrder": 3
+  },
+  {
+    "id": "macro-parallel-loop",
+    "name": "多轮循环与边验边猜",
+    "description": "在验证前连续多轮起草或把下一块草拟与当前验证异步重叠，把草稿器移出关键路径",
+    "color": "#9333ea",
+    "english": "Multi-round & Overlap",
+    "groupId": "cross-round-loop",
+    "groupName": "跨轮复用与循环",
+    "groupColor": "#7c3aed",
+    "groupOrder": 3
+  },
+  {
+    "id": "dynamic-budgeting",
+    "name": "动态预算与调度",
+    "description": "按并发负载、请求难度与硬件延迟模型动态分配草稿长度和验证预算，避免高并发浪费",
+    "color": "#0f766e",
+    "english": "Dynamic Budgeting",
+    "groupId": "budget-memory",
+    "groupName": "长度调度与显存",
+    "groupColor": "#0f766e",
+    "groupOrder": 4
+  },
+  {
+    "id": "long-context-memory",
+    "name": "长上下文与去草稿 KV",
+    "description": "去掉独立草稿 KV 或将草稿注意力收窄为固定成本窗口，解决超长上下文稀释与显存膨胀",
+    "color": "#0d9488",
+    "english": "Long Context & No-KV",
+    "groupId": "budget-memory",
+    "groupName": "长度调度与显存",
+    "groupColor": "#0f766e",
+    "groupOrder": 4
+  },
+  {
+    "id": "looped-transformer",
+    "name": "Looped Transformer",
+    "description": "面向循环层/迭代精炼骨干的自投机流水线与低秩并行迭代修正",
+    "color": "#be185d",
+    "english": "Looped Transformer",
+    "groupId": "special-multimodal",
+    "groupName": "特殊模型与多模态",
+    "groupColor": "#be185d",
+    "groupOrder": 5
+  },
+  {
+    "id": "multimodal",
+    "name": "多模态",
+    "description": "将并行块扩散投机解码扩展至 VLM、文档 OCR 与自动驾驶 VLA 场景",
+    "color": "#db2777",
+    "english": "Multimodal",
+    "groupId": "special-multimodal",
+    "groupName": "特殊模型与多模态",
+    "groupColor": "#be185d",
+    "groupOrder": 5
+  },
+  {
+    "id": "other",
+    "name": "有损验证 / 评测 / 相邻路线",
+    "description": "收录有损近似验证、高并发能耗实证评测与相邻扩散修正路线，与主流无损 DFlash 脉络区分",
+    "color": "#64748b",
+    "english": "Lossy / Eval / Adjacent",
+    "groupId": "other-group",
+    "groupName": "其他",
+    "groupColor": "#64748b",
+    "groupOrder": 6
   }
 ]

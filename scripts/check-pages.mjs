@@ -25,15 +25,21 @@ try {
     await page.locator('#daily .brief-intro h3').waitFor();
     const title = await page.locator('#daily .brief-intro h3').textContent();
     const count = await page.locator('.intro-meta').textContent();
-    const hasDefaultGlobe = await page.getByRole('button', { name: '星球关系图', exact: true, pressed: true }).count();
-    const hasResearchDetails = await page.locator('.globe-frame[data-method-links]').count();
-    if (title === brief.title && count.includes(methods.length + '') && hasDefaultGlobe && hasResearchDetails) { ready = true; break; }
+    const hasDefaultDirections = await page.getByRole('button', { name: '方向总览', exact: true, pressed: true }).count();
+    const hasDirectionsView = await page.locator('[data-view="directions"]').count();
+    if (title === brief.title && count.includes(methods.length + '') && hasDefaultDirections && hasDirectionsView) { ready = true; break; }
     await page.waitForTimeout(5000);
   }
   assert.ok(ready, 'Pages has not served the expected catalog/brief yet');
+  assert.equal(await page.locator('[data-category-card]').count(), 13);
+  await page.screenshot({ path: path.join(output, 'home.png') });
+
+  // Switch to globe and verify dark stage
+  await page.getByRole('button', { name: '星球关系图', exact: true }).click();
   await page.getByRole('button', { name: '聚焦 DFlash', exact: true }).waitFor();
   assert.equal(await page.locator('.globe-stage').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(9, 15, 29)');
-  await page.screenshot({ path: path.join(output, 'home.png') });
+
+  // Switch to timeline
   await page.getByRole('button', { name: '平行时间线', exact: true }).click();
   await page.locator('.react-flow__node[data-id="dspine"]').waitFor();
   assert.equal(await page.locator('#daily .brief-list > li').count(), Math.min(5, brief.items.length));
@@ -73,11 +79,11 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.cards-grid .method-card').length === 1);
   assert.equal(await page.locator('#method-ubtree').count(), 1);
   await search.fill('');
-  await page.locator('.map-legend button').filter({ hasText: '多模态与扩展' }).click();
-  await page.waitForFunction(() => [...document.querySelectorAll('.cards-grid .paper-primary-tag')].every(element => element.textContent === '多模态与扩展'));
+  await page.locator('.map-legend button').filter({ hasText: /^多模态$/ }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll('.cards-grid .paper-primary-tag')].every(element => element.textContent.includes('多模态')));
   const cardIds = await page.locator('.cards-grid .method-card').evaluateAll(elements => elements.map(element => element.id.replace('method-', '')));
   assert.ok(cardIds.length > 0);
-  assert.ok(cardIds.every(id => methods.find(method => method.id === id)?.category === 'extensions'));
+  assert.ok(cardIds.every(id => methods.find(method => method.id === id)?.category === 'multimodal'));
 
   const methodIds = methods.map(method => method.id);
   const boxes = await page.locator('.react-flow__node').evaluateAll((elements, ids) =>
@@ -97,9 +103,7 @@ try {
   await page.getByRole('button', { name: '返回全图', exact: true }).click();
   assert.equal(await page.locator('.globe-node').count(), methods.length);
   const ddtree = page.getByRole('button', { name: '聚焦 DDTree', exact: true });
-  const searchMap = page.getByRole('textbox', { name: '搜索方法、问题或关键词' });
-  await searchMap.fill('DDTree');
-  await searchMap.press('Enter');
+  await ddtree.click();
   await page.locator('.globe-stage .globe-node[aria-pressed=true][aria-label="聚焦 DDTree"]').waitFor();
   assert.ok((await page.locator('.globe-node').count()) < methods.length);
   assert.equal(await ddtree.getAttribute('aria-pressed'), 'true');
@@ -131,9 +135,11 @@ try {
   assert.ok(await page.locator('#method-ddtree').getByRole('article', { name: 'DDTree 研究详情' }).isVisible());
   await methodNotes.click();
   await page.getByRole('button', { name: '技术演进', exact: true }).click();
+  const searchMap = page.getByRole('textbox', { name: '搜索方法、问题或关键词' });
   for (const methodName of ['JetSpec', 'JetSpec++', 'DSpark', 'DDTree', 'JetSpec', 'SpecOPD']) {
     await searchMap.fill(methodName);
     await searchMap.press('Enter');
+    await searchMap.fill('');
     await page.locator('.globe-selection').getByRole('article', { name: methodName + ' 研究详情', exact: true }).waitFor();
     assert.equal(await page.locator('.globe-selection .globe-research-card').count(), 1);
   }
@@ -145,12 +151,14 @@ try {
   });
   await usedAsBaseline.getByRole('button', { name: 'SpecOPD', exact: true }).waitFor();
   assert.equal(await page.locator('.globe-selection .globe-research-card').count(), 1);
+  await page.getByRole('button', { name: '工程雷达', exact: true }).click();
+  assert.ok(await page.locator('.workbench-radar-panel .radar-card').count() > 0);
   await page.getByRole('button', { name: '平行时间线', exact: true }).click();
   await page.locator('.react-flow__node[data-id="ddtree"]').waitFor();
 
   assert.deepEqual(pageErrors, []);
   const report = { commit: process.env.GITHUB_SHA, url: url.href, status: 'success', methods: methods.length,
-    brief: brief.date, checkedFeaturedCards: ids, checks: ['home', 'dark globe by default', 'daily', 'real covers', 'Chinese abstracts', 'map hover', 'map-to-card link', 'search', 'direction filter', 'no overlap', 'NEW badges', 'globe switch', 'globe search focus', 'globe zoom', 'upstream layout', 'globe evidence', 'citation direction and source', 'same-topic methods', 'globe paper card', 'no page errors'] };
+    brief: brief.date, checkedFeaturedCards: ids, checks: ['home directions overview', 'dark globe switch', 'daily', 'real covers', 'Chinese abstracts', 'map hover', 'map-to-card link', 'search', 'direction filter', 'no overlap', 'NEW badges', 'globe focus', 'globe zoom', 'upstream layout', 'globe evidence', 'citation direction and source', 'same-topic methods', 'globe paper card', 'engineering radar tab', 'no page errors'] };
   await writeFile(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } catch (error) {
