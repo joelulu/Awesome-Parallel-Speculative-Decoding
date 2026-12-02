@@ -131,6 +131,18 @@ export default function MethodMindMap({
         <div className="mindmap-controls">
           {!collapsed && (
             <>
+              {mode === 'summary' && expandedCatIds.length > 0 && (
+                <button
+                  type="button"
+                  className="mindmap-mode-btn"
+                  data-mindmap-collapse-branches
+                  onClick={() => setExpandedCatIds([])}
+                >
+                  <Minimize2 size={13} />
+                  <span>收起已展开 ({expandedCatIds.length})</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 className={`mindmap-mode-btn ${mode === 'full' ? 'is-active' : ''}`}
@@ -319,12 +331,14 @@ export default function MethodMindMap({
                 {/* L3 Method Leaves & +More chips */}
                 {layout.leaves.map(leaf => {
                   if (leaf.kind === 'more') {
+                    const isCollapseChip = leaf.hiddenCount === 0;
                     return (
                       <button
                         key={leaf.id}
                         type="button"
-                        data-mindmap-more={leaf.categoryId}
-                        className="mindmap-node mindmap-node-more"
+                        data-mindmap-more={isCollapseChip ? undefined : leaf.categoryId}
+                        data-mindmap-less={isCollapseChip ? leaf.categoryId : undefined}
+                        className={`mindmap-node mindmap-node-more ${isCollapseChip ? 'is-collapse' : ''}`}
                         style={
                           {
                             left: leaf.x,
@@ -335,7 +349,7 @@ export default function MethodMindMap({
                           } as CSSProperties
                         }
                         onClick={() => toggleCategoryLeaves(leaf.categoryId)}
-                        title="原地展开该子类的全部方法"
+                        title={isCollapseChip ? '收起该子类，仅保留标杆' : '原地展开该子类的全部方法'}
                       >
                         {leaf.label}
                       </button>

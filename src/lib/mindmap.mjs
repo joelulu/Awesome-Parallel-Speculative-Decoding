@@ -224,6 +224,10 @@ export function buildMindMap({
       let hiddenCount = 0;
 
       if (!dimmed && items.length > 0) {
+        const anchors = items.filter(m => m.anchor);
+        const summaryShown = anchors.length > 0 ? anchors : items.slice(0, 2);
+        const canCollapseInSummary = mode === 'summary' && !hasActiveFilters && expandedSet.has(cat.id) && items.length > summaryShown.length;
+
         if (isExpanded) {
           for (const m of items) {
             const anchor = Boolean(m.anchor);
@@ -234,11 +238,18 @@ export function buildMindMap({
             );
             chips.push({ kind: 'method', method: m, label: m.name, anchor, recent, width });
           }
+          if (canCollapseInSummary) {
+            const lessLabel = '收起';
+            chips.push({
+              kind: 'more',
+              label: lessLabel,
+              hiddenCount: 0,
+              width: 52,
+            });
+          }
         } else {
-          const anchors = items.filter(m => m.anchor);
-          const shown = anchors.length > 0 ? anchors : items.slice(0, 2);
-          hiddenCount = Math.max(0, items.length - shown.length);
-          for (const m of shown) {
+          hiddenCount = Math.max(0, items.length - summaryShown.length);
+          for (const m of summaryShown) {
             const anchor = Boolean(m.anchor);
             const recent = isRecentMethod(m, referenceDate, 30);
             const width = Math.min(
