@@ -52,23 +52,46 @@ check(
 );
 check(views.hasDirections && views.categoryCards === 13, `默认首页为方向总览且渲染 13 个子类卡片（实际 ${views.categoryCards}）`);
 
-// 2. 在方向总览点击展开一个子类并验证排序切换，再测试顶部快捷胶囊过滤
-const firstToggle = await page.$('.direction-card-toggle');
-if (firstToggle) {
-  await firstToggle.click();
+// 1.5 检查方向总览顶部的方法全景思维导图（精简态 → 展开全部 96 篇 → 点击子类联动下方卡片）
+const mindmapInit = await page.evaluate(() => ({
+  exists: Boolean(document.querySelector('[data-mindmap]')),
+  groups: document.querySelectorAll('[data-mindmap-group]').length,
+  cats: document.querySelectorAll('[data-mindmap-category]').length,
+  leaves: document.querySelectorAll('[data-mindmap-method]').length,
+}));
+check(
+  mindmapInit.exists && mindmapInit.groups === 6 && mindmapInit.cats === 13 && mindmapInit.leaves > 0,
+  `方法全景思维导图渲染正常（${mindmapInit.groups} 大类 / ${mindmapInit.cats} 子类 / 默认露出 ${mindmapInit.leaves} 篇标杆）`,
+);
+
+const modeToggle = await page.$('[data-mindmap-mode-toggle]');
+if (modeToggle) {
+  await modeToggle.click();
+  await sleep(400);
+  const fullLeaves = await page.$$eval('[data-mindmap-method]', els => els.length);
+  check(fullLeaves === 96, `思维导图「展开全部」展示全部 96 篇方法（实际 ${fullLeaves}）`);
+  await modeToggle.click();
+  await sleep(400);
+}
+
+// 点击思维导图内任意子类节点，验证联动展开下方对应子类卡片
+const mapCatBtn = await page.$('[data-mindmap-category="draft-architecture"]');
+if (mapCatBtn) {
+  await mapCatBtn.click();
   await sleep(500);
 }
-const expandedMethods = await page.$$eval('.direction-method-item', els => els.length);
-check(expandedMethods > 0, `方向总览展开子类成功，展示 ${expandedMethods} 篇方法`);
+const expandedMethods = await page.$$eval('[data-category-card="draft-architecture"] .direction-method-item', els => els.length);
+check(expandedMethods === 10, `点击思维导图子类联动展开下方卡片，展示 ${expandedMethods} 篇方法`);
 
-// 点击快捷胶囊「免训练」
+// 点击快捷胶囊「免训练」，验证工作台计数与思维导图叶子同步过滤
 const quickBtn = await page.$('[data-quick-tag="training_free"]');
 check(Boolean(quickBtn), '顶部存在快捷胶囊「免训练」');
 if (quickBtn) {
   await quickBtn.click();
   await sleep(500);
   const statText = await page.$eval('.workbench-match-stat', el => el.textContent.trim());
-  check(statText.includes('匹配') && !statText.includes('96 / 96'), `快捷胶囊「免训练」过滤生效：${statText}`);
+  const filteredLeaves = await page.$$eval('[data-mindmap-method]', els => els.length);
+  check(statText.includes('匹配') && !statText.includes('96 / 96') && filteredLeaves > 0 && filteredLeaves < 96, `快捷胶囊「免训练」工作台与导图同步过滤：${statText}（导图 ${filteredLeaves} 篇）`);
   // 取消「免训练」以便后续星图节点链完整测试
   await quickBtn.click();
   await sleep(500);

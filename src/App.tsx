@@ -371,6 +371,7 @@ export default function App() {
             categories={categories}
             stars={stars}
             rootId={atlas.rootId}
+            rootLabel={atlas.title}
             referenceDate={referenceDate}
             hasActiveFilters={hasWorkbenchFilter}
             onRead={readMethod}
