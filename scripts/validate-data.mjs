@@ -29,6 +29,9 @@ export function validateData({methods,categories,relations,citations=[],benchmar
     if(!['root','confirmed','unconfirmed'].includes(m.citationStatus))errors.push(`${m.id}: unknown citation status`);
     if(!Number.isInteger(m.importance)||m.importance<1||m.importance>5)errors.push(`${m.id}: importance must be 1–5`);
     if(m.date&&!/^\d{4}-\d{2}(-\d{2})?$/.test(m.date))errors.push(`${m.id}: invalid date`);
+    if (m.affiliation !== undefined || hasGroupedTaxonomy) {
+      if (typeof m.affiliation !== 'string' || !m.affiliation.trim()) errors.push(`${m.id}: missing affiliation`);
+    }
     if (m.anchor !== undefined || hasGroupedTaxonomy) {
       if (typeof m.anchor !== 'boolean') errors.push(`${m.id}: anchor must be boolean`);
     }

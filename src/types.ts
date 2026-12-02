@@ -34,6 +34,7 @@ export type Method = {
   title: string;
   date: string | null;
   dateLabel: string;
+  affiliation?: string;
   category: string;
   anchor?: boolean;
   tags: string[];

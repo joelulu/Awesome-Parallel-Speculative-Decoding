@@ -41,6 +41,7 @@ export default function PaperCard({ method, category, highlight, onLocate, stars
       <div className="paper-byline">
         {authors.length > 0 && <><span>{authors.slice(0, 3).join(', ')}{authors.length > 3 ? ` 等 ${authors.length} 位作者` : ''}</span><span className="byline-dot">·</span></>}
         <time>{method.dateLabel}</time>
+        {method.affiliation && <><span className="byline-dot">·</span><span className="paper-affiliation" title="论文第一单位">{method.affiliation}</span></>}
         <EvidenceBadge method={method} />
         {method.anchor && <span className="anchor-badge" title="该研究方向标杆工作">★ 标杆</span>}
         {method.importanceBasis && <span className="importance-pill" title={`重要性 ${method.importance}/5 · ${method.importanceBasis}`}>★ {method.importance}</span>}

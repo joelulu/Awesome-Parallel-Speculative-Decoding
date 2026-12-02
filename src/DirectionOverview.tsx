@@ -1,8 +1,14 @@
 import { useMemo, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronRight, LocateFixed, Sparkles, Star } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, Github, LocateFixed, Sparkles, Star } from 'lucide-react';
 import type { Category, DirectionSortMode, Method, Stars } from './types';
 import { dateValue, groupCategories, isRecentMethod, sortDirectionMethods } from './lib/catalog.mjs';
-import { methodFacetChips, relatedRadarEvents } from './lib/facets';
+import {
+  methodEngineBadges,
+  methodScenarioChips,
+  primaryBaselineLabel,
+  relatedRadarEvents,
+} from './lib/facets';
+import EvidenceBadge from './EvidenceBadge';
 import MethodMindMap from './MethodMindMap';
 
 type Props = {
@@ -23,6 +29,11 @@ const SORT_OPTIONS: { id: DirectionSortMode; label: string }[] = [
   { id: 'importance', label: '按影响力' },
   { id: 'chronological', label: '按时间正序' },
 ];
+
+function formatCompactStars(count?: number): string {
+  if (typeof count !== 'number') return '';
+  return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count);
+}
 
 export default function DirectionOverview({
   methods,
@@ -114,7 +125,7 @@ export default function DirectionOverview({
             <p>
               按 <b>{groups.length}</b> 个一级主题、<b>{categories.length}</b> 个互斥方向收纳{' '}
               <b>{methods.length}</b>
-              {hasActiveFilters ? ` / ${allMethods.length}` : ''} 篇工作；折叠态先看方向定位、标杆与近 30 天动态，展开后可切换排序直达卡片或关系图。
+              {hasActiveFilters ? ` / ${allMethods.length}` : ''} 篇工作；折叠态先看方向定位、标杆与近 30 天动态，展开后以横向对比表直观看清方法差异。
             </p>
             <button type="button" className="direction-expand-all" onClick={toggleAll}>
               {allExpanded ? '全部收起' : '展开全部子类'}
@@ -265,67 +276,161 @@ export default function DirectionOverview({
                                 ))}
                               </div>
 
-                              <ul className="direction-method-list">
-                                {sorted.map(method => {
-                                  const recent = isRecentMethod(method, referenceDate, 30);
-                                  const chips = methodFacetChips(method).slice(0, 4);
-                                  const prs = relatedRadarEvents(method.id);
-                                  return (
-                                    <li key={method.id} className="direction-method-item">
-                                      <div className="direction-method-main">
-                                        <div className="direction-method-title-row">
-                                          <button
-                                            type="button"
-                                            className="direction-method-name"
-                                            onClick={() => onRead(method.id)}
-                                          >
-                                            {method.name}
-                                          </button>
-                                          {method.anchor && <span className="anchor-badge">★ 标杆</span>}
-                                          {recent && <span className="recent-pill">NEW</span>}
-                                          <span className="direction-method-imp" title={method.importanceBasis}>
-                                            ★ {method.importance}
-                                          </span>
-                                          <time className="direction-method-date">{method.dateLabel}</time>
-                                        </div>
-                                        <p className="direction-method-summary">{method.summary}</p>
-                                        {(chips.length > 0 || prs.length > 0) && (
-                                          <div className="direction-method-chips">
-                                            {chips.map(chip => (
-                                              <span key={chip.key} className={`facet-chip facet-tone-${chip.tone}`}>
-                                                {chip.label}
+                              <div className="direction-table-wrap">
+                                <table className="direction-compare-table" aria-label={`${cat.name} 方法对比表`}>
+                                  <thead>
+                                    <tr>
+                                      <th className="col-method">方法</th>
+                                      <th className="col-problem">针对痛点</th>
+                                      <th className="col-solution">核心做法</th>
+                                      <th className="col-scenario">场景与特性</th>
+                                      <th className="col-eng">代码与工程</th>
+                                      <th className="col-actions">直达</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {sorted.map(method => {
+                                      const recent = isRecentMethod(method, referenceDate, 30);
+                                      const scenarioChips = methodScenarioChips(method);
+                                      const engineBadges = methodEngineBadges(method);
+                                      const prs = relatedRadarEvents(method.id);
+                                      const baseline = primaryBaselineLabel(method.id);
+                                      const primaryCode = method.code.find(
+                                        c => !['unavailable', 'placeholder'].includes(c.availability ?? 'available'),
+                                      );
+                                      const starText = primaryCode ? formatCompactStars(stars[primaryCode.repo]?.count) : '';
+
+                                      return (
+                                        <tr
+                                          key={method.id}
+                                          className={`direction-method-item ${method.anchor ? 'is-anchor-row' : ''}`}
+                                        >
+                                          <td className="col-method">
+                                            <div className="table-method-head">
+                                              <button
+                                                type="button"
+                                                className="direction-method-name"
+                                                onClick={() => onRead(method.id)}
+                                              >
+                                                {method.name}
+                                              </button>
+                                              {method.anchor && <span className="anchor-badge">★ 标杆</span>}
+                                              {recent && <span className="recent-pill">NEW</span>}
+                                            </div>
+                                            <div className="table-method-meta">
+                                              <time>{method.dateLabel}</time>
+                                              {method.affiliation && (
+                                                <>
+                                                  <span className="meta-sep">·</span>
+                                                  <span className="table-affiliation" title="论文第一单位">
+                                                    {method.affiliation}
+                                                  </span>
+                                                </>
+                                              )}
+                                              <span className="meta-sep">·</span>
+                                              <span className="direction-method-imp" title={method.importanceBasis}>
+                                                ★{method.importance}
                                               </span>
-                                            ))}
-                                            {prs.length > 0 && (
-                                              <span className="facet-chip facet-tone-pr">
-                                                {prs.length} 条工程 PR
-                                              </span>
+                                            </div>
+                                            <div className="table-method-evidence">
+                                              <EvidenceBadge method={method} />
+                                            </div>
+                                          </td>
+
+                                          <td className="col-problem">
+                                            <p className="table-cell-text">{method.problem}</p>
+                                          </td>
+
+                                          <td className="col-solution">
+                                            <p className="table-cell-text">{method.solution}</p>
+                                            {baseline && (
+                                              <div className="table-baseline-note">
+                                                主要基线：<span>{baseline}</span>
+                                              </div>
                                             )}
-                                          </div>
-                                        )}
-                                      </div>
-                                      <div className="direction-method-actions">
-                                        <button
-                                          type="button"
-                                          className="direction-action-btn"
-                                          onClick={() => onRead(method.id)}
-                                          title={`阅读 ${method.name} 详情卡片`}
-                                        >
-                                          详情 <ArrowUpRight size={13} />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          className="direction-action-btn"
-                                          onClick={() => onLocate(method.id)}
-                                          title={`在星球关系图中定位 ${method.name}`}
-                                        >
-                                          <LocateFixed size={13} /> 地图
-                                        </button>
-                                      </div>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
+                                          </td>
+
+                                          <td className="col-scenario">
+                                            <div className="table-chip-group">
+                                              {scenarioChips.length > 0 ? (
+                                                scenarioChips.map(chip => (
+                                                  <span key={chip.key} className={`facet-chip facet-tone-${chip.tone}`}>
+                                                    {chip.label}
+                                                  </span>
+                                                ))
+                                              ) : (
+                                                <span className="table-muted-tag">通用</span>
+                                              )}
+                                            </div>
+                                          </td>
+
+                                          <td className="col-eng">
+                                            <div className="table-eng-stack">
+                                              {primaryCode ? (
+                                                <a
+                                                  href={primaryCode.url}
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  className="table-code-link"
+                                                  title={primaryCode.repo}
+                                                >
+                                                  <Github size={12} />
+                                                  <span>开源</span>
+                                                  {starText && <small>★ {starText}</small>}
+                                                  <ArrowUpRight size={11} />
+                                                </a>
+                                              ) : (
+                                                <span className="table-no-code">未开源</span>
+                                              )}
+                                              {(engineBadges.length > 0 || prs.length > 0) && (
+                                                <div className="table-chip-group">
+                                                  {engineBadges.map(eng => (
+                                                    <span key={eng} className="facet-chip facet-tone-engine">
+                                                      {eng}
+                                                    </span>
+                                                  ))}
+                                                  {prs.length > 0 && (
+                                                    <a
+                                                      href={prs[0].url}
+                                                      target="_blank"
+                                                      rel="noopener noreferrer"
+                                                      className="facet-chip facet-tone-pr table-pr-badge"
+                                                      title={prs.map(p => p.title).join('\n')}
+                                                    >
+                                                      {prs.length} 条 PR
+                                                    </a>
+                                                  )}
+                                                </div>
+                                              )}
+                                            </div>
+                                          </td>
+
+                                          <td className="col-actions">
+                                            <div className="table-action-stack">
+                                              <button
+                                                type="button"
+                                                className="direction-action-btn"
+                                                onClick={() => onRead(method.id)}
+                                                title={`阅读 ${method.name} 详情卡片`}
+                                              >
+                                                详情 <ArrowUpRight size={12} />
+                                              </button>
+                                              <button
+                                                type="button"
+                                                className="direction-action-btn"
+                                                onClick={() => onLocate(method.id)}
+                                                title={`在星球关系图中定位 ${method.name}`}
+                                              >
+                                                <LocateFixed size={12} /> 地图
+                                              </button>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      );
+                                    })}
+                                  </tbody>
+                                </table>
+                              </div>
                             </div>
                           )}
                         </article>

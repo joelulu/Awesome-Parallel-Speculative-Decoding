@@ -1,4 +1,4 @@
-import { engineering as radar } from './dataset';
+import { benchmarks as benchmarksData, engineering as radar } from './dataset';
 import type { Category, Method, MethodFacets, RadarEvent } from '../types';
 
 export const TRAINING_COST_LABELS: Record<MethodFacets['trainingCost'], string> = {
@@ -104,4 +104,46 @@ export function relatedRadarEvents(methodId: string): RadarEvent[] {
 
 export function radarProjectName(repoId: string): string {
   return projectNameMap.get(repoId) ?? repoId;
+}
+
+/** 仅提取「场景与特性」胶囊（regimes + mechanisms + backbones），用于方向对比表。 */
+export function methodScenarioChips(method: Method): FacetChip[] {
+  const facets = method.facets;
+  if (!facets) return [];
+  const chips: FacetChip[] = [];
+  for (const r of facets.regimes) {
+    chips.push({ key: `regime:${r}`, label: REGIME_LABELS[r], tone: 'regime' });
+  }
+  for (const m of facets.mechanisms) {
+    chips.push({ key: `mech:${m}`, label: MECHANISM_LABELS[m], tone: 'mechanism' });
+  }
+  for (const b of facets.backbones) {
+    chips.push({ key: `backbone:${b}`, label: BACKBONE_LABELS[b], tone: 'backbone' });
+  }
+  return chips;
+}
+
+const ENGINE_ONLY_SET = new Set<MethodFacets['engineering'][number]>([
+  'vllm',
+  'sglang',
+  'trt_llm',
+  'specforge',
+  'speculators',
+]);
+
+/** 提取推理/训练框架适配徽章。 */
+export function methodEngineBadges(method: Method): string[] {
+  const eng = method.facets?.engineering ?? [];
+  return eng.filter(e => ENGINE_ONLY_SET.has(e)).map(e => ENGINEERING_LABELS[e]);
+}
+
+const primaryBaselineMap = new Map<string, string>();
+for (const bm of benchmarksData) {
+  if (!primaryBaselineMap.has(bm.methodId) && bm.primary?.label) {
+    primaryBaselineMap.set(bm.methodId, bm.primary.label);
+  }
+}
+
+export function primaryBaselineLabel(methodId: string): string | null {
+  return primaryBaselineMap.get(methodId) ?? null;
 }

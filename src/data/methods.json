@@ -6,6 +6,7 @@
     "title": "Block Diffusion for Flash Speculative Decoding",
     "date": "2026-02-05",
     "dateLabel": "2026-02-05",
+    "affiliation": "UCSD",
     "category": "draft-architecture",
     "anchor": true,
     "tags": [
@@ -88,6 +89,7 @@
     "solution": "直接转换完整 VLM，以 block-size annealing、causal context attention、auto-truncation masking 与视觉拼接训练；共享权重的 diffusion 模式生成块、AR 模式验证前缀，支持 linear 与 quadratic 自投机和定制 SGLang。",
     "reason": "多模态历史补收；原文明确引用 DFlash，但训练会修改整个 VLM，属于共享模型自投机相关路线。值得纳入 Beyond text 长期观察。MMMU-Pro-V 的 self-spec 是 1.98× AR 吞吐；超过 6×另包含 SGLang/FP8，不能视为纯算法增益，也不能宣称与原始未转换 AR 模型精确等价。",
     "dateLabel": "2026-04-08",
+    "affiliation": "港大",
     "sourceUrl": "https://arxiv.org/abs/2604.06832",
     "paperUrl": "https://arxiv.org/abs/2604.06832",
     "code": [
@@ -114,6 +116,7 @@
     "title": "DDTree — Accelerating Speculative Decoding with Block Diffusion Draft Trees",
     "date": "2026-04-14",
     "dateLabel": "2026-04-14",
+    "affiliation": "以色列理工",
     "category": "tree-search",
     "anchor": true,
     "tags": [],
@@ -159,6 +162,7 @@
     "title": "Test-Time Speculation",
     "date": "2026-05",
     "dateLabel": "2026-05",
+    "affiliation": "UT Austin",
     "category": "post-training-opd",
     "anchor": false,
     "tags": [],
@@ -193,6 +197,7 @@
     "title": "D-PACE — Dynamic Position-Aware Cross-Entropy for Parallel Speculative Drafting",
     "date": "2026-05-12",
     "dateLabel": "2026-05-12",
+    "affiliation": "Harvard",
     "category": "training-objective",
     "anchor": true,
     "tags": [],
@@ -264,6 +269,7 @@
     "solution": "基于 Fast-dVLM 保留段间因果、段内双向关系，以分段加权 loss 和噪声训练；Scaffold Spec 自动接受模板 token，仅并行草拟动态值并以因果 AR forward 验证。",
     "reason": "多模态/VLA 历史补收；明确扩展 Fast-dVLM，未核实直接引用或继承 DFlash，因此仅经共享自投机路线关联。值得观察结构化多模态解码与预算节省；模板自动接受以固定 schema 为前提。WOD-E2E 的约 12×包含 scaffold 与 SGLang，TPS 包含模板 token，不能泛化为 DFlash 加速或安全性保证。",
     "dateLabel": "2026-05-22",
+    "affiliation": "北大",
     "sourceUrl": "https://arxiv.org/abs/2605.23163",
     "paperUrl": "https://arxiv.org/abs/2605.23163",
     "code": [
@@ -290,6 +296,7 @@
     "title": "Bastion: Budget-Aware Speculative Decoding with Tree-structured Block Diffusion Drafting",
     "date": "2026-05-28",
     "dateLabel": "2026-05-28",
+    "affiliation": "KAIST",
     "category": "tree-search",
     "anchor": true,
     "tags": [
@@ -343,6 +350,7 @@
     "title": "Domino — Decoupling Causal Modeling from Autoregressive Drafting",
     "date": "2026-05-28",
     "dateLabel": "2026-05-28",
+    "affiliation": "上交",
     "category": "intra-block-causality",
     "anchor": true,
     "tags": [],
@@ -388,6 +396,7 @@
     "title": "Draft-OPD — On-Policy Distillation for Speculative Draft Models",
     "date": "2026-05-28",
     "dateLabel": "2026-05-28",
+    "affiliation": "上交",
     "category": "post-training-opd",
     "anchor": true,
     "tags": [],
@@ -433,6 +442,7 @@
     "title": "Teaching Diffusion to Speculate Left-to-Right",
     "date": "2026-06",
     "dateLabel": "2026-06-11 左右",
+    "affiliation": "SB Intuitions",
     "category": "training-objective",
     "anchor": false,
     "tags": [],
@@ -475,6 +485,7 @@
     "title": "TreeFlash — Parallel AR-Approximation for Faster Speculative Decoding",
     "date": "2026-06",
     "dateLabel": "2026-06",
+    "affiliation": "ETH",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [],
@@ -518,6 +529,7 @@
     "title": "CaDDTree — Cost-Aware Diffusion Draft Trees",
     "date": "2026-06-01",
     "dateLabel": "2026-06-01",
+    "affiliation": "浙大",
     "category": "tree-search",
     "anchor": false,
     "tags": [],
@@ -566,6 +578,7 @@
     "title": "DFlare — Scaling Up Draft Capacity for Block Diffusion Speculative Decoding",
     "date": "2026-06-01",
     "dateLabel": "2026-06-01",
+    "affiliation": "北大",
     "category": "draft-architecture",
     "anchor": true,
     "tags": [],
@@ -610,6 +623,7 @@
     "title": "D²SD — Dual Diffusion Draft Models",
     "date": "2026-06-03",
     "dateLabel": "2026-06-03",
+    "affiliation": "北大",
     "category": "tree-search",
     "anchor": false,
     "tags": [],
@@ -655,6 +669,7 @@
     "title": "WhiFlash — Token-Level Cross-Paradigm Routing",
     "date": "2026-06-05",
     "dateLabel": "2026-06-05",
+    "affiliation": "Samsung",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [],
@@ -700,6 +715,7 @@
     "title": "JetSpec: Breaking the Scaling Ceiling of Speculative Decoding with Parallel Tree Drafting",
     "date": "2026-06-16",
     "dateLabel": "2026-06-16 · v5 2026-10-03",
+    "affiliation": "UCSD",
     "category": "tree-search",
     "anchor": false,
     "tags": [
@@ -782,6 +798,7 @@
     "solution": "以 log marginal 加权融合前缀条件信号，论文用 trigram；以 best-first 或 beam search 加全局保留分配树节点，适配独立 DFlash drafter 和共享模型自投机。",
     "reason": "历史遗漏补收，值得纳入 Candidate Search 长期路线。直接在 DFlash 上扩展树草拟，且不额外训练模型。B200、batch 1、PyTorch/FlexAttention，扫 128/256/512 预算后选最佳吞吐，DFlash 路线约 1.5×增益；不代表同预算或高并发 serving 保证。日期按 arXiv 提交历史 2026-06-20，不能由 2607 编号推断日期。未核实官方代码。",
     "dateLabel": "2026-06-20",
+    "affiliation": "UIUC",
     "sourceUrl": "https://arxiv.org/abs/2607.22634",
     "paperUrl": "https://arxiv.org/abs/2607.22634",
     "code": [],
@@ -799,6 +816,7 @@
     "title": "HyperDFlash",
     "date": "2026-06-29",
     "dateLabel": "2026-06-29",
+    "affiliation": "字节",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [],
@@ -833,6 +851,7 @@
     "title": "Speculative Correction — Draft-then-Refine Decoding for Diffusion LMs",
     "date": "2026-07",
     "dateLabel": "2026-07/08",
+    "affiliation": "NUS",
     "category": "other",
     "anchor": false,
     "tags": [],
@@ -865,6 +884,7 @@
     "title": "Spec-AUF — Accept-Until-Fail Training",
     "date": "2026-07-02",
     "dateLabel": "2026-07-02",
+    "affiliation": "北大",
     "category": "training-objective",
     "anchor": false,
     "tags": [],
@@ -897,6 +917,7 @@
     "title": "DSpark — Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation",
     "date": "2026-07-06",
     "dateLabel": "2026-07-06",
+    "affiliation": "DeepSeek",
     "category": "intra-block-causality",
     "anchor": true,
     "tags": [
@@ -963,6 +984,7 @@
     "title": "DeLS-Spec — Decoupled Long-Short Contexts",
     "date": "2026-07-08",
     "dateLabel": "2026-07-08",
+    "affiliation": "南航",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [],
@@ -1006,6 +1028,7 @@
     "title": "DominoTree",
     "date": "2026-07-09",
     "dateLabel": "2026-07-09",
+    "affiliation": "台大",
     "category": "tree-search",
     "anchor": false,
     "tags": [],
@@ -1052,6 +1075,7 @@
     "title": "D-CUT — Adaptive Verification Depth Pruning for Batched Speculative Decoding",
     "date": "2026-07-16",
     "dateLabel": "2026-07-16",
+    "affiliation": "腾讯",
     "category": "dynamic-budgeting",
     "anchor": true,
     "tags": [],
@@ -1104,6 +1128,7 @@
     "title": "AdaFlash — Adaptive Speculative Decoding via On-Policy Distilled Diffusion Drafters",
     "date": "2026-07-21",
     "dateLabel": "2026-07-21",
+    "affiliation": "南大",
     "category": "dynamic-budgeting",
     "anchor": true,
     "tags": [],
@@ -1152,6 +1177,7 @@
     "title": "AngelSpec: Towards Real-World High Performance Inference with Speculative Decoding",
     "date": "2026-07-28",
     "dateLabel": "2026-07-28",
+    "affiliation": "腾讯",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -1211,6 +1237,7 @@
     "title": "xPress — Parallel Refinement for Diffusion Drafters",
     "date": "2026-08-03",
     "dateLabel": "2026-08-03",
+    "affiliation": "UIUC",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [],
@@ -1293,6 +1320,7 @@
     "importanceBasis": "1 组可核验实验",
     "reason": "验证策略扩展 · 已核验论文与官方代码，直接引用 DFlash 的关系待核验",
     "dateLabel": "2026-08-04",
+    "affiliation": "北航",
     "sourceUrl": "https://arxiv.org/abs/2608.03447",
     "status": "verified",
     "pinned": false,
@@ -1305,6 +1333,7 @@
     "title": "DBLAST — Dependent Block Drafting for Stochastic Speculative Decoding",
     "date": "2026-08-05",
     "dateLabel": "2026-08-05",
+    "affiliation": "华为",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [],
@@ -1337,6 +1366,7 @@
     "title": "DARTree — Speculative Diffusion Decoding with Autoregressive Draft Trees",
     "date": "2026-08-13",
     "dateLabel": "2026-08-13",
+    "affiliation": "MBZUAI",
     "category": "tree-search",
     "anchor": false,
     "tags": [
@@ -1386,6 +1416,7 @@
     "title": "DFlash 2 — Keep Drafting Parallel",
     "date": "2026-08-18",
     "dateLabel": "2026-08-18",
+    "affiliation": "Inco AI",
     "category": "intra-block-causality",
     "anchor": true,
     "tags": [],
@@ -1440,6 +1471,7 @@
     "title": "LiLiCorr — Lightweight Likelihood Correlation of Parallel Drafts",
     "date": "2026-08-20",
     "dateLabel": "2026-08-20",
+    "affiliation": "NVIDIA",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [],
@@ -1499,6 +1531,7 @@
     "importanceBasis": "1 组可核验实验 · 方向首篇",
     "reason": "DFlash 直接改进 · 跨轮复用被拒绝草稿的信息",
     "dateLabel": "2026-08-30",
+    "affiliation": "厦大",
     "sourceUrl": "https://arxiv.org/abs/2608.29748",
     "status": "verified",
     "pinned": false,
@@ -1511,6 +1544,7 @@
     "title": "Ceiling-Clipped Acceptance Histograms / DBloom",
     "date": "2026-08-31",
     "dateLabel": "2026-08-31",
+    "affiliation": "AMD",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [],
@@ -1545,6 +1579,7 @@
     "title": "Vision Is Not Overhead: One-Pass Block Drafting for Lossless Speculative Decoding in Vision-Language Models",
     "date": "2026-08-31",
     "dateLabel": "2026-08-31",
+    "affiliation": "高丽大学",
     "category": "multimodal",
     "anchor": true,
     "tags": [
@@ -1598,6 +1633,7 @@
     "title": "Verification-Aware Training (VAT)",
     "date": "2026-08-31",
     "dateLabel": "2026-08-31",
+    "affiliation": "NAVER",
     "category": "training-objective",
     "anchor": false,
     "tags": [],
@@ -1641,6 +1677,7 @@
     "title": "DFlow: Enabling Verifier Information Flow in Block Diffusion Speculative Decoding",
     "date": "2026-09-06",
     "dateLabel": "2026-09-06",
+    "affiliation": "北大",
     "category": "rejected-state-reuse",
     "anchor": true,
     "tags": [
@@ -1677,6 +1714,7 @@
     "title": "Online Draft Co-Training for Speculative Decoding in Large-Scale, Long-Context RL Post-Training",
     "date": "2026-09-07",
     "dateLabel": "2026-09-07",
+    "affiliation": "NVIDIA",
     "category": "post-training-opd",
     "anchor": false,
     "tags": [
@@ -1757,6 +1795,7 @@
       }
     ],
     "dateLabel": "2026-09-09",
+    "affiliation": "上海AI Lab",
     "paperUrl": "https://arxiv.org/abs/2609.10715",
     "sourceUrl": "https://arxiv.org/abs/2609.10715",
     "status": "verified",
@@ -1771,6 +1810,7 @@
     "title": "Carryover Drafting: Recycling Rejected States for Speculative Decoding",
     "date": "2026-09-15",
     "dateLabel": "2026-09-15",
+    "affiliation": "NAVER",
     "category": "rejected-state-reuse",
     "anchor": true,
     "tags": [
@@ -1811,6 +1851,7 @@
     "title": "LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers",
     "date": "2026-09-15",
     "dateLabel": "2026-09-15",
+    "affiliation": "首尔大学",
     "category": "looped-transformer",
     "anchor": true,
     "tags": [
@@ -1864,6 +1905,7 @@
     "title": "H-Spec: Parallel Speculative Decoding Without a Drafter-Side KV Cache",
     "date": "2026-09-21",
     "dateLabel": "2026-09-21",
+    "affiliation": "Harvard",
     "category": "long-context-memory",
     "anchor": true,
     "tags": [
@@ -1909,6 +1951,7 @@
     "title": "Diffusion Drafts, AR Verifies: Accelerating Document OCR with Self-Speculative Decoding",
     "date": "2026-09-22",
     "dateLabel": "2026-09-22",
+    "affiliation": "Trillion Labs",
     "category": "multimodal",
     "anchor": false,
     "tags": [
@@ -1986,6 +2029,7 @@
     "reason": "值得纳入验证成本路线：减少串行关键路径。主要实验额外使用 drafting GPU；完全隐藏 backbone 要求预计算落在验证窗口内。",
     "code": [],
     "dateLabel": "2026-09-23",
+    "affiliation": "南大",
     "paperUrl": "https://arxiv.org/abs/2609.27396",
     "sourceUrl": "https://arxiv.org/abs/2609.27396",
     "status": "verified",
@@ -2025,6 +2069,7 @@
     "solution": "在每个 draft 层后以门控注入相邻前驱预测特征，使用 block-causal attention；将冻结 LM-head 嵌入映射到 PCA 白化的低维空间，以逐层余弦监督训练浅层预测，并用同一注入算子做末次修正和预计算候选转移。",
     "reason": "直接基于 DFlash 骨干，值得纳入块内因果关系与 Draft Quality 长期路线。Qwen3-4B/8B、15 个 proposal、四个数学/代码任务上评测，SGLang 平均吞吐较 DFlash 提高 23.3%；仍有按前驱选择候选的轻量顺序操作，不能称为完全无串行依赖。未核实作者代码。",
     "dateLabel": "2026-09-28",
+    "affiliation": "上交",
     "sourceUrl": "https://arxiv.org/abs/2609.36173",
     "paperUrl": "https://arxiv.org/abs/2609.36173",
     "code": [],
@@ -2042,6 +2087,7 @@
     "title": "Reciprocal Guidance: Orchestrating Draft and Verify Budgets for Advancing the Diffusion-AR Self-Speculation Frontier",
     "date": "2026-09-28",
     "dateLabel": "2026-09-28",
+    "affiliation": "北大",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -2086,6 +2132,7 @@
     "title": "DScale: Scaling Block-Diffusion Speculative Decoding with Adaptive Verification",
     "date": "2026-09-29",
     "dateLabel": "2026-09-29",
+    "affiliation": "中科院",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -2128,6 +2175,7 @@
     "title": "LongSpark: Efficient speculative decoding with a fixed-cost parallel drafter",
     "date": "2026-09-29",
     "dateLabel": "2026-09-29 · 博客 09-28",
+    "affiliation": "南大",
     "category": "long-context-memory",
     "anchor": true,
     "tags": [
@@ -2213,6 +2261,7 @@
     "solution": "在预训练 DFlash proposer 上训练 target 嵌入衍生的两套 MLP bigram codebook、深度缩放与 selector；候选对神经打分并行，再用 DARTree 的逐深度搜索和全局剪枝建树。高温 target 轨迹配合 proposer CE 和候选支持集重归一化的 forward-KL 训练。",
     "reason": "值得纳入 Candidate Search 与树原生训练路线；直接使用 DFlash proposer，借鉴 DFlash2 selector，并采用 DARTree 搜索。单 H200、batch 1 的 64-node 学术验证与 DFlash 16-token 路径预算不同；SGLang 并发 1/8/16/32 各自调优 B/W 后，相对次优基线报告 7.0–16.3% 吞吐收益。神经评分并行，树搜索仍有顺序操作。未核实官方代码。",
     "dateLabel": "2026-09-30",
+    "affiliation": "蚂蚁",
     "sourceUrl": "https://arxiv.org/abs/2609.39972",
     "paperUrl": "https://arxiv.org/abs/2609.39972",
     "code": [],
@@ -2253,6 +2302,7 @@
     "solution": "Global Read 并行读取 top-16 候选和后续预测；Causal Selector 逐位置查询可寻址的已选前缀及严格已验证历史，门控保留或替换候选。联合训练候选支持、修复 gate/rank，以到达概率和后续连续接受价值加权修复 loss。",
     "reason": "明确引用并对比 DFlash，值得纳入块内修复与 acceptance-aware Training 路线；不把它宣称为冻结 DFlash 权重的即插即用扩展。Qwen3-4B/8B、八任务、单 H800，SGLang 平均端到端 speedup 相对 DFlash 提高 14.7–16.8%。全局读并行，15 次 causal selection 顺序执行；动机中的 oracle 修复收益不等于部署收益。未核实官方代码。",
     "dateLabel": "2026-10-01",
+    "affiliation": "港科大(广州)",
     "sourceUrl": "https://arxiv.org/abs/2610.01439",
     "paperUrl": "https://arxiv.org/abs/2610.01439",
     "code": [],
@@ -2296,6 +2346,7 @@
     "solution": "在 Q-normalization 后应用带上限的长度相关 query scale，以参考 Key 数和固定斜率近似 top-k mass 校正；target、验证规则和缓存 K/V 均保持原实现。",
     "reason": "直接在 DFlash 上实现与评测，值得纳入 Draft Quality 的长度泛化路线。主要端到端实验为单 RTX 6000 Ada、greedy、Qwen3-4B/8B 与 Llama-3.1-8B；三任务几何平均 AR 相对速度 2.59–3.19×。attention-mass 推导有条件假设，固定斜率近似不保证接受率；100K 多轮实验仅验证 MAL，包含重复续写，不能称为 100K 端到端加速。未核实官方代码。",
     "dateLabel": "2026-10-04",
+    "affiliation": "UNIST",
     "sourceUrl": "https://arxiv.org/abs/2610.05106",
     "paperUrl": "https://arxiv.org/abs/2610.05106",
     "code": [],
@@ -2313,6 +2364,7 @@
     "title": "D-Loop: Looped Diffusion Drafting for Speculative Decoding",
     "date": "2026-10-05",
     "dateLabel": "2026-10-05",
+    "affiliation": "港城大",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [
@@ -2353,6 +2405,7 @@
     "title": "DLoop: Looped Speculative Decoding",
     "date": "2026-10-06",
     "dateLabel": "2026-10-06",
+    "affiliation": "NAVER",
     "category": "macro-parallel-loop",
     "anchor": true,
     "tags": [
@@ -2403,6 +2456,7 @@
     "title": "Contextual Correction of Parallel Drafts for Speculative Decoding",
     "date": "2026-10-08",
     "dateLabel": "2026-10-08",
+    "affiliation": "特拉维夫大学",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [
@@ -2442,6 +2496,7 @@
     "title": "FOLD: Position-Free Far Memory with Local Order for Long-Context Speculative Decoding",
     "date": "2026-10-14",
     "dateLabel": "2026-10-14",
+    "affiliation": "中山大学",
     "category": "long-context-memory",
     "anchor": false,
     "tags": [
@@ -2495,6 +2550,7 @@
     "title": "JetSpec++: Foresight Parallel Drafting with Self Refinements",
     "date": "2026-10-14",
     "dateLabel": "2026-10-14",
+    "affiliation": "UCSD",
     "category": "macro-parallel-loop",
     "anchor": false,
     "tags": [
@@ -2549,6 +2605,7 @@
     "title": "ReaDy: Recurrent States as Dynamic Context for Speculative Drafting in Hybrid Linear Attention Large Language Models",
     "date": "2026-10-14",
     "dateLabel": "2026-10-14",
+    "affiliation": "StartLux",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [
@@ -2602,6 +2659,7 @@
     "title": "Long-Context Drafting Does Not Require Long-Context Drafters",
     "date": "2026-10-14",
     "dateLabel": "2026-10-14",
+    "affiliation": "AMD",
     "category": "long-context-memory",
     "anchor": false,
     "tags": [
@@ -2644,6 +2702,7 @@
     "title": "TreeSpark: Learning to Draft the Trees You Verify for Speculative Decoding",
     "date": "2026-10-14",
     "dateLabel": "2026-10-14",
+    "affiliation": "人大",
     "category": "tree-search",
     "anchor": true,
     "tags": [
@@ -2685,6 +2744,7 @@
     "title": "LoopAhead: Speculating Ahead for Faster Decoding in Looped Language Models",
     "date": "2026-10-15",
     "dateLabel": "2026-10-15",
+    "affiliation": "上交",
     "category": "looped-transformer",
     "anchor": false,
     "tags": [
@@ -2725,6 +2785,7 @@
     "title": "DLite: History-free Speculative Decoding for Agentic AI",
     "date": "2026-10-16",
     "dateLabel": "2026-10-16",
+    "affiliation": "上交",
     "category": "long-context-memory",
     "anchor": true,
     "tags": [
@@ -2779,6 +2840,7 @@
     "title": "FlashMap: Flow Map Speculative Decoding",
     "date": "2026-10-17",
     "dateLabel": "2026-10-17",
+    "affiliation": "Princeton",
     "category": "intra-block-causality",
     "anchor": false,
     "tags": [
@@ -2828,6 +2890,7 @@
     "title": "DStill: Trajectory Consistency Distillation for Accelerated One-Step Drafting in Block Diffusion Speculative Decoding",
     "date": "2026-10-19",
     "dateLabel": "2026-10-19",
+    "affiliation": "Capital One",
     "category": "training-objective",
     "anchor": false,
     "tags": [
@@ -2866,6 +2929,7 @@
     "title": "Factorization-Guided Training and Inference for Diffusion-Drafted Speculative Decoding",
     "date": "2026-10-07",
     "dateLabel": "2026-10-07",
+    "affiliation": "Virginia Tech",
     "category": "training-objective",
     "anchor": false,
     "tags": [
@@ -2904,6 +2968,7 @@
     "title": "Measured, Self-Correcting Draft-Length Tables for Dynamic Speculative Decoding",
     "date": "2026-10-28",
     "dateLabel": "2026-10-28",
+    "affiliation": "IBM",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -2958,6 +3023,7 @@
     "title": "Only Accepted Tokens Count: An Energy Accounting of Speculative Decoding Under Latency Targets",
     "date": "2026-10-29",
     "dateLabel": "2026-10-29",
+    "affiliation": "FAU",
     "category": "other",
     "anchor": false,
     "tags": [
@@ -3001,6 +3067,7 @@
     "title": "SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding",
     "date": "2026-11-02",
     "dateLabel": "2026-11-02",
+    "affiliation": "阿里",
     "category": "post-training-opd",
     "anchor": true,
     "tags": [
@@ -3041,6 +3108,7 @@
     "title": "HybridSpec: Throughput-Aware Speculative Decoding for Hybrid GDN-MoE Models",
     "date": "2026-11-02",
     "dateLabel": "2026-11-02",
+    "affiliation": "Meta",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -3084,6 +3152,7 @@
     "title": "D3D: Decoupled Diffusion Drafting for Asynchronous Speculative Decoding",
     "date": "2026-11-04",
     "dateLabel": "2026-11-04",
+    "affiliation": "复旦",
     "category": "macro-parallel-loop",
     "anchor": false,
     "tags": [
@@ -3133,6 +3202,7 @@
     "title": "Multi-Draft On-Policy Distillation for Diffusion Drafters",
     "date": "2026-10-27",
     "dateLabel": "2026-10-27",
+    "affiliation": "Georgia Tech",
     "category": "post-training-opd",
     "anchor": false,
     "tags": [
@@ -3172,6 +3242,7 @@
     "title": "Few-Step Latent Flow Matching for Speculative Decoding",
     "date": "2026-11-05",
     "dateLabel": "2026-11-05",
+    "affiliation": "YTU",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [
@@ -3244,6 +3315,7 @@
     "solution": "从 target 生成文本提取 n-gram，将路径 PMI 加入候选分数，分叉后提高权重，用 GPU 分层搜索构造最优树；无需重训 drafter。",
     "reason": "直接复用 DFlash drafter，与 DDTree 共用树流水线和 verifier；论文报告最高比 DFlash 快 41.5%、比 DDTree 快 15.1%。值得加入 Candidate Search，关注离线统计的领域迁移和并发成本。",
     "dateLabel": "2026-11-09",
+    "affiliation": "港科大(广州)",
     "paperUrl": "https://arxiv.org/abs/2611.12356",
     "sourceUrl": "https://arxiv.org/abs/2611.12356",
     "code": [],
@@ -3261,6 +3333,7 @@
     "title": "Learning to Prune Block-Diffusion Draft Trees for Efficient Verification",
     "date": "2026-11-08",
     "dateLabel": "2026-11-08",
+    "affiliation": "中科大",
     "category": "tree-search",
     "anchor": false,
     "tags": [
@@ -3326,6 +3399,7 @@
     "solution": "在 drafter 输入加入 K 个可学习模式向量，同一前向生成 K 个连贯草稿块，再用 mixture DDTree 进行无损树验证。",
     "reason": "直接针对 DFlash 与 DDTree 的路径独立性；论文 batch 1 报告比同训练单模式树快 5–8%，比发布的 DARTree 快 9–16%。值得加入 Draft Quality/Candidate Search，需检验高并发及训练代价。",
     "dateLabel": "2026-11-09",
+    "affiliation": "北航",
     "paperUrl": "https://arxiv.org/abs/2611.13017",
     "sourceUrl": "https://arxiv.org/abs/2611.13017",
     "code": [],
@@ -3343,6 +3417,7 @@
     "title": "MMFlash: Faster Speculative Decoding for Vision-Language Models",
     "date": "2026-11-13",
     "dateLabel": "2026-11-13",
+    "affiliation": "NUS",
     "category": "multimodal",
     "anchor": true,
     "tags": [
@@ -3399,6 +3474,7 @@
     "title": "DynaDFlash: Dynamic Feature Projection for Block Diffusion Speculators",
     "date": "2026-11-14",
     "dateLabel": "2026-11-14",
+    "affiliation": "滑铁卢大学",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [
@@ -3451,6 +3527,7 @@
     "title": "TAPS: Target-Aware Prefix Tree Selection for Diffusion-Drafted Speculative Decoding",
     "date": "2026-05-30",
     "dateLabel": "2026-05-30 · 历史补录",
+    "affiliation": "港科大(广州)",
     "category": "tree-search",
     "anchor": false,
     "tags": [
@@ -3494,6 +3571,7 @@
     "title": "Training Parallel Speculative Draft Models by Directly Minimizing Expected Decoding Rounds",
     "date": "2026-10-07",
     "dateLabel": "2026-10-07",
+    "affiliation": "UMich",
     "category": "training-objective",
     "anchor": true,
     "tags": [
@@ -3533,6 +3611,7 @@
     "title": "Recovering Off-Policy Supervision for Speculative Decoding",
     "date": "2026-09-30",
     "dateLabel": "2026-09-30",
+    "affiliation": "高丽大学",
     "category": "training-objective",
     "anchor": false,
     "tags": [
@@ -3583,6 +3662,7 @@
     "title": "CAST: Cost-Aware Speculative Trees from One-Pass Block Drafters",
     "date": "2026-09-29",
     "dateLabel": "2026-09-29",
+    "affiliation": "高丽大学",
     "category": "tree-search",
     "anchor": false,
     "tags": [
@@ -3636,6 +3716,7 @@
     "title": "AdaSpark: Adaptive DSpark with Online Learning for Tree Verification and N-gram Fill",
     "date": "2026-10-05",
     "dateLabel": "2026-10-05",
+    "affiliation": "Zeraix",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -3689,6 +3770,7 @@
     "title": "Beyond the Point Mass: Acceptance-Derived Weights and Distributional Losses for Speculative Decoding",
     "date": "2026-10-20",
     "dateLabel": "2026-10-20",
+    "affiliation": "Harvard",
     "category": "training-objective",
     "anchor": true,
     "tags": [
@@ -3739,6 +3821,7 @@
     "title": "Target Regeneration Shrinks the Gains of Draft-Training Objectives in Speculative Decoding",
     "date": "2026-10-21",
     "dateLabel": "2026-10-21",
+    "affiliation": "高丽大学",
     "category": "training-objective",
     "anchor": false,
     "tags": [
@@ -3788,6 +3871,7 @@
     "title": "NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding",
     "date": "2026-11-18",
     "dateLabel": "2026-11-18",
+    "affiliation": "NVIDIA",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [
@@ -3830,6 +3914,7 @@
     "title": "DNeo: Your Parallel Draft Model Needs Better Target Feature Encoding",
     "date": "2026-11-16",
     "dateLabel": "2026-11-16",
+    "affiliation": "UVA",
     "category": "draft-architecture",
     "anchor": false,
     "tags": [
@@ -3881,6 +3966,7 @@
     "title": "ReAnchor: Reusing Rejected Verifier States for Diffusion Drafting",
     "date": "2026-10-19",
     "dateLabel": "2026-10-19",
+    "affiliation": "KAIST",
     "category": "rejected-state-reuse",
     "anchor": false,
     "tags": [
@@ -3943,6 +4029,7 @@
     "reason": "沿用 DFlash 块并行草稿并添加前缀选择。Qwen3-4B/8B 的八项基准中，比 DSpark 多提交 13–15% token，比 DFlash 多 25–26%；单 Ascend 910B2 的 4B 贪心并发 32 为 986.39 tok/s，对比 DSpark 921.46。值得作为块内因果路线，仍需 GPU 和其他配置复测。",
     "benchmarkReview": "verified",
     "dateLabel": "2026-11-23",
+    "affiliation": "华为",
     "paperUrl": "https://arxiv.org/abs/2611.31112",
     "sourceUrl": "https://arxiv.org/abs/2611.31112",
     "code": [
@@ -3995,6 +4082,7 @@
     "reason": "直接扩展 DFlash 的候选输入，也测试其他并行草稿器。710K 样本训练后 DFlash 组总体接受长度提升 1.08–2.00%，代码任务受益更明显。值得作为检索增强草稿路线；接受率提高并不保证每一档并发都更快。",
     "benchmarkReview": "verified",
     "dateLabel": "2026-11-20",
+    "affiliation": "南航",
     "paperUrl": "https://arxiv.org/abs/2611.27217",
     "sourceUrl": "https://arxiv.org/abs/2611.27217",
     "code": [],
@@ -4038,6 +4126,7 @@
     "reason": "原论文组合 DFlash 并在 TPU v7x 的 JSON 基准实测，Qwen3-4B 在 B=1 的接受长度 1.57→4.13，速度 2.66×，B=64 为 1.27×。规范分词可能改变输出分布，论文明确放弃严格无损保证；适合作为结构化输出的专门路线。",
     "benchmarkReview": "verified",
     "dateLabel": "2026-11-20",
+    "affiliation": "Google",
     "paperUrl": "https://arxiv.org/abs/2611.28349",
     "sourceUrl": "https://arxiv.org/abs/2611.28349",
     "code": [],
@@ -4080,6 +4169,7 @@
     "reason": "在 DFlash 2 和 DSpark 草稿上做一轮后训练，不改推理结构。Qwen3-8B 的十项宏平均接受长度相较原基线最多多 0.23 token；SGLang 的 GSM8K 并发 32、T=0 下 DFlash 2 输出吞吐 +9.4%。值得加入 Training，需同时核算额外训练开销。",
     "benchmarkReview": "verified",
     "dateLabel": "2026-11-07",
+    "affiliation": "AQ MedicalAI",
     "paperUrl": "https://arxiv.org/abs/2611.10432",
     "sourceUrl": "https://arxiv.org/abs/2611.10432",
     "code": [],
@@ -4096,6 +4186,7 @@
     "title": "Wavefront: Low-Rank Drafting with Parallel Causal Refinement for Speculative Decoding",
     "date": "2026-11-23",
     "dateLabel": "2026-11-23",
+    "affiliation": "俄勒冈大学",
     "category": "looped-transformer",
     "anchor": true,
     "tags": [
@@ -4139,6 +4230,7 @@
     "title": "ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding",
     "date": "2026-11-10",
     "dateLabel": "2026-11-10",
+    "affiliation": "Meta",
     "category": "dynamic-budgeting",
     "anchor": true,
     "tags": [
@@ -4183,6 +4275,7 @@
     "title": "LibraSpec: Dynamic Diffusion-Based Speculative Decoding via Marginal-Gain-Driven Optimization",
     "date": "2026-08-09",
     "dateLabel": "2026-08-09",
+    "affiliation": "中科大",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -4226,6 +4319,7 @@
     "title": "BlockPilot: Instance-Adaptive Policy Learning for Diffusion-based Speculative Decoding",
     "date": "2026-06-30",
     "dateLabel": "2026-06-30",
+    "affiliation": "阿里",
     "category": "dynamic-budgeting",
     "anchor": false,
     "tags": [
@@ -4306,6 +4400,7 @@
     "solution": "通过前缀与深度因果约束，让草稿每层只读取当时可用的 target latent；等待期间循环中间层。并发 vLLM 变体用可训练占位符先起草，真实 bonus token 到来后以 Markov 头修正。",
     "reason": "使用 DFlash 架构骨干并重做条件与调度。单请求 H100 七项平均较 DFlash 高 19–31%。vLLM 的 Gemma-4-26B-A4B-it 并发 16 较 D-PACE 高 1.7–2.7%，并发 32 低 1.5–2.3%（两档输入长度）。值得进入重叠草拟与验证路线，收益需按负载验证。",
     "dateLabel": "2026-11-27",
+    "affiliation": "IBM",
     "paperUrl": "https://arxiv.org/abs/2611.37439",
     "sourceUrl": "https://arxiv.org/abs/2611.37439",
     "code": [],
@@ -4350,6 +4445,7 @@
     "solution": "预生成并在草拟与验证之间共享随机数，将随机门槛或 Gumbel 扰动与草稿预测结合，优先扩展更可能被本轮采用的节点，并用相同信号预判下轮预取。",
     "reason": "图 4 在相同 Qwen3.8-27B、SPEED-Bench 设置中直接对照 DFlash 2 和 DSpark。并发 64 时论文报告 DICE 在 SGLang/vLLM 分别为 AR 的 1.19×/1.28×。值得作为随机采样的候选预算对照；论文未在 DFlash 草稿器上验证组合收益。",
     "dateLabel": "2026-11-20",
+    "affiliation": "CMU",
     "paperUrl": "https://arxiv.org/abs/2611.27891",
     "sourceUrl": "https://arxiv.org/abs/2611.27891",
     "code": [],
