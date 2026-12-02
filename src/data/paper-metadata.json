@@ -1049,7 +1049,8 @@
       "Guohao Dai"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2610.23787",
-    "fetchedAt": "2026-10-23"
+    "fetchedAt": "2026-10-23",
+    "thumbnail": "papers/dlite.jpg"
   },
   "flashmap": {
     "sourceUrl": "https://arxiv.org/abs/2610.24365",
@@ -1153,7 +1154,8 @@
       "Mingchen Wan"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.02846",
-    "fetchedAt": "2026-11-06"
+    "fetchedAt": "2026-11-06",
+    "thumbnail": "papers/specopd.jpg"
   },
   "hybridspec": {
     "sourceUrl": "https://arxiv.org/abs/2611.04055",
@@ -1166,7 +1168,8 @@
       "Steven Li"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.04055",
-    "fetchedAt": "2026-11-06"
+    "fetchedAt": "2026-11-06",
+    "thumbnail": "papers/hybridspec.jpg"
   },
   "d3d": {
     "sourceUrl": "https://arxiv.org/abs/2611.06425",
@@ -1182,7 +1185,8 @@
       "Siyu Zhu"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.06425",
-    "fetchedAt": "2026-11-06"
+    "fetchedAt": "2026-11-06",
+    "thumbnail": "papers/d3d.jpg"
   },
   "mdraft": {
     "sourceUrl": "https://arxiv.org/abs/2610.37778",
@@ -1212,7 +1216,8 @@
       "Mehmet Fatih Amasyali"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.08669",
-    "fetchedAt": "2026-11-10"
+    "fetchedAt": "2026-11-10",
+    "thumbnail": "papers/chainflow.jpg"
   },
   "dforktree": {
     "sourceUrl": "https://arxiv.org/abs/2611.12356",
@@ -1225,7 +1230,8 @@
       "Tianxiang Zhao"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.12356",
-    "fetchedAt": "2026-11-16"
+    "fetchedAt": "2026-11-16",
+    "thumbnail": "papers/dforktree.jpg"
   },
   "mfd": {
     "sourceUrl": "https://arxiv.org/abs/2611.13017",
@@ -1239,7 +1245,8 @@
       "Baochang Zhang"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.13017",
-    "fetchedAt": "2026-11-13"
+    "fetchedAt": "2026-11-13",
+    "thumbnail": "papers/mfd.jpg"
   },
   "d3tree": {
     "sourceUrl": "https://arxiv.org/abs/2611.11371",
@@ -1254,7 +1261,8 @@
       "Shengping Liu"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.11371",
-    "fetchedAt": "2026-11-16"
+    "fetchedAt": "2026-11-16",
+    "thumbnail": "papers/d3tree.jpg"
   },
   "mmflash": {
     "sourceUrl": "https://arxiv.org/abs/2611.18482",
@@ -1268,7 +1276,8 @@
       "Xinchao Wang"
     ],
     "pdfUrl": "https://arxiv.org/pdf/2611.18482",
-    "fetchedAt": "2026-11-18"
+    "fetchedAt": "2026-11-18",
+    "thumbnail": "papers/mmflash.jpg"
   },
   "dynadflash": {
     "sourceUrl": "https://arxiv.org/abs/2611.19085",
