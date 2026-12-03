@@ -1,6 +1,6 @@
 <div align="center">
 
-# DFlash Atlas
+# DFlash Atlas 🪐
 
 **从一篇论文出发，看清一个研究方向的全部后续工作。**
 
