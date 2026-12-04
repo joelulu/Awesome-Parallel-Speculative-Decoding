@@ -854,5 +854,21 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/abs/2611.05345",
     "note": "在 DFlash/DSpark 块并行验证框架下提出对抗草稿器以改善长程 Agent 推理精度。"
+  },
+  {
+    "source": "dflash",
+    "target": "linearspec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.02985v1#page=6",
+    "note": "讨论独立草稿 KV 和长上下文接受长度衰减，表 2–3 用同数据训练的 DFlash 作速度和接受长度对照。"
+  },
+  {
+    "source": "dspark",
+    "target": "linearspec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.02985v1#page=6",
+    "note": "表 2–3 对照同数据训练的 DSpark，短文本与长输入的相对排序不同。"
   }
 ]

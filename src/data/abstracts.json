@@ -622,5 +622,11 @@
     "sourceUrl": "https://arxiv.org/abs/2611.05345",
     "translatedAt": "2026-12-02",
     "kind": "translated-summary"
+  },
+  "linearspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.02985",
+    "translatedAt": "2026-12-04",
+    "kind": "translated-summary",
+    "text": "在混合视觉语言模型中，线性 GDN 层和少量全注意力层已经保存了上下文。LinearSpec 直接读取目标保留的循环状态和最后一个全注意力层的 KV，而无需额外草稿缓存或预填充。草稿从目标模型顶层初始化，并用入口投影与顺序 GDN 头提高预测质量。作者在 SGLang 的 Qwen3.5-4B 上发现，短输入速度接近 DFlash，128K 页图文档解码约快于 DFlash 17%、快于 DSpark 9%；无字幕视频上的优势较小，并在 2B 与 9B 目标上复查了长输入收益。"
   }
 }

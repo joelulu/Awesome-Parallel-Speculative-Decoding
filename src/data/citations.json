@@ -23,5 +23,7 @@
   {"source":"papaspec","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=7","note":"§3 改造前缀与深度条件，§4 同架构训练；表 1 比较 DFlash 检查点。"},
   {"source":"papaspec","target":"d-pace","role":"实验对照","location":"原文 PDF 第 8 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=8","note":"表 2–3 用 D-PACE 作为同论文训练的目标及服务对照。"},
   {"source":"dice","target":"dflash-2","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DFlash 2 的高并发吞吐，DICE 未叠加到 DFlash 2。"},
-  {"source":"dice","target":"dspark","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DSpark 的高并发吞吐。"}
+  {"source":"dice","target":"dspark","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DSpark 的高并发吞吐。"},
+  {"source":"linearspec","target":"dflash","role":"技术背景与实验对照","location":"原文第 1–2 页及表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.02985v1#page=5","note":"讨论独立草稿 KV 和长上下文接受长度衰减，表 2–3 用同数据训练的 DFlash 作速度和接受长度对照。"},
+  {"source":"linearspec","target":"dspark","role":"技术背景与实验对照","location":"原文第 1–2 页及表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.02985v1#page=5","note":"表 2–3 对照同数据训练的 DSpark，短文本与长输入的相对排序不同。"}
 ]

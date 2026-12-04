@@ -1718,5 +1718,18 @@
     "pdfUrl": "https://arxiv.org/pdf/2611.05345",
     "fetchedAt": "2026-12-02",
     "thumbnail": "papers/adversarial-draft.jpg"
+  },
+  "linearspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.02985",
+    "status": "fetched",
+    "title": "LinearSpec: Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+    "authors": [
+      "Haiyu Wang",
+      "Sai Qian Zhang",
+      "Steven Li"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.02985v1",
+    "thumbnail": "papers/linearspec.jpg",
+    "fetchedAt": "2026-12-04T00:00:00Z"
   }
 }

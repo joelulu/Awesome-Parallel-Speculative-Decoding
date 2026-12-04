@@ -759,7 +759,7 @@
     ],
     "status": "verified",
     "citationStatus": "confirmed",
-    "importance": 4,
+    "importance": 5,
     "importanceBasis": "被 1 篇用作基线 · 被 1 篇后续工作继承 · 1 组可核验实验",
     "pinned": false,
     "reason": "核验 arXiv 原文及官方代码后补齐论文入口；原提交日期为 2026-06-16，最新版本 v5 为 2026-10-03，不按项目日期当作新论文。值得纳入 Candidate Search；一次生成深度候选并不意味着 tree construction 无顺序操作。",
@@ -4804,5 +4804,54 @@
     "pinned": false,
     "reason": "引用 DFlash/DSpark 提出投机解码除加速之外的新视角：通过草稿器重分配长程 Agent 推理的上下文精度。",
     "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "linearspec",
+    "name": "LinearSpec",
+    "title": "LinearSpec: Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+    "date": "2026-12-02",
+    "dateLabel": "2026-12-02",
+    "affiliation": "Meta",
+    "category": "multimodal",
+    "anchor": false,
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "Gated DeltaNet",
+      "长上下文",
+      "无需草稿 KV",
+      "VLM"
+    ],
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [
+        "no_draft_kv"
+      ],
+      "backbones": [
+        "linear_hybrid"
+      ],
+      "engineering": [
+        "sglang",
+        "tier1_lab"
+      ]
+    },
+    "summary": "直接读取混合 VLM 已缓存的 Gated DeltaNet 状态和目标注意力 KV，省去独立草稿 KV 与草稿 prefill。",
+    "problem": "长文档或视频下，DFlash 的独立草稿 KV 占显存并增加预填充，有限注意力窗口也可能让草稿丢失远处证据。",
+    "solution": "从目标顶部四层初始化草稿，接续前三个 GDN 层的状态，并读取最后一层注意力的 target KV。入口投影估计层输入，顺序 GDN 头根据已选 token 校正块内候选。",
+    "reason": "同训练数据对照 DFlash 和 DSpark。Qwen3.5-4B 的 128K 页图文档解码约快 17% 和 9%，短文本比 DSpark 慢 7.8%。值得纳入多模态长上下文路线，收益受目标架构和任务影响。",
+    "paperUrl": "https://arxiv.org/abs/2612.02985",
+    "sourceUrl": "https://arxiv.org/abs/2612.02985",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "2 组可核验实验 · 主流引擎已适配 · 一线机构工作",
+    "pinned": false,
+    "updatedAt": "2026-12-04"
   }
 ]

@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "LinearSpec 长文档草拟与三款模型的 vLLM 草稿部署",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-04.md",
+    "items": [
+      {
+        "title": "LinearSpec · Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+        "summary": "直接读取混合 VLM 已缓存的 Gated DeltaNet 状态和目标注意力 KV，省去独立草稿 KV 与草稿 prefill。",
+        "sourceUrl": "https://arxiv.org/abs/2612.02985",
+        "methodIds": [
+          "linearspec"
+        ]
+      },
+      {
+        "title": "Kimi K3.1 Pro DSpark 与 Muse Spark Open DFlash2",
+        "summary": "Inferact 和 Red Hat 发布草稿权重及 vLLM 服务评测。",
+        "sourceUrl": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+        "methodIds": []
+      },
+      {
+        "title": "Amazon Ergo 原生 DSpark 首日支持",
+        "summary": "vLLM 发布 Ergo 的五层原生 DSpark 草稿部署方案。",
+        "sourceUrl": "https://vllm-project.github.io/2026/12/01/amazon-ergo.html",
+        "methodIds": []
+      }
+    ]
+  },
+  {
     "date": "2026-12-01",
     "title": "PaPaSpec 重叠草拟与验证，补录 DICE 随机候选搜索",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-01.md",

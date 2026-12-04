@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-104 个方法 · 102 条已核验关系 · 109 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-02
+105 个方法 · 104 条已核验关系 · 111 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-04
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -37,9 +37,9 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 - [📗 长度调度与显存 (18)](#budget-memory)
   - [动态预算与调度 (12)](#dynamic-budgeting)
   - [长上下文与去草稿 KV (6)](#long-context-memory)
-- [📓 特殊模型与多模态 (9)](#special-multimodal)
+- [📓 特殊模型与多模态 (10)](#special-multimodal)
   - [Looped Transformer (3)](#looped-transformer)
-  - [多模态 (6)](#multimodal)
+  - [多模态 (7)](#multimodal)
 - [📒 其他 (6)](#other-group)
   - [有损验证 / 评测 / 相邻路线 (6)](#other)
 - [🗓️ Daily Briefs](#daily-briefs)
@@ -242,7 +242,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="special-multimodal"></div>
 
-## 📓 特殊模型与多模态 (9)
+## 📓 特殊模型与多模态 (10)
 
 <div id="looped-transformer"></div>
 
@@ -258,7 +258,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="multimodal"></div>
 
-### 多模态 · Multimodal (6)
+### 多模态 · Multimodal (7)
 
 > 将并行块扩散投机解码扩展至 VLM、文档 OCR 与自动驾驶 VLA 场景
 
@@ -270,6 +270,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.09 | [**GravityOCR**] Diffusion Drafts, AR Verifies: Accelerating Document OCR with Self-Speculative Decoding (@Trillion Labs) | 共享参数的 block-diffusion 草稿与 AR 验证，让 OCR 并行生成后再提交可信前缀。 | [[paper]](https://arxiv.org/abs/2609.26638) | [[code]](https://github.com/trillion-labs/GravityOCR) ![](https://img.shields.io/github/stars/trillion-labs/GravityOCR.svg?style=social) |
 | 2026.11 | [**MMFlash** ★] Faster Speculative Decoding for Vision-Language Models (@NUS) | 按视觉依赖和草稿错误率重加权 DFlash 训练，改善视觉语言模型的块草稿接受率。 | [[paper]](https://arxiv.org/abs/2611.18482) | [[code]](https://github.com/fscdc/MMFlash) ![](https://img.shields.io/github/stars/fscdc/MMFlash.svg?style=social) |
 | 2026.11 | [**VisHead-Spec**] Head-Routed Visual Attention for Multimodal Speculative Decoding (@Meta) | 仅让多模态草稿器中少量固定 KV 头读取目标顶层视觉特征，其余头只看文本，显著降低高并发 VLM 草拟开销。 | [[paper]](https://arxiv.org/abs/2611.21839) | — |
+| 2026.12 | [**LinearSpec**] Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models (@Meta) | 直接读取混合 VLM 已缓存的 Gated DeltaNet 状态和目标注意力 KV，省去独立草稿 KV 与草稿 prefill。 | [[paper]](https://arxiv.org/abs/2612.02985) | — |
 
 <div id="other-group"></div>
 
@@ -299,10 +300,15 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 </details>
 
+## DFlash timeline
+
+[在研究图谱查看时间线](https://joelulu.github.io/Awesome-Parallel-Speculative-Decoding/#research-map)
+
 ## Daily Briefs
 
 | 日期 | 方法 | 它解决的问题 |
 |---|---|---|
+| 12-04 | [LinearSpec 与 vLLM 草稿部署](daily/2026-12-04.md) | 长文档草稿内存复用与大模型 DSpark／DFlash2 服务 |
 | 12-01 | [PaPaSpec、DICE](daily/2026-12-01.md) | 重叠草拟与验证、按验证随机抽样分配候选预算 |
 | 11-28 | [Wavefront、ForeSpark、LibraSpec、BlockPilot](daily/2026-11-28.md) | 并行块内校正、联合预算、免训练验证及请求级选块 |
 | 11-25 | [CPA、CoPyro、GaaD、D-REAL](daily/2026-11-25.md) | 块内前缀校正、检索候选注入、语法验证、直接优化期望接受长度 |
@@ -315,7 +321,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：104 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、107 条关系、109 组基准对照、39 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：105 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、109 条关系、111 组基准对照、40 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |
