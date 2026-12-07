@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ReactFlow, ReactFlowProvider, Handle, Position, MarkerType,
-  useReactFlow, useNodesInitialized, type Node, type Edge, type NodeProps,
+  useReactFlow, type Node, type Edge, type NodeProps,
 } from '@xyflow/react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Plus, Minus, Scan, Maximize2, Minimize2, LocateFixed } from 'lucide-react';
 import '@xyflow/react/dist/style.css';
@@ -48,9 +48,8 @@ function MapCanvas({ methods, categories, relations, focusId, focusKey, onRead }
   const container = useRef<HTMLDivElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
-  const pendingFocus = useRef<string | null>(null);
   const flow = useReactFlow<AtlasNode>();
-  const nodesReady = useNodesInitialized();
+  const viewportReady = flow.viewportInitialized;
   const latestMethods = useMemo(() => [...methods].filter(method => method.id !== atlas.rootId && method.date).sort((a,b) => comparePublication(b,a)).slice(0,3), [methods]);
   const latestIds = useMemo(() => new Set(latestMethods.map(method => method.id)), [latestMethods]);
   const activeCategories = useMemo(() => {
@@ -92,15 +91,12 @@ function MapCanvas({ methods, categories, relations, focusId, focusKey, onRead }
     flow.setViewport({ x: 22, y: Math.max(12, (height - timeline.height * scale) / 2), zoom: scale }, { duration: duration() });
   }, [flow, timeline.height]);
   useEffect(() => {
-    if (!nodesReady || initialized.current) return;
+    // Timeline positions and sizes are already known before React Flow measures the nodes.
+    if (!viewportReady) return;
+    if (focusId) focusMethod(focusId);
+    else if (!initialized.current) startView();
     initialized.current = true;
-    if (pendingFocus.current) focusMethod(pendingFocus.current); else startView();
-  }, [nodesReady, startView, focusMethod]);
-  useEffect(() => {
-    if (!focusId) return;
-    pendingFocus.current = focusId;
-    if (nodesReady) focusMethod(focusId);
-  }, [focusId, focusKey, nodesReady, focusMethod]);
+  }, [focusId, focusKey, viewportReady, focusMethod, startView]);
   useEffect(() => {
     const change = () => setFullscreen(document.fullscreenElement === container.current);
     document.addEventListener('fullscreenchange', change);

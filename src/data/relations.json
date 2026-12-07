@@ -870,5 +870,85 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2612.02985v1#page=6",
     "note": "表 2–3 对照同数据训练的 DSpark，短文本与长输入的相对排序不同。"
+  },
+  {
+    "source": "dflash",
+    "target": "headstart",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.06227v1#page=11",
+    "note": "冻结原草稿，以中层验证表征预测处理结果并且提前起草，表 4 与顺序 DFlash 配对比较。"
+  },
+  {
+    "source": "dspark",
+    "target": "headstart",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.06227v1#page=11",
+    "note": "同一个调度框架接入冻结的 DSpark，表 4 对照原顺序执行。"
+  },
+  {
+    "source": "jetspec-plus",
+    "target": "headstart",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.06227v1#page=12",
+    "note": "表 5 在 JetSpec++ 单卡服务引擎内对照两种提前起草机制。"
+  },
+  {
+    "source": "dflash",
+    "target": "freelong",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.03576v1#page=6",
+    "note": "将检索工作集置于现有 DFlash 草稿端，表 1 对比原版与加 FreeLong。"
+  },
+  {
+    "source": "dspark",
+    "target": "freelong",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.03576v1#page=6",
+    "note": "同样可接入原 DSpark，表 1 对比原版与加 FreeLong。"
+  },
+  {
+    "source": "dflash",
+    "target": "loopd-ouro",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.03418v1#page=3",
+    "note": "表 1 将常规 DFlash 和浅循环扩散草稿在同一 Ouro 目标下比较。"
+  },
+  {
+    "source": "loopspec",
+    "target": "loopd-ouro",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.03418v1#page=3",
+    "note": "表 1 同场对比两种循环模型自投机解码方案。"
+  },
+  {
+    "source": "loopahead",
+    "target": "loopd-ouro",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.03418v1#page=3",
+    "note": "表 1 对比单独草稿模型与复用目标浅循环的做法。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "arbora",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.38735v1#page=6",
+    "note": "冻结 DFlash2 骨干，替换单路径选择并训练候选专家；表 1 对照基线。"
+  },
+  {
+    "source": "dflash",
+    "target": "speczip",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.35534v1#page=2",
+    "note": "同一草稿架构上更换离线训练缓存格式，表 1 对照 BF16 缓存。"
   }
 ]

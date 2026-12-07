@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-105 个方法 · 104 条已核验关系 · 111 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-04
+110 个方法 · 114 条已核验关系 · 116 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-07
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -23,22 +23,22 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 ## 📑 Contents
 
-- [📘 草稿怎么生成 (45)](#draft-generation)
+- [📘 草稿怎么生成 (46)](#draft-generation)
   - [草稿器结构与特征注入 (11)](#draft-architecture)
   - [块内因果修正 (15)](#intra-block-causality)
-  - [树与多路径 (16)](#tree-search)
+  - [树与多路径 (17)](#tree-search)
   - [检索与语法辅助 (3)](#retrieval-grammar)
-- [📙 草稿怎么训练 (17)](#draft-training)
+- [📙 草稿怎么训练 (18)](#draft-training)
   - [改损失与训练目标 (12)](#training-objective)
-  - [后训练与 OPD (5)](#post-training-opd)
-- [📕 跨轮复用与循环 (9)](#cross-round-loop)
+  - [后训练与 OPD (6)](#post-training-opd)
+- [📕 跨轮复用与循环 (10)](#cross-round-loop)
   - [被拒状态复用 (4)](#rejected-state-reuse)
-  - [多轮循环与边验边猜 (5)](#macro-parallel-loop)
-- [📗 长度调度与显存 (18)](#budget-memory)
+  - [多轮循环与边验边猜 (6)](#macro-parallel-loop)
+- [📗 长度调度与显存 (19)](#budget-memory)
   - [动态预算与调度 (12)](#dynamic-budgeting)
-  - [长上下文与去草稿 KV (6)](#long-context-memory)
-- [📓 特殊模型与多模态 (10)](#special-multimodal)
-  - [Looped Transformer (3)](#looped-transformer)
+  - [长上下文与去草稿 KV (7)](#long-context-memory)
+- [📓 特殊模型与多模态 (11)](#special-multimodal)
+  - [Looped Transformer (4)](#looped-transformer)
   - [多模态 (7)](#multimodal)
 - [📒 其他 (6)](#other-group)
   - [有损验证 / 评测 / 相邻路线 (6)](#other)
@@ -47,7 +47,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-generation"></div>
 
-## 📘 草稿怎么生成 (45)
+## 📘 草稿怎么生成 (46)
 
 <div id="draft-architecture"></div>
 
@@ -95,7 +95,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="tree-search"></div>
 
-### 树与多路径 · Tree & Multi-path (16)
+### 树与多路径 · Tree & Multi-path (17)
 
 > 从单链走向前缀闭合候选树，在固定验证预算下把概率质量押在更高收益路径
 
@@ -117,6 +117,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**DForkTree**] Accelerating Speculative Decoding with Fork-Aware Block Diffusion Draft Trees (@港科大(广州)) | 用目标输出的 n-gram 路径统计修正分叉后草稿分布，并精确构造预算内候选树。 | [[paper]](https://arxiv.org/abs/2611.12356) | — |
 | 2026.11 | [**Multi-Future Drafting**] Mixture Block Drafters for Tree-Verified Speculative Decoding (@北航) | 单次前向生成多种连贯未来，用混合树避免候选预算消耗在拼接假路径上。 | [[paper]](https://arxiv.org/abs/2611.13017) | — |
 | 2026.11 | [**DICE**] Speculative Decoding Is Less Speculative Than You Think (@CMU) | 预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。 | [[paper]](https://arxiv.org/abs/2611.27891) | — |
+| 2026.11 | [**Arbora**] Candidate-Aware Mixture of Speculators for Block Diffusion Drafters (@悉尼大学) | 在冻结 DFlash2 骨干上训练小专家重排候选，并验证完整路径组成的树。 | [[paper]](https://arxiv.org/abs/2611.38735) | [[code]](https://github.com/FutureMLS-Lab/Arbora) |
 
 <div id="retrieval-grammar"></div>
 
@@ -132,7 +133,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-training"></div>
 
-## 📙 草稿怎么训练 (17)
+## 📙 草稿怎么训练 (18)
 
 <div id="training-objective"></div>
 
@@ -157,7 +158,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="post-training-opd"></div>
 
-### 后训练与 OPD · Post-training & OPD (5)
+### 后训练与 OPD · Post-training & OPD (6)
 
 > 用 on-policy rollout 蒸馏、在线协同训练或推理期适配消除训练与真实投机分布偏移
 
@@ -168,10 +169,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.09 | [**Online Draft Co-Training**] Online Draft Co-Training for Speculative Decoding in Large-Scale, Long-Context RL Post-Training (@NVIDIA) | 让 DFlash / DSpark drafter 在 RL policy 持续变化时同步在线训练，并把这种训练扩展到 122B 模型与 256K 长上下文。 | [[paper]](https://arxiv.org/abs/2609.07108) | — |
 | 2026.10 | [**MDraft**] Multi-Draft On-Policy Distillation for Diffusion Drafters (@Georgia Tech) | 聚合多个草稿前缀下的 target 全词表分布，改善 DFlash 的 on-policy 蒸馏。 | [[paper]](https://arxiv.org/abs/2610.37778) | — |
 | 2026.11 | [**SpecOPD** ★] Branch-Parallel On-Policy Distillation for Speculative Decoding (@阿里) | 并行采集 on-policy 分支并批量获取 target 监督，优化连续接受长度。 | [[paper]](https://arxiv.org/abs/2611.02846) | — |
+| 2026.11 | [**SpecZip**] Efficient Speculative Drafter Training on Compressed Hidden-State Caches (@NAVER Cloud) | 压缩离线草稿训练用的目标 hidden-state 数据，使大规模训练缓存能放进单节点本地盘。 | [[paper]](https://arxiv.org/abs/2611.35534) | — |
 
 <div id="cross-round-loop"></div>
 
-## 📕 跨轮复用与循环 (9)
+## 📕 跨轮复用与循环 (10)
 
 <div id="rejected-state-reuse"></div>
 
@@ -188,7 +190,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="macro-parallel-loop"></div>
 
-### 多轮循环与边验边猜 · Multi-round & Overlap (5)
+### 多轮循环与边验边猜 · Multi-round & Overlap (6)
 
 > 在验证前连续多轮起草或把下一块草拟与当前验证异步重叠，把草稿器移出关键路径
 
@@ -199,10 +201,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.10 | [**JetSpec++**] Foresight Parallel Drafting with Self Refinements (@UCSD) | 结合块内自修复、跨块预投机与草拟/验证流水重叠，在提高接受率时隐藏 draft 关键路径。 | [[paper]](https://arxiv.org/abs/2610.19792) | — |
 | 2026.11 | [**D3D**] Decoupled Diffusion Drafting for Asynchronous Speculative Decoding (@复旦) | 去掉跨轮 target hidden 依赖，在验证期间异步准备后续扩散草稿。 | [[paper]](https://arxiv.org/abs/2611.06425) | [[code]](https://github.com/fudan-generative-vision/D3D) ![](https://img.shields.io/github/stars/fudan-generative-vision/D3D.svg?style=social) |
 | 2026.11 | [**PaPaSpec** ★] Parallel-Parallel Speculative Decoding (@IBM) | 在验证上一块时启动下一块草拟，逐层吸收刚计算出的 target latent。 | [[paper]](https://arxiv.org/abs/2611.37439) | — |
+| 2026.12 | [**HeadStart**] Verifier-Guided Parallel Drafting for Speculative Decoding (@Georgia Tech) | 验证尚未完成时预测拒绝位置和纠正 token，提前起草最可能被复用的下一块。 | [[paper]](https://arxiv.org/abs/2612.06227) | — |
 
 <div id="budget-memory"></div>
 
-## 📗 长度调度与显存 (18)
+## 📗 长度调度与显存 (19)
 
 <div id="dynamic-budgeting"></div>
 
@@ -227,7 +230,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="long-context-memory"></div>
 
-### 长上下文与去草稿 KV · Long Context & No-KV (6)
+### 长上下文与去草稿 KV · Long Context & No-KV (7)
 
 > 去掉独立草稿 KV 或将草稿注意力收窄为固定成本窗口，解决超长上下文稀释与显存膨胀
 
@@ -239,14 +242,15 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.10 | [**FOLD**] Position-Free Far Memory with Local Order for Long-Context Speculative Decoding (@中山大学) | 保持最近 token 的精确相对位置，把远端 KV 当作无位置记忆单独归一化，免训练扩展 drafter 的上下文。 | [[paper]](https://arxiv.org/abs/2610.20392) | [[code]](https://github.com/NuyoahNasuS/FOLD) ![](https://img.shields.io/github/stars/NuyoahNasuS/FOLD.svg?style=social) |
 | 2026.10 | [**Frozen Short Drafter**] Long-Context Drafting Does Not Require Long-Context Drafters (@AMD) | 冻结现有短上下文 drafter，以有界缓存和 RoPE 位置重映射，使草拟开销在超长上下文保持可控。 | [[paper]](https://arxiv.org/abs/2610.20865) | — |
 | 2026.10 | [**DLite** ★] History-free Speculative Decoding for Agentic AI (@上交) | 不维护 drafter 历史 KV，直接借用 target 隐状态做局部并行预测，以轻量顺序头恢复块内依赖。 | [[paper]](https://arxiv.org/abs/2610.23787) | [[code]](https://github.com/SJTU-DAI-Sys/DLite) ![](https://img.shields.io/github/stars/SJTU-DAI-Sys/DLite.svg?style=social) |
+| 2026.12 | [**FreeLong**] Far, Not Just Long: What Limits Long-Context Speculative Decoding (@TU Darmstadt) | 把与当前生成有关的远处句子放到草稿的近端工作集，目标模型仍保留完整上下文。 | [[paper]](https://arxiv.org/abs/2612.03576) | — |
 
 <div id="special-multimodal"></div>
 
-## 📓 特殊模型与多模态 (10)
+## 📓 特殊模型与多模态 (11)
 
 <div id="looped-transformer"></div>
 
-### Looped Transformer · Looped Transformer (3)
+### Looped Transformer · Looped Transformer (4)
 
 > 面向循环层/迭代精炼骨干的自投机流水线与低秩并行迭代修正
 
@@ -255,6 +259,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.09 | [**LoopSpec** ★] Pipelined Self-Speculative Decoding for Looped Transformers (@首尔大学) | 直接把 looped Transformer 的浅层迭代输出当作早期 draft，流水线化与深层验证重叠，无需训练额外 drafter。 | [[paper]](https://arxiv.org/abs/2609.17184) | [[code]](https://github.com/kaist-flexml-lab/loopspec) ![](https://img.shields.io/github/stars/kaist-flexml-lab/loopspec.svg?style=social) |
 | 2026.10 | [**LoopAhead**] Speculating Ahead for Faster Decoding in Looped Language Models (@上交) | 利用早期 loop 特征预测多个未来 token，并由深层 loop 反馈决定分支继续或暂停，实现更深 lookahead。 | [[paper]](https://arxiv.org/abs/2610.21594) | — |
 | 2026.11 | [**Wavefront** ★] Low-Rank Drafting with Parallel Causal Refinement for Speculative Decoding (@俄勒冈大学) | 用低秩读出给草稿提供初值，再按固定轮数并行修正整个块。 | [[paper]](https://arxiv.org/abs/2611.31638) | — |
+| 2026.12 | [**LoopD**] Diffusion Drafting for Looped Language Models (@MPI-IS) | 将循环语言模型的一个浅层循环改为并行扩散草稿，在同一前向步推进更深循环的验证。 | [[paper]](https://arxiv.org/abs/2612.03418) | — |
 
 <div id="multimodal"></div>
 
@@ -308,6 +313,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 日期 | 方法 | 它解决的问题 |
 |---|---|---|
+| 12-07 | [HeadStart、FreeLong、LoopD、Arbora、SpecZip](daily/2026-12-07.md) | 提前草拟、远距证据、循环模型、候选树和离线训练 |
 | 12-04 | [LinearSpec 与 vLLM 草稿部署](daily/2026-12-04.md) | 长文档草稿内存复用与大模型 DSpark／DFlash2 服务 |
 | 12-01 | [PaPaSpec、DICE](daily/2026-12-01.md) | 重叠草拟与验证、按验证随机抽样分配候选预算 |
 | 11-28 | [Wavefront、ForeSpark、LibraSpec、BlockPilot](daily/2026-11-28.md) | 并行块内校正、联合预算、免训练验证及请求级选块 |
@@ -321,7 +327,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：105 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、109 条关系、111 组基准对照、40 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：110 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、119 条关系、116 组基准对照、41 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |

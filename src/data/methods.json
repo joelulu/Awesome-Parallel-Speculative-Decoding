@@ -4853,5 +4853,224 @@
     "importanceBasis": "2 组可核验实验 · 主流引擎已适配 · 一线机构工作",
     "pinned": false,
     "updatedAt": "2026-12-04"
+  },
+  {
+    "id": "headstart",
+    "name": "HeadStart",
+    "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding",
+    "affiliation": "Georgia Tech",
+    "category": "macro-parallel-loop",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "异步草拟",
+      "验证器中间层",
+      "分支预算"
+    ],
+    "summary": "验证尚未完成时预测拒绝位置和纠正 token，提前起草最可能被复用的下一块。",
+    "problem": "DFlash 和 DSpark 已经并行生成整块，但下一轮仍须等待当前块的接受边界与纠正 token，草拟留在延迟关键路径上。",
+    "solution": "用验证器中间层的轻量探针预测首拒位置和纠正 token，并为全收情况预测 bonus token。冻结草稿器，在一次打包前向中为最可能的结果提前起草，等真实结果确定后只复用对应分支。",
+    "reason": "直接扩展冻结的 DFlash／DSpark。单 H200、batch 1 贪心下较对应顺序基线快 3–11%，最大 AR 归一化增益分别为 54 和 44 个百分点。纳入草拟与验证重叠路线，高并发和采样收益仍待验证。",
+    "date": "2026-12-03",
+    "dateLabel": "2026-12-03",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.06227",
+    "sourceUrl": "https://arxiv.org/abs/2612.06227",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "论文正文核验 · 主表有直接实验对照",
+    "pinned": false,
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "freelong",
+    "name": "FreeLong",
+    "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+    "affiliation": "TU Darmstadt",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "长上下文",
+      "远距证据",
+      "免训练",
+      "句子检索"
+    ],
+    "summary": "把与当前生成有关的远处句子放到草稿的近端工作集，目标模型仍保留完整上下文。",
+    "problem": "总长度和证据距离共同影响长上下文接受率，DFlash 即使读到整个输入也可能无法有效利用远处所需证据。",
+    "solution": "估计草稿的有效距离。用目标模型的检索注意力头选出相关历史句子，将其重编号并与近期后缀组成工作集，在靠近后缀处重复放置最高分句子，照常用原上下文验证。",
+    "reason": "可与原版 DFlash／DSpark 组合且无需重训。32K RULER 上 Qwen3-4B DFlash 的平均接受长度由 1.67 增至 4.03。纳入长上下文路线，与 LinearSpec 的原地读 target KV 形成可实验比较的两种机制。",
+    "date": "2026-12-02",
+    "dateLabel": "2026-12-02",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.03576",
+    "sourceUrl": "https://arxiv.org/abs/2612.03576",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "论文正文核验 · 主表有直接实验对照",
+    "pinned": false,
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "loopd-ouro",
+    "name": "LoopD",
+    "title": "LoopD: Diffusion Drafting for Looped Language Models",
+    "affiliation": "Max Planck Institute for Intelligent Systems",
+    "category": "looped-transformer",
+    "tags": [
+      "DFlash",
+      "LoopSpec",
+      "LoopAhead",
+      "扩散草拟",
+      "循环模型",
+      "流水线"
+    ],
+    "summary": "将循环语言模型的一个浅层循环改为并行扩散草稿，在同一前向步推进更深循环的验证。",
+    "problem": "循环 Transformer 每 token 都要顺序走完多层循环，独立 DFlash 草稿仍有额外权重与执行步骤。",
+    "solution": "用轻量低秩参数把目标浅层循环适配成块扩散草稿器；树调度在验证旧候选时并行起草，并保留浅层早退预测作为回退分支。",
+    "reason": "表 1 同场比较 DFlash、LoopSpec 和 LoopAhead。Ouro-1.4B 单请求贪心下最高 5.76× AR 加速，五项均超过三种对照。纳入循环模型路线，证据限于该架构与实验规模。",
+    "date": "2026-12-02",
+    "dateLabel": "2026-12-02",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree",
+        "loop"
+      ],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.03418",
+    "sourceUrl": "https://arxiv.org/abs/2612.03418",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "论文正文核验 · 主表有直接实验对照",
+    "pinned": false,
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "arbora",
+    "name": "Arbora",
+    "title": "Arbora: Candidate-Aware Mixture of Speculators for Block Diffusion Drafters",
+    "affiliation": "University of Sydney",
+    "category": "tree-search",
+    "tags": [
+      "DFlash2",
+      "混合专家",
+      "候选树",
+      "路径评分",
+      "验证预算"
+    ],
+    "summary": "在冻结 DFlash2 骨干上训练小专家重排候选，并验证完整路径组成的树。",
+    "problem": "DFlash2 的单路径选择会丢掉排名接近的备选词元，即使正确词元已经出现在草稿的候选中。",
+    "solution": "在冻结草稿骨干上批量运行轻量 MLP 专家，对候选重新排序；路径评分器按相邻条件分数评估整条路径，挑入验证树，并用树损失训练。",
+    "reason": "直接扩展 DFlash2。四个目标、六个公开评测组平均，贪心吞吐增加 21.6%、接受长度提高 25.5%，温度 1 吞吐增加 23.9%。纳入候选搜索路线，独立复验树预算下的高并发成本。",
+    "date": "2026-11-28",
+    "dateLabel": "2026-11-28",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2611.38735",
+    "sourceUrl": "https://arxiv.org/abs/2611.38735",
+    "code": [
+      {
+        "url": "https://github.com/FutureMLS-Lab/Arbora",
+        "repo": "FutureMLS-Lab/Arbora",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/FutureMLS-Lab/Arbora",
+        "checkedAt": "2026-12-07"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "论文正文核验 · 主表有直接实验对照",
+    "pinned": false,
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "speczip",
+    "name": "SpecZip",
+    "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+    "affiliation": "NAVER Cloud",
+    "category": "post-training-opd",
+    "tags": [
+      "DFlash",
+      "离线草稿训练",
+      "target hidden states",
+      "PCA",
+      "按方差分配比特"
+    ],
+    "summary": "压缩离线草稿训练用的目标 hidden-state 数据，使大规模训练缓存能放进单节点本地盘。",
+    "problem": "DFlash 离线训练依赖多层目标 hidden states，大语料的 BF16 缓存达数十 TB；均匀压缩可能损害接受长度并造成训练与服务输入不一致。",
+    "solution": "用 PCA 和 reverse water-filling 按主成分方差分配比特，按需投影掉已删分量；训练时在 GPU 上解压并与计算重叠。",
+    "reason": "对照同一 DFlash 架构的 BF16 离线缓存。16× 压缩后四种目标保留 99–101% 接受长度，训练吞吐为在线训练的 1.95–3.25×。纳入离线草稿数据与训练路线，指标适用于论文的存储与训练配置。",
+    "date": "2026-11-26",
+    "dateLabel": "2026-11-26",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "vllm"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2611.35534",
+    "sourceUrl": "https://arxiv.org/abs/2611.35534",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "论文正文核验 · 主表有直接实验对照",
+    "pinned": false,
+    "updatedAt": "2026-12-07"
   }
 ]

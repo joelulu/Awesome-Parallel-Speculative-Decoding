@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "HeadStart 提前草拟、FreeLong 远距检索与三项路线补录",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-07.md",
+    "items": [
+      {
+        "title": "HeadStart · Verifier-Guided Parallel Drafting for Speculative Decoding",
+        "summary": "验证尚未完成时预测拒绝位置和纠正 token，提前起草最可能被复用的下一块。",
+        "sourceUrl": "https://arxiv.org/abs/2612.06227",
+        "methodIds": [
+          "headstart"
+        ]
+      },
+      {
+        "title": "FreeLong · Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+        "summary": "把与当前生成有关的远处句子放到草稿的近端工作集，目标模型仍保留完整上下文。",
+        "sourceUrl": "https://arxiv.org/abs/2612.03576",
+        "methodIds": [
+          "freelong"
+        ]
+      },
+      {
+        "title": "LoopD · Diffusion Drafting for Looped Language Models",
+        "summary": "将循环语言模型的一个浅层循环改为并行扩散草稿，在同一前向步推进更深循环的验证。",
+        "sourceUrl": "https://arxiv.org/abs/2612.03418",
+        "methodIds": [
+          "loopd-ouro"
+        ]
+      },
+      {
+        "title": "Arbora · Candidate-Aware Mixture of Speculators for Block Diffusion Drafters",
+        "summary": "在冻结 DFlash2 骨干上训练小专家重排候选，并验证完整路径组成的树。",
+        "sourceUrl": "https://arxiv.org/abs/2611.38735",
+        "methodIds": [
+          "arbora"
+        ]
+      },
+      {
+        "title": "SpecZip · Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+        "summary": "压缩离线草稿训练用的目标 hidden-state 数据，使大规模训练缓存能放进单节点本地盘。",
+        "sourceUrl": "https://arxiv.org/abs/2611.35534",
+        "methodIds": [
+          "speczip"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-04",
     "title": "LinearSpec 长文档草拟与三款模型的 vLLM 草稿部署",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-04.md",

@@ -628,5 +628,35 @@
     "translatedAt": "2026-12-04",
     "kind": "translated-summary",
     "text": "在混合视觉语言模型中，线性 GDN 层和少量全注意力层已经保存了上下文。LinearSpec 直接读取目标保留的循环状态和最后一个全注意力层的 KV，而无需额外草稿缓存或预填充。草稿从目标模型顶层初始化，并用入口投影与顺序 GDN 头提高预测质量。作者在 SGLang 的 Qwen3.5-4B 上发现，短输入速度接近 DFlash，128K 页图文档解码约快于 DFlash 17%、快于 DSpark 9%；无字幕视频上的优势较小，并在 2B 与 9B 目标上复查了长输入收益。"
+  },
+  "headstart": {
+    "sourceUrl": "https://arxiv.org/abs/2612.06227",
+    "translatedAt": "2026-12-07",
+    "kind": "translated-summary",
+    "text": "通过验证器较早层的表征，轻量探针联合预测首拒位置和纠正词元。冻结的并行草稿器在同一次打包前向中为高概率结果准备下一块，真实验证结果确定后仅复用对应分支，并照常验证。单 H200 上使用 Qwen3-4B、8B、14B 和七个评测套件，实测贪心输出与顺序草拟一致，较对应的顺序 DFlash／DSpark 解码加速 1.03–1.11 倍。"
+  },
+  "freelong": {
+    "sourceUrl": "https://arxiv.org/abs/2612.03576",
+    "translatedAt": "2026-12-07",
+    "kind": "translated-summary",
+    "text": "作者通过独立改变输入长度和所需证据距生成位置的距离，发现距离通常是接受率衰减的主要因素。FreeLong 用目标模型的检索注意力头筛选相关句子，将其置于草稿有效范围内并保留近期后缀。目标模型按完整原序列验证。在 32K RULER 上，Qwen3-4B DFlash 与 DSpark 的平均接受长度分别由 1.67 提高到 4.03、由 1.90 提高到 4.44。"
+  },
+  "loopd-ouro": {
+    "sourceUrl": "https://arxiv.org/abs/2612.03418",
+    "translatedAt": "2026-12-07",
+    "kind": "translated-summary",
+    "text": "LoopD 将循环语言模型的一个浅层循环配合低秩参数用作并行块扩散草稿器，利用树调度在同一步起草和推进较早 token 的深层验证，并保留浅层早退预测应对拒绝。Ouro-1.4B 的五项单请求贪心实验中，输出与 AR 一致，最高达到 5.76 倍解码加速。"
+  },
+  "arbora": {
+    "sourceUrl": "https://arxiv.org/abs/2611.38735",
+    "translatedAt": "2026-12-07",
+    "kind": "translated-summary",
+    "text": "Arbora 保持并行扩散草稿骨干冻结，用小型专家在同一次批量前向中重排预测接近的候选；路径评分器选择高分整条路径组成一棵验证树。四个目标上相对 DFlash2，公开评测平均在贪心下提高吞吐 21.6%，在温度 1 下提高 23.9%。"
+  },
+  "speczip": {
+    "sourceUrl": "https://arxiv.org/abs/2611.35534",
+    "translatedAt": "2026-12-07",
+    "kind": "translated-summary",
+    "text": "离线训练可避免反复运行目标模型，却依赖体积很大的目标特征缓存。SpecZip 按 PCA 主成分的方差分配压缩位宽，并可在草稿第一层剔除压缩时丢弃的方向，缓解训练与在线推理的差异。16 倍压缩后缓存约 2.2–3.4 TB，四个目标的 DFlash 草稿保留 BF16 对照的 99–101% 接受长度。"
   }
 }

@@ -1731,5 +1731,88 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.02985v1",
     "thumbnail": "papers/linearspec.jpg",
     "fetchedAt": "2026-12-04T00:00:00Z"
+  },
+  "headstart": {
+    "sourceUrl": "https://arxiv.org/abs/2612.06227",
+    "status": "fetched",
+    "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding",
+    "authors": [
+      "Disha Maheshwari",
+      "Yong Liu",
+      "Yingyan Celine Lin"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.06227v1",
+    "thumbnail": "papers/headstart.jpg",
+    "fetchedAt": "2026-12-07"
+  },
+  "freelong": {
+    "sourceUrl": "https://arxiv.org/abs/2612.03576",
+    "status": "fetched",
+    "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+    "authors": [
+      "Xiaolin Lin",
+      "Kai-Chiang Wu",
+      "Freddy Gabbay",
+      "Shaoyi Huang",
+      "Bing Li",
+      "Grace Li Zhang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.03576v1",
+    "thumbnail": "papers/freelong.jpg",
+    "fetchedAt": "2026-12-07"
+  },
+  "loopd-ouro": {
+    "sourceUrl": "https://arxiv.org/abs/2612.03418",
+    "status": "fetched",
+    "title": "LoopD: Diffusion Drafting for Looped Language Models",
+    "authors": [
+      "Wanqi Yang",
+      "Shiwei Liu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.03418v1",
+    "thumbnail": "papers/loopd-ouro.jpg",
+    "fetchedAt": "2026-12-07"
+  },
+  "arbora": {
+    "sourceUrl": "https://arxiv.org/abs/2611.38735",
+    "status": "fetched",
+    "title": "Arbora: Candidate-Aware Mixture of Speculators for Block Diffusion Drafters",
+    "authors": [
+      "Yongzhe Wang",
+      "Fengxiang Bie",
+      "Yiyang Guo",
+      "Ziyan Chen",
+      "Cheng Luo",
+      "Zunhai Su",
+      "Xiaoxia Wu",
+      "Tianyi Zhang",
+      "Shuaiwen Leon Song",
+      "Zhongzhu Zhou"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.38735v1",
+    "thumbnail": "papers/arbora.jpg",
+    "fetchedAt": "2026-12-07"
+  },
+  "speczip": {
+    "sourceUrl": "https://arxiv.org/abs/2611.35534",
+    "status": "fetched",
+    "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+    "authors": [
+      "Minsub Kim",
+      "Jaeeun Kil",
+      "Sungjae Lee",
+      "Jiwon Ryu",
+      "Jeongtae Lee",
+      "Hanbae Seo",
+      "Hoseung Kim",
+      "Sunghwan Shim",
+      "Jaegwang Lee",
+      "Hyunjoon Jeong",
+      "Junhee Yoo",
+      "Sunghyeon Woo"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.35534v1",
+    "thumbnail": "papers/speczip.jpg",
+    "fetchedAt": "2026-12-07"
   }
 }
