@@ -1577,8 +1577,8 @@
       "Guanning Zeng",
       "Andrea Zanette"
     ],
-    "pdfUrl": "https://arxiv.org/pdf/2611.27891v1",
-    "fetchedAt": "2026-12-01T00:00:00Z",
+    "pdfUrl": "https://arxiv.org/pdf/2611.27891v2",
+    "fetchedAt": "2026-12-10",
     "thumbnail": "papers/dice.jpg"
   },
   "dmtp": {
@@ -1814,5 +1814,56 @@
     "pdfUrl": "https://arxiv.org/pdf/2611.35534v1",
     "thumbnail": "papers/speczip.jpg",
     "fetchedAt": "2026-12-07"
+  },
+  "loopmax": {
+    "sourceUrl": "https://arxiv.org/abs/2612.11533",
+    "status": "fetched",
+    "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+    "authors": [
+      "Haiquan Lu",
+      "Zigeng Chen",
+      "Xinchao Wang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.11533v1",
+    "thumbnail": "papers/loopmax.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "spancast": {
+    "sourceUrl": "https://arxiv.org/abs/2612.05048",
+    "status": "fetched",
+    "title": "Native Draft Architectures for Speculative Decoding in the Coding Era",
+    "authors": [
+      "Haoyang Su",
+      "Weiran Huang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.05048v1",
+    "thumbnail": "papers/spancast.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "cadence": {
+    "sourceUrl": "https://arxiv.org/abs/2612.04294",
+    "status": "fetched",
+    "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+    "authors": [
+      "Swapnil Gandhi",
+      "Christos Kozyrakis"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.04294v1",
+    "thumbnail": "papers/cadence.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "core-draft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.06332",
+    "status": "fetched",
+    "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
+    "authors": [
+      "Zezhen Ding",
+      "Zean Han",
+      "Ruihan Lin",
+      "Jiheng Zhang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.06332v1",
+    "thumbnail": "papers/core-draft.jpg",
+    "fetchedAt": "2026-12-10"
   }
 }

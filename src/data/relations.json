@@ -780,16 +780,16 @@
     "target": "dice",
     "type": "related",
     "status": "verified",
-    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v1#page=7",
-    "note": "§4.2 图 4 对照 DFlash 2 的高并发吞吐，DICE 未叠加到 DFlash 2。"
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=6",
+    "note": "v2 图 3 对照 Qwen3.8-27B／SGLang 的 DFlash2，DICE 叠加对象为 EAGLE-4。"
   },
   {
     "source": "dspark",
     "target": "dice",
     "type": "related",
     "status": "verified",
-    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v1#page=7",
-    "note": "§4.2 图 4 对照 DSpark 的高并发吞吐。"
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=6",
+    "note": "v2 图 3 对照 Qwen3.8-27B／SGLang 和 Nemotron-3.5-120B／vLLM 的 DSpark，DICE 叠加对象为 EAGLE-4。"
   },
   {
     "source": "dflash",
@@ -950,5 +950,61 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.35534v1#page=2",
     "note": "同一草稿架构上更换离线训练缓存格式，表 1 对照 BF16 缓存。"
+  },
+  {
+    "source": "dflash",
+    "target": "loopmax",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.11533v1#page=6",
+    "note": "同一循环模型、训练数据和草稿块规模下，表 1 对照独立 DFlash，LoopMax 改用目标自身浅层循环。"
+  },
+  {
+    "source": "loopspec",
+    "target": "loopmax",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.11533v1#page=6",
+    "note": "表 1 同场比较 LoopSpec 的循环流水线和 LoopMax 的多块分层验证。"
+  },
+  {
+    "source": "dflash",
+    "target": "spancast",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.05048v1#page=6",
+    "note": "表 1 对照目标特征条件的 DFlash 和只读文本的 Spancast，比较接受长度及 ITL。"
+  },
+  {
+    "source": "d-cut",
+    "target": "cadence",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.04294v1#page=12",
+    "note": "表 1 把 D-CUT 调度规则移植到同一 EAGLE-3 草稿，比较不同延迟指标。"
+  },
+  {
+    "source": "dspark",
+    "target": "cadence",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.04294v1#page=12",
+    "note": "表 1 比较在 EAGLE-3 草稿上运行的 DSpark 调度规则，也评估与 Cadence 深度选择的组合。"
+  },
+  {
+    "source": "dflash",
+    "target": "core-draft",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.06332v1#page=7",
+    "note": "vLLM 内使用 DFlash 系列单步块草稿，在提交验证前路由前缀长度，表 1 对照固定 Draft-16。"
+  },
+  {
+    "source": "lilicorr",
+    "target": "dice",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=6",
+    "note": "v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"
   }
 ]

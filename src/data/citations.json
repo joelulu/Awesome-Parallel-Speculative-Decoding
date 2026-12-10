@@ -22,8 +22,8 @@
   {"source":"blockpilot","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2606.31315v1#page=7","note":"用 prefill 预测块大小，将 DFlash 固定推理块长替换为按请求选择。"},
   {"source":"papaspec","target":"dflash","role":"方法基础","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=7","note":"§3 改造前缀与深度条件，§4 同架构训练；表 1 比较 DFlash 检查点。"},
   {"source":"papaspec","target":"d-pace","role":"实验对照","location":"原文 PDF 第 8 页","evidenceUrl":"https://arxiv.org/pdf/2611.37439v1#page=8","note":"表 2–3 用 D-PACE 作为同论文训练的目标及服务对照。"},
-  {"source":"dice","target":"dflash-2","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DFlash 2 的高并发吞吐，DICE 未叠加到 DFlash 2。"},
-  {"source":"dice","target":"dspark","role":"实验对照","location":"原文 PDF 第 7 页","evidenceUrl":"https://arxiv.org/pdf/2611.27891v1#page=7","note":"§4.2 图 4 对照 DSpark 的高并发吞吐。"},
+  {"source":"dice","target":"dflash-2","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 对照 Qwen3.8-27B／SGLang 的 DFlash2，DICE 叠加对象为 EAGLE-4。"},
+  {"source":"dice","target":"dspark","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 对照 Qwen3.8-27B／SGLang 和 Nemotron-3.5-120B／vLLM 的 DSpark，DICE 叠加对象为 EAGLE-4。"},
   {"source":"linearspec","target":"dflash","role":"技术背景与实验对照","location":"原文第 1–2 页及表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.02985v1#page=5","note":"讨论独立草稿 KV 和长上下文接受长度衰减，表 2–3 用同数据训练的 DFlash 作速度和接受长度对照。"},
   {"source":"linearspec","target":"dspark","role":"技术背景与实验对照","location":"原文第 1–2 页及表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.02985v1#page=5","note":"表 2–3 对照同数据训练的 DSpark，短文本与长输入的相对排序不同。"},
   {"source":"headstart","target":"dflash","role":"技术扩展与实验对照","location":"§3–4、表 4","evidenceUrl":"https://arxiv.org/pdf/2612.06227v1#page=11","note":"冻结原草稿，以中层验证表征预测处理结果并且提前起草，表 4 与顺序 DFlash 配对比较。"},
@@ -35,5 +35,12 @@
   {"source":"loopd-ouro","target":"loopspec","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.03418v1#page=3","note":"表 1 同场对比两种循环模型自投机解码方案。"},
   {"source":"loopd-ouro","target":"loopahead","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.03418v1#page=3","note":"表 1 对比单独草稿模型与复用目标浅循环的做法。"},
   {"source":"arbora","target":"dflash-2","role":"技术扩展与实验对照","location":"§3、表 1","evidenceUrl":"https://arxiv.org/pdf/2611.38735v1#page=6","note":"冻结 DFlash2 骨干，替换单路径选择并训练候选专家；表 1 对照基线。"},
-  {"source":"speczip","target":"dflash","role":"训练组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2611.35534v1#page=2","note":"同一草稿架构上更换离线训练缓存格式，表 1 对照 BF16 缓存。"}
+  {"source":"speczip","target":"dflash","role":"训练组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2611.35534v1#page=2","note":"同一草稿架构上更换离线训练缓存格式，表 1 对照 BF16 缓存。"},
+  {"source":"loopmax","target":"dflash","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.11533v1#page=6","note":"同一循环模型、训练数据和草稿块规模下，表 1 对照独立 DFlash，LoopMax 改用目标自身浅层循环。"},
+  {"source":"loopmax","target":"loopspec","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.11533v1#page=6","note":"表 1 同场比较 LoopSpec 的循环流水线和 LoopMax 的多块分层验证。"},
+  {"source":"spancast","target":"dflash","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.05048v1#page=6","note":"表 1 对照目标特征条件的 DFlash 和只读文本的 Spancast，比较接受长度及 ITL。"},
+  {"source":"cadence","target":"d-cut","role":"调度规则对照","location":"§4.3、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.04294v1#page=12","note":"表 1 把 D-CUT 调度规则移植到同一 EAGLE-3 草稿，比较不同延迟指标。"},
+  {"source":"cadence","target":"dspark","role":"调度规则对照","location":"§4.3、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.04294v1#page=12","note":"表 1 比较在 EAGLE-3 草稿上运行的 DSpark 调度规则，也评估与 Cadence 深度选择的组合。"},
+  {"source":"core-draft","target":"dflash","role":"组合与实验对照","location":"§5、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.06332v1#page=7","note":"vLLM 内使用 DFlash 系列单步块草稿，在提交验证前路由前缀长度，表 1 对照固定 Draft-16。"},
+  {"source":"dice","target":"lilicorr","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"}
 ]

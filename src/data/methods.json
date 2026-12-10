@@ -4443,7 +4443,7 @@
     "summary": "预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。",
     "problem": "固定候选预算通常依赖草稿概率，采样时却忽略已经可以事先确定的随机门槛，预算可能用在实际不会走到的路径。",
     "solution": "预生成并在草拟与验证之间共享随机数，将随机门槛或 Gumbel 扰动与草稿预测结合，优先扩展更可能被本轮采用的节点，并用相同信号预判下轮预取。",
-    "reason": "图 4 在相同 Qwen3.8-27B、SPEED-Bench 设置中直接对照 DFlash 2 和 DSpark。并发 64 时论文报告 DICE 在 SGLang/vLLM 分别为 AR 的 1.19×/1.28×。值得作为随机采样的候选预算对照；论文未在 DFlash 草稿器上验证组合收益。",
+    "reason": "v2 图 3 报告并发 1–64 时 DICE + EAGLE-4 相对 EAGLE-4：Qwen3.8-27B／SGLang 快 8–20%，Nemotron-3.5-120B／vLLM 快 5–9%。DFlash2、DSpark 和 LiLiCorr 是独立对照。保留候选预算路线，块扩散草稿上的组合增益待测。",
     "dateLabel": "2026-11-20",
     "affiliation": "CMU",
     "paperUrl": "https://arxiv.org/abs/2611.27891",
@@ -4455,7 +4455,7 @@
     "importance": 3,
     "importanceBasis": "1 组可核验实验 · 主流引擎已适配",
     "pinned": false,
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-10"
   },
   {
     "id": "dmtp",
@@ -5072,5 +5072,205 @@
     "importanceBasis": "论文正文核验 · 主表有直接实验对照",
     "pinned": false,
     "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "loopmax",
+    "name": "LoopMax",
+    "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+    "dateLabel": "2026-12-07",
+    "affiliation": "National University of Singapore",
+    "category": "looped-transformer",
+    "tags": [
+      "DFlash",
+      "LoopSpec",
+      "循环 Transformer",
+      "末轮 KV",
+      "分层验证"
+    ],
+    "summary": "以目标循环模型的浅层并行出草稿，借浅层验证决定是否延长，多个草稿块共用一次完整验证。",
+    "problem": "循环模型的每个 token 要跑多轮共享权重。DFlash 每块调用完整深度验证，单块接受前缀短时难以摊薄循环成本。",
+    "solution": "冻结共享骨干，只训练复制的注意力投影用于双向块草拟。浅层草稿读取已提交前缀的末轮 KV，浅层因果验证判断要不要再起草一块，并缓存中间状态供末尾完整验证。",
+    "reason": "同训练数据和草稿块规模的 DFlash 为主基线。H200 单请求贪心、三模型七任务上相对 AR 平均 9.90×，DFlash 为 5.34×。纳入循环模型路线，收益依赖目标模型可分层执行。",
+    "date": "2026-12-07",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "loop"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.11533",
+    "sourceUrl": "https://arxiv.org/abs/2612.11533",
+    "code": [
+      {
+        "url": "https://github.com/haiquanlu/LoopMax",
+        "repo": "haiquanlu/LoopMax",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/haiquanlu/LoopMax",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "spancast",
+    "name": "Spancast",
+    "title": "Native Draft Architectures for Speculative Decoding in the Coding Era",
+    "dateLabel": "2026-12-03",
+    "affiliation": "Fudan University",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash",
+      "代码编辑",
+      "跨目标",
+      "Masked Parallel Tree Decoding",
+      "Null-Key Attention"
+    ],
+    "summary": "轻量草稿从纯文本生成并行候选树，同一草稿可跨目标模型使用。",
+    "problem": "代码编辑有重复标识符与局部状态，精确检索遇到新片段会失效。目标条件式 DFlash 又需配套目标特征和专属草稿。",
+    "solution": "用 Grouped State Channel 保留局部状态，Null-Key Attention 允许跳过无帮助的前缀，以掩码并行草拟连续片段并扩展树。",
+    "reason": "主表用 DFlash 作直接对照。Qwen3-8B CanItEdit 平均接受 12.31 对 9.72，但 ITL 为 1.01 对 0.83 ms/token。纳入代码任务的草稿可迁移路线，比较时并看接受长度与端到端成本。",
+    "date": "2026-12-03",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "code_or_structured"
+      ],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "vllm",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.05048",
+    "sourceUrl": "https://arxiv.org/abs/2612.05048",
+    "code": [
+      {
+        "url": "https://github.com/Hoyant-Su/Spancast",
+        "repo": "Hoyant-Su/Spancast",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/Hoyant-Su/Spancast",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cadence",
+    "name": "Cadence",
+    "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+    "dateLabel": "2026-12-02",
+    "affiliation": "Stanford University",
+    "category": "dynamic-budgeting",
+    "tags": [
+      "DSpark",
+      "D-CUT",
+      "高并发",
+      "逐请求延迟",
+      "动态验证"
+    ],
+    "summary": "用逐请求的延迟上限约束整批验证开销，避免高吞吐掩盖部分请求变慢。",
+    "problem": "被同一批验证拖长的时间由所有请求分摊，只有草稿被接受的请求得到收益。DSpark／D-CUT 式吞吐预算本身不会保证单请求延迟。",
+    "solution": "按最接近延迟上限的请求推导本轮最大时长，在成本曲线下选草拟深度；有余量时先给各请求一个验证位置，再依据离线接受曲线分配其余位置。",
+    "reason": "Qwen3-32B＋EAGLE-3 高负载下相对 SGLang 默认投机吞吐 1.26×，相对 AR 变慢的请求从 31.4% 降至 0.53%。表 1 比较移植到相同 EAGLE-3 的 DSpark／D-CUT 规则。纳入服务公平与验证预算路线。",
+    "date": "2026-12-02",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "joint_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.04294",
+    "sourceUrl": "https://arxiv.org/abs/2612.04294",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "core-draft",
+    "name": "CORE-DRAFT",
+    "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
+    "dateLabel": "2026-11-05",
+    "affiliation": "The Hong Kong University of Science and Technology",
+    "category": "dynamic-budgeting",
+    "tags": [
+      "DFlash",
+      "vLLM",
+      "高并发",
+      "前缀存活率",
+      "动态验证长度"
+    ],
+    "summary": "把整批验证成本和每条请求的预期 token 收益放进同一个优化问题，逐轮分配验证深度。",
+    "problem": "批内请求共享验证时间。固定检查 16 个草稿 token 会为部分低接受位置付出不必要的验证开销。",
+    "solution": "用离线轨迹拟合当前 batch 的验证耗时和各草稿位置的前缀存活率。每轮从已生成的候选中选各请求要提交的前缀长度，最大化预期输出 token 除以预计验证时长。",
+    "reason": "直接组合 DFlash 系列草稿。vLLM 静态 batch 32，四个目标相对固定 Draft-16 的平均吞吐分别提高 12.2%–44.6%。纳入动态验证路线，连续批处理和真实流量收益需另测。",
+    "date": "2026-11-05",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "verify_only_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "vllm"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.06332",
+    "sourceUrl": "https://arxiv.org/abs/2612.06332",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-10"
   }
 ]

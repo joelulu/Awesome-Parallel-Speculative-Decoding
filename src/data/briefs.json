@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "LoopMax 分层验证、DICE v2 与三项历史补录",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-10.md",
+    "items": [
+      {
+        "title": "LoopMax",
+        "summary": "以目标循环模型的浅层并行出草稿，借浅层验证决定是否延长，多个草稿块共用一次完整验证。",
+        "sourceUrl": "https://arxiv.org/abs/2612.11533",
+        "methodIds": [
+          "loopmax"
+        ]
+      },
+      {
+        "title": "DICE v2",
+        "summary": "修订并发实验并补充 vLLM 的 Nemotron 与 LiLiCorr 对照。",
+        "sourceUrl": "https://arxiv.org/abs/2611.27891",
+        "methodIds": [
+          "dice"
+        ]
+      },
+      {
+        "title": "Spancast",
+        "summary": "轻量草稿从纯文本生成并行候选树，同一草稿可跨目标模型使用。",
+        "sourceUrl": "https://arxiv.org/abs/2612.05048",
+        "methodIds": [
+          "spancast"
+        ]
+      },
+      {
+        "title": "Cadence",
+        "summary": "用逐请求的延迟上限约束整批验证开销，避免高吞吐掩盖部分请求变慢。",
+        "sourceUrl": "https://arxiv.org/abs/2612.04294",
+        "methodIds": [
+          "cadence"
+        ]
+      },
+      {
+        "title": "CORE-DRAFT",
+        "summary": "把整批验证成本和每条请求的预期 token 收益放进同一个优化问题，逐轮分配验证深度。",
+        "sourceUrl": "https://arxiv.org/abs/2612.06332",
+        "methodIds": [
+          "core-draft"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-07",
     "title": "HeadStart 提前草拟、FreeLong 远距检索与三项路线补录",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-07.md",

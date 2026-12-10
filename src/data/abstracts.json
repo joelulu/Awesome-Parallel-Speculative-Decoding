@@ -570,9 +570,9 @@
     "kind": "translated-summary"
   },
   "dice": {
-    "text": "DICE 把验证时的随机数提前生成，并将相同随机量交给草拟和验证。草稿器利用这些随机量和预测概率，在候选树扩展和跨轮预取中，将计算优先投入更可能被实际采样采用的路径，无需额外训练。论文报告在其候选树实验中最高比基线快 24.6%，并在高并发实验中以 DFlash 2 和 DSpark 作独立对照。该随机数信息在贪心设置下不带来相同收益。",
+    "text": "DICE 在草拟前生成并共享验证随机数，将候选树和异步预取的预算优先投入可能被本轮随机采样采用的路径。v2 候选树实验最高较原方法快 24.3%，异步预取最高快 13.7%。图 3 在 SGLang 的 Qwen3.8-27B 及 vLLM 的 Nemotron-3.5-120B 上更新了并发对照。",
     "sourceUrl": "https://arxiv.org/abs/2611.27891",
-    "translatedAt": "2026-12-01",
+    "translatedAt": "2026-12-10",
     "kind": "translated-summary"
   },
   "dmtp": {
@@ -658,5 +658,29 @@
     "translatedAt": "2026-12-07",
     "kind": "translated-summary",
     "text": "离线训练可避免反复运行目标模型，却依赖体积很大的目标特征缓存。SpecZip 按 PCA 主成分的方差分配压缩位宽，并可在草稿第一层剔除压缩时丢弃的方向，缓解训练与在线推理的差异。16 倍压缩后缓存约 2.2–3.4 TB，四个目标的 DFlash 草稿保留 BF16 对照的 99–101% 接受长度。"
+  },
+  "loopmax": {
+    "sourceUrl": "https://arxiv.org/abs/2612.11533",
+    "translatedAt": "2026-12-10",
+    "kind": "translated-summary",
+    "text": "LoopMax 在循环 Transformer 内复用预训练权重、对齐到同层的末轮前缀 KV，以及浅层验证已计算的状态。浅层前缀匹配超过阈值就继续起草，之后统一将候选推进到完整深度并按原目标分布提交。Ouro 与 Huginn 上单请求贪心平均加速 9.90 倍，核采样为 7.67 倍；SGLang 另测到并发 16。"
+  },
+  "spancast": {
+    "sourceUrl": "https://arxiv.org/abs/2612.05048",
+    "translatedAt": "2026-12-10",
+    "kind": "translated-summary",
+    "text": "Spancast 面向低熵代码片段，将分组递归状态与可跳过前缀的注意力结合，在固定并行深度内构造候选树。98.6M 草稿只读文本，论文评估了 17 个目标模型的零样本迁移。在 Qwen3-8B 的不同负载中，代码编辑往往有较高接受长度，开放任务的目标特征基线仍具优势。"
+  },
+  "cadence": {
+    "sourceUrl": "https://arxiv.org/abs/2612.04294",
+    "translatedAt": "2026-12-10",
+    "kind": "translated-summary",
+    "text": "在连续批处理中，验证增量成本会由全批请求承担，导致部分接受率低的请求比 AR 更慢。Cadence 用逐请求延迟预算约束可选步时，用一条离线接受曲线做分配，并在预算允许时保障第一草稿位置。论文在单 H200 的 Qwen3-32B／EAGLE-3 服务评测中将回退请求比例从 31.4% 降至 0.53%。"
+  },
+  "core-draft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.06332",
+    "translatedAt": "2026-12-10",
+    "kind": "translated-summary",
+    "text": "CORE-DRAFT 将验证位置视为批内共享资源。成本模型从上下文长度、验证位置及相互作用估计迭代耗时，收益模型从草稿分数估计存活到各位置的概率。分式优化逐轮选择提交验证的前缀长度。四个目标的 batch 32 静态试验中，各目标平均吞吐相对固定 Draft-16 提高 12.2% 至 44.6%。"
   }
 }
