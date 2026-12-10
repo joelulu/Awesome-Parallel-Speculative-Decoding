@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-114 个方法 · 121 条已核验关系 · 120 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-10
+114 个方法 · 124 条已核验关系 · 122 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-10
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -117,7 +117,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**D3Tree**] Learning to Prune Block-Diffusion Draft Trees for Efficient Verification (@中科大) | 学习候选节点的条件存活率，并随并发负载裁剪共享验证预算。 | [[paper]](https://arxiv.org/abs/2611.11371) | — |
 | 2026.11 | [**DForkTree**] Accelerating Speculative Decoding with Fork-Aware Block Diffusion Draft Trees (@港科大(广州)) | 用目标输出的 n-gram 路径统计修正分叉后草稿分布，并精确构造预算内候选树。 | [[paper]](https://arxiv.org/abs/2611.12356) | — |
 | 2026.11 | [**Multi-Future Drafting**] Mixture Block Drafters for Tree-Verified Speculative Decoding (@北航) | 单次前向生成多种连贯未来，用混合树避免候选预算消耗在拼接假路径上。 | [[paper]](https://arxiv.org/abs/2611.13017) | — |
-| 2026.11 | [**DICE**] Speculative Decoding Is Less Speculative Than You Think (@CMU) | 预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。v2 更新两套框架的并发对照。 | [[paper]](https://arxiv.org/abs/2611.27891) | — |
+| 2026.11 | [**DICE**] Speculative Decoding Is Less Speculative Than You Think (@CMU) | 预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。v2 实测与 DARTree、DominoTree 和 JetSpec++ 组合的吞吐收益。 | [[paper]](https://arxiv.org/abs/2611.27891) | — |
 | 2026.11 | [**Arbora**] Candidate-Aware Mixture of Speculators for Block Diffusion Drafters (@悉尼大学) | 在冻结 DFlash2 骨干上训练小专家重排候选，并验证完整路径组成的树。 | [[paper]](https://arxiv.org/abs/2611.38735) | [[code]](https://github.com/FutureMLS-Lab/Arbora) |
 
 <div id="retrieval-grammar"></div>
@@ -332,7 +332,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：114 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、126 条关系、120 组基准对照、42 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：114 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、129 条关系、122 组基准对照、42 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |

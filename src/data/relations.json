@@ -1006,5 +1006,29 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=6",
     "note": "v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"
+  },
+  {
+    "source": "dartree",
+    "target": "dice",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=10",
+    "note": "建树前加入已知的验证随机数，保持并行草稿骨干和内核。T=1 时吞吐较原实现提高 3.7–7.3%。"
+  },
+  {
+    "source": "dominotree",
+    "target": "dice",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=10",
+    "note": "建树前按共享随机数重打分。T=1 时吞吐较原实现提高 5.0–9.4%。"
+  },
+  {
+    "source": "jetspec-plus",
+    "target": "dice",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=10",
+    "note": "用同一批预采样随机数修正 Jacobi 候选和异步预取。Qwen3-8B、T=1 七项吞吐提高 8.1–33.4%。"
   }
 ]

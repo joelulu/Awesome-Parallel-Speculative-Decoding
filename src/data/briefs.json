@@ -14,7 +14,7 @@
       },
       {
         "title": "DICE v2",
-        "summary": "修订并发实验并补充 vLLM 的 Nemotron 与 LiLiCorr 对照。",
+        "summary": "v2 新增 DARTree、DominoTree、JetSpec++ 的直接组合实验。",
         "sourceUrl": "https://arxiv.org/abs/2611.27891",
         "methodIds": [
           "dice"

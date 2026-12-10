@@ -42,5 +42,8 @@
   {"source":"cadence","target":"d-cut","role":"调度规则对照","location":"§4.3、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.04294v1#page=12","note":"表 1 把 D-CUT 调度规则移植到同一 EAGLE-3 草稿，比较不同延迟指标。"},
   {"source":"cadence","target":"dspark","role":"调度规则对照","location":"§4.3、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.04294v1#page=12","note":"表 1 比较在 EAGLE-3 草稿上运行的 DSpark 调度规则，也评估与 Cadence 深度选择的组合。"},
   {"source":"core-draft","target":"dflash","role":"组合与实验对照","location":"§5、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.06332v1#page=7","note":"vLLM 内使用 DFlash 系列单步块草稿，在提交验证前路由前缀长度，表 1 对照固定 Draft-16。"},
-  {"source":"dice","target":"lilicorr","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"}
+  {"source":"dice","target":"lilicorr","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"},
+  {"source":"dice","target":"dartree","role":"组合与实验对照","location":"v2 图 11a","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"建树前加入已知的验证随机数，保持并行草稿骨干和内核。T=1 时吞吐较原实现提高 3.7–7.3%。"},
+  {"source":"dice","target":"dominotree","role":"组合与实验对照","location":"v2 图 11a","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"建树前按共享随机数重打分。T=1 时吞吐较原实现提高 5.0–9.4%。"},
+  {"source":"dice","target":"jetspec-plus","role":"组合与实验对照","location":"v2 图 11b","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"用同一批预采样随机数修正 Jacobi 候选和异步预取。Qwen3-8B、T=1 七项吞吐提高 8.1–33.4%。"}
 ]

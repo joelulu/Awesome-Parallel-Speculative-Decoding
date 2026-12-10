@@ -4440,10 +4440,10 @@
         "sglang"
       ]
     },
-    "summary": "预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。",
+    "summary": "v2 新增 DARTree、DominoTree、JetSpec++ 的直接组合实验。",
     "problem": "固定候选预算通常依赖草稿概率，采样时却忽略已经可以事先确定的随机门槛，预算可能用在实际不会走到的路径。",
     "solution": "预生成并在草拟与验证之间共享随机数，将随机门槛或 Gumbel 扰动与草稿预测结合，优先扩展更可能被本轮采用的节点，并用相同信号预判下轮预取。",
-    "reason": "v2 图 3 报告并发 1–64 时 DICE + EAGLE-4 相对 EAGLE-4：Qwen3.8-27B／SGLang 快 8–20%，Nemotron-3.5-120B／vLLM 快 5–9%。DFlash2、DSpark 和 LiLiCorr 是独立对照。保留候选预算路线，块扩散草稿上的组合增益待测。",
+    "reason": "图 11 在 T=1 下给出直接组合证据：DARTree 吞吐提高 3.7–7.3%，DominoTree 提高 5.0–9.4%，JetSpec++ 在七项任务提高 8.1–33.4%。纳入采样感知候选搜索与跨轮预取路线。图 3 的 DFlash2、DSpark 和 LiLiCorr 仍是独立对照。",
     "dateLabel": "2026-11-20",
     "affiliation": "CMU",
     "paperUrl": "https://arxiv.org/abs/2611.27891",
@@ -4453,7 +4453,7 @@
     "citationStatus": "confirmed",
     "benchmarkReview": "verified",
     "importance": 3,
-    "importanceBasis": "1 组可核验实验 · 主流引擎已适配",
+    "importanceBasis": "图 3 与图 11 有可核验的对照及组合实验",
     "pinned": false,
     "updatedAt": "2026-12-10"
   },
