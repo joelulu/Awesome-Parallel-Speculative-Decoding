@@ -5272,5 +5272,162 @@
     "importanceBasis": "正文与主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "hidraft",
+    "name": "HiDraft",
+    "title": "HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV",
+    "dateLabel": "2026-12-09",
+    "affiliation": "National Yang Ming Chiao Tung University",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash2",
+      "DSpark",
+      "长上下文",
+      "草稿 KV",
+      "分层缓存",
+      "异步预取"
+    ],
+    "summary": "用目标验证层的注意力选择远端草稿 KV 页，在 GPU 滑窗预算内恢复远距证据。",
+    "problem": "DFlash2 的滑窗维持固定显存和草拟延迟，但长上下文所需证据可能在窗口外；全注意力 DSpark 的草稿 KV 与访问开销则随上下文增长。",
+    "solution": "目标模型的中间层按注意力给远端页打分。旧草稿 KV 放 CPU 内存，在其余目标层继续验证时异步拉取入选页，与最近上下文共享 GPU 页预算。",
+    "reason": "直接接入 DFlash2、DSpark。表 1 中 DFlash2 在四个目标上相对 AR 平均加速从 2.82× 到 4.04×。图 7b 中 256K RULER 的 Qwen3.8-Flash-Next 比原全注意力 DSpark 快 45%。值得纳入长上下文与草稿内存路线，收益依赖能否隐藏页搬运。",
+    "date": "2026-12-09",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.14420",
+    "sourceUrl": "https://arxiv.org/abs/2612.14420",
+    "code": [
+      {
+        "repo": "sharar-project/HiDraft",
+        "url": "https://github.com/sharar-project/HiDraft",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/sharar-project/HiDraft",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文和主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "vistaspec",
+    "name": "VistaSpec",
+    "title": "VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents",
+    "dateLabel": "2026-12-09",
+    "affiliation": "Institute of Information Engineering, Chinese Academy of Sciences",
+    "category": "multimodal",
+    "tags": [
+      "DFlash",
+      "MMFlash",
+      "目标隐藏特征",
+      "多模态 Agent",
+      "RoPE",
+      "多轮轨迹"
+    ],
+    "summary": "按轮压缩草稿上下文，再校正历史图像导致的目标隐藏特征漂移。",
+    "problem": "多轮 Agent 的草稿 KV 随截图历史累积，直接剪枝留下 RoPE 位置间隙。隐藏旧图像还会让草稿接收到的目标特征与保留的上下文不对齐。",
+    "solution": "保留近期轮次并物理压缩草稿 KV 的位置；保持草稿器和目标模型冻结，用历史视觉注意力作门控，离线校准低秩残差纠正生成回复处的输入特征。",
+    "reason": "表 1 直接组合 DFlash 和 MMFlash。Gemma 4 12B 的 BALROG 解码从 4.39× AR 到 5.79× AR，Qwen3.5-9B 的 MMFlash 从 2.11× 到 4.52× AR。纳入多模态长轨迹路线，证据以贪心轨迹回放为主。",
+    "date": "2026-12-09",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.14598",
+    "sourceUrl": "https://arxiv.org/abs/2612.14598",
+    "code": [
+      {
+        "repo": "Senmo996/VistaSpec-official-code",
+        "url": "https://github.com/Senmo996/VistaSpec-official-code",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/Senmo996/VistaSpec-official-code",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文和主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "packed-ss",
+    "name": "Packed-SS",
+    "title": "One Call Ahead: Packed Self-Speculative Decoding with Diffusion Drafting",
+    "dateLabel": "2026-10-24",
+    "affiliation": "University of Michigan",
+    "category": "macro-parallel-loop",
+    "tags": [
+      "扩散草拟",
+      "自投机",
+      "跨轮复用",
+      "草拟验证重叠",
+      "未决后缀"
+    ],
+    "summary": "同一前向中验证当前草稿并提前生成下一块，保留仍未验证的后缀。",
+    "problem": "同模型的扩散起草和 AR 验证要等确认前缀才能交接，通常需两次调用；已有单调用打包会让输入位置数随投机宽度二次增长。",
+    "solution": "用块注意力在一次调用中同时验证当前块和从较旧的已确认前缀草拟下一块。把后者尚未确定的后缀留到下一轮，输入规模随投机宽度线性增长。",
+    "reason": "正文将 DFlash 列作目标特征条件化的并行草拟先例，实验基线为 Linear-SS 和 Quadratic-SS。Nemotron 3B／8B 的 10 组贪心设置相对 Linear-SS 吞吐提高 3.5–9.3%。作为草拟验证重叠的相邻技术纳入，需目标具备 AR 和扩散双模式。",
+    "date": "2026-10-24",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2610.33379",
+    "sourceUrl": "https://arxiv.org/abs/2610.33379",
+    "code": [
+      {
+        "repo": "cyx78/One-Call-Ahead-Packed-Self-Speculative-Decoding-with-Diffusion-Drafting",
+        "url": "https://github.com/cyx78/One-Call-Ahead-Packed-Self-Speculative-Decoding-with-Diffusion-Drafting",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/cyx78/One-Call-Ahead-Packed-Self-Speculative-Decoding-with-Diffusion-Drafting",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "正文和主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-13"
   }
 ]

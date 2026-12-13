@@ -45,5 +45,10 @@
   {"source":"dice","target":"lilicorr","role":"实验对照","location":"v2 图 3","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=6","note":"v2 图 3 在 Nemotron-3.5-120B／vLLM 中将 LiLiCorr 作为独立并发对照。"},
   {"source":"dice","target":"dartree","role":"组合与实验对照","location":"v2 图 11a","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"建树前加入已知的验证随机数，保持并行草稿骨干和内核。T=1 时吞吐较原实现提高 3.7–7.3%。"},
   {"source":"dice","target":"dominotree","role":"组合与实验对照","location":"v2 图 11a","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"建树前按共享随机数重打分。T=1 时吞吐较原实现提高 5.0–9.4%。"},
-  {"source":"dice","target":"jetspec-plus","role":"组合与实验对照","location":"v2 图 11b","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"用同一批预采样随机数修正 Jacobi 候选和异步预取。Qwen3-8B、T=1 七项吞吐提高 8.1–33.4%。"}
+  {"source":"dice","target":"jetspec-plus","role":"组合与实验对照","location":"v2 图 11b","evidenceUrl":"https://arxiv.org/pdf/2611.27891v2#page=10","note":"用同一批预采样随机数修正 Jacobi 候选和异步预取。Qwen3-8B、T=1 七项吞吐提高 8.1–33.4%。"},
+  {"source":"hidraft","target":"dflash-2","role":"组合与实验对照","location":"§4.2、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.14420v1#page=6","note":"表 1 对照固定 2K 滑窗，HiDraft 让远端页在同一草稿 GPU KV 预算内按需进出。"},
+  {"source":"hidraft","target":"dspark","role":"组合与实验对照","location":"表 1、图 7b","evidenceUrl":"https://arxiv.org/pdf/2612.14420v1#page=6","note":"表 1 测滑窗 DSpark，图 7b 另测试 Qwen3.8-Flash-Next 原全注意力 DSpark。"},
+  {"source":"vistaspec","target":"dflash","role":"组合与实验对照","location":"§4、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.14598v1#page=7","note":"表 1 在 Gemma 4 12B 和 Qwen3.5-9B 上测试加压缩和低秩校准的 DFlash。"},
+  {"source":"vistaspec","target":"mmflash","role":"组合与实验对照","location":"§4、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.14598v1#page=7","note":"表 1 直接比较 Qwen3.5-9B 的原始 MMFlash 与加入 VistaSpec 的版本。"},
+  {"source":"packed-ss","target":"dflash","role":"技术背景","location":"相关工作","evidenceUrl":"https://arxiv.org/pdf/2610.33379v1#page=5","note":"相关工作将 DFlash 列作目标特征条件化的块扩散草拟。两者共享草拟等待验证的系统问题；Packed-SS 实现属于同模型 AR／扩散双模式。"}
 ]

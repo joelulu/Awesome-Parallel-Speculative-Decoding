@@ -1030,5 +1030,45 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.27891v2#page=10",
     "note": "用同一批预采样随机数修正 Jacobi 候选和异步预取。Qwen3-8B、T=1 七项吞吐提高 8.1–33.4%。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "hidraft",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.14420v1#page=6",
+    "note": "表 1 对照固定 2K 滑窗，HiDraft 让远端页在同一草稿 GPU KV 预算内按需进出。"
+  },
+  {
+    "source": "dspark",
+    "target": "hidraft",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.14420v1#page=6",
+    "note": "表 1 测滑窗 DSpark，图 7b 另测试 Qwen3.8-Flash-Next 原全注意力 DSpark。"
+  },
+  {
+    "source": "dflash",
+    "target": "vistaspec",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.14598v1#page=7",
+    "note": "表 1 在 Gemma 4 12B 和 Qwen3.5-9B 上测试加压缩和低秩校准的 DFlash。"
+  },
+  {
+    "source": "mmflash",
+    "target": "vistaspec",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.14598v1#page=7",
+    "note": "表 1 直接比较 Qwen3.5-9B 的原始 MMFlash 与加入 VistaSpec 的版本。"
+  },
+  {
+    "source": "dflash",
+    "target": "packed-ss",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2610.33379v1#page=5",
+    "note": "相关工作将 DFlash 列作目标特征条件化的块扩散草拟。两者共享草拟等待验证的系统问题；Packed-SS 实现属于同模型 AR／扩散双模式。"
   }
 ]

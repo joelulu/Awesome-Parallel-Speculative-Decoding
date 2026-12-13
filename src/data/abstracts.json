@@ -682,5 +682,23 @@
     "translatedAt": "2026-12-10",
     "kind": "translated-summary",
     "text": "CORE-DRAFT 将验证位置视为批内共享资源。成本模型从上下文长度、验证位置及相互作用估计迭代耗时，收益模型从草稿分数估计存活到各位置的概率。分式优化逐轮选择提交验证的前缀长度。四个目标的 batch 32 静态试验中，各目标平均吞吐相对固定 Draft-16 提高 12.2% 至 44.6%。"
+  },
+  "hidraft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.14420",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-13",
+    "text": "HiDraft 将最近和检索选中的草稿 KV 页保留在 GPU，其余页存入主机内存。用验证过程中已计算的中层注意力选页，并在后续目标层运行时完成拉取。文章保持草稿权重与目标验证不变，DFlash2 在四个目标上的平均解码加速由相对 AR 的 2.82 倍提高到 4.04 倍。全注意力 DSpark 在特定 256K RULER 配置中也得到 45% 的解码提升。"
+  },
+  "vistaspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.14598",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-13",
+    "text": "VistaSpec 分两步缓解长轨迹中加速衰减。先物理删除草稿端的远轮次并重排位置，再用历史图像注意力驱动的低秩校准模块纠正草稿看见的目标特征。草稿和目标权重保持冻结，校准只更新小型适配器。对照覆盖三个目标架构、七种草稿和四个 Agent 基准，并报告贪心输出一致。"
+  },
+  "packed-ss": {
+    "sourceUrl": "https://arxiv.org/abs/2610.33379",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-13",
+    "text": "Packed-SS 同时把现有候选提交给同一个模型的自回归验证模式，并用其扩散模式草拟后续片段；下一轮继续处理未决后缀。单轮打包的位置数量随宽度线性增长。在 A100 的单请求贪心实验中，Nemotron 3B／8B 的吞吐较两调用 Linear-SS 提高 3.5% 至 9.3%。"
   }
 }

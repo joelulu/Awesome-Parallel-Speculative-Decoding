@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "HiDraft 远端选页、VistaSpec 多轮校正与 E2E-TV",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-13.md",
+    "items": [
+      {
+        "title": "HiDraft",
+        "summary": "用目标验证层的注意力选择远端草稿 KV 页，在 GPU 滑窗预算内恢复远距证据。",
+        "sourceUrl": "https://arxiv.org/abs/2612.14420",
+        "methodIds": [
+          "hidraft"
+        ]
+      },
+      {
+        "title": "VistaSpec",
+        "summary": "按轮压缩草稿上下文，再校正历史图像导致的目标隐藏特征漂移。",
+        "sourceUrl": "https://arxiv.org/abs/2612.14598",
+        "methodIds": [
+          "vistaspec"
+        ]
+      },
+      {
+        "title": "Packed-SS",
+        "summary": "同一前向中验证当前草稿并提前生成下一块，保留仍未验证的后缀。",
+        "sourceUrl": "https://arxiv.org/abs/2610.33379",
+        "methodIds": [
+          "packed-ss"
+        ]
+      },
+      {
+        "title": "SpecForge 合入 E2E-TV 链式权重",
+        "summary": "直接按每个位置对整条前缀期望接受长度的边际贡献加权线性 TV 损失。",
+        "sourceUrl": "https://github.com/sgl-project/SpecForge/pull/1351",
+        "methodIds": []
+      }
+    ]
+  },
+  {
     "date": "2026-12-10",
     "title": "LoopMax 分层验证、DICE v2 与三项历史补录",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-10.md",

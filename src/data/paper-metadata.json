@@ -1865,5 +1865,52 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.06332v1",
     "thumbnail": "papers/core-draft.jpg",
     "fetchedAt": "2026-12-10"
+  },
+  "hidraft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.14420",
+    "status": "fetched",
+    "title": "HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV",
+    "authors": [
+      "Po-Shen Chen",
+      "Brian J Chan",
+      "Chi-Chih Chang",
+      "Yahya Emara",
+      "Hen-Hsen Huang",
+      "Mohamed Abdelfattah",
+      "Kai-Chiang Wu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.14420v1",
+    "thumbnail": "papers/hidraft.jpg",
+    "fetchedAt": "2026-12-13"
+  },
+  "vistaspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.14598",
+    "status": "fetched",
+    "title": "VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents",
+    "authors": [
+      "Hengjie Zhu",
+      "Bo Wang",
+      "Dayan Wu",
+      "Xinze Liu",
+      "Peng Xu",
+      "Peng Fu",
+      "Zheng Lin",
+      "Weiping Wang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.14598v1",
+    "thumbnail": "papers/vistaspec.jpg",
+    "fetchedAt": "2026-12-13"
+  },
+  "packed-ss": {
+    "sourceUrl": "https://arxiv.org/abs/2610.33379",
+    "status": "fetched",
+    "title": "One Call Ahead: Packed Self-Speculative Decoding with Diffusion Drafting",
+    "authors": [
+      "Yuxiao Chen",
+      "Changxiao Cai"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2610.33379v1",
+    "thumbnail": "papers/packed-ss.jpg",
+    "fetchedAt": "2026-12-13"
   }
 }
