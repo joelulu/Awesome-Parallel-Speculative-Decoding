@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-117 个方法 · 129 条已核验关系 · 125 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-13
+121 个方法 · 135 条已核验关系 · 129 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-16
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -47,7 +47,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-generation"></div>
 
-## 📘 草稿怎么生成 (47)
+## 📘 草稿怎么生成 (48)
 
 <div id="draft-architecture"></div>
 
@@ -96,7 +96,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="tree-search"></div>
 
-### 树与多路径 · Tree & Multi-path (17)
+### 树与多路径 · Tree & Multi-path (18)
 
 > 从单链走向前缀闭合候选树，在固定验证预算下把概率质量押在更高收益路径
 
@@ -119,6 +119,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**Multi-Future Drafting**] Mixture Block Drafters for Tree-Verified Speculative Decoding (@北航) | 单次前向生成多种连贯未来，用混合树避免候选预算消耗在拼接假路径上。 | [[paper]](https://arxiv.org/abs/2611.13017) | — |
 | 2026.11 | [**DICE**] Speculative Decoding Is Less Speculative Than You Think (@CMU) | 预先同步验证的随机抽样，用实际将使用的随机数指导候选树和预取预算。v2 实测与 DARTree、DominoTree 和 JetSpec++ 组合的吞吐收益。 | [[paper]](https://arxiv.org/abs/2611.27891) | — |
 | 2026.11 | [**Arbora**] Candidate-Aware Mixture of Speculators for Block Diffusion Drafters (@悉尼大学) | 在冻结 DFlash2 骨干上训练小专家重排候选，并验证完整路径组成的树。 | [[paper]](https://arxiv.org/abs/2611.38735) | [[code]](https://github.com/FutureMLS-Lab/Arbora) |
+| 2026.12 | [**PivotDraft**] PivotDraft: Redrafting Beyond the First Tree in Speculative Decoding (@河南大学) | 先用共享目标 KV 的低精度代理预览候选树，再从预测端点续写子树。 | [[paper]](https://arxiv.org/abs/2612.18073) | — |
 
 <div id="retrieval-grammar"></div>
 
@@ -134,11 +135,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-training"></div>
 
-## 📙 草稿怎么训练 (18)
+## 📙 草稿怎么训练 (19)
 
 <div id="training-objective"></div>
 
-### 改损失与训练目标 · Training Objectives (12)
+### 改损失与训练目标 · Training Objectives (13)
 
 > 把静态逐位置 CE 改为对齐连续接受长度、首拒位置与期望解码轮数的目标函数
 
@@ -155,6 +156,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.10 | [**D-PAL** ★] Beyond the Point Mass: Acceptance-Derived Weights and Distributional Losses for Speculative Decoding (@Harvard) | 用 target 与 draft 分布重叠计算接受率权重，并用分布损失训练 DFlash drafter。 | [[paper]](https://arxiv.org/abs/2610.28355) | [[code]](https://github.com/Lucas-TY/D-PAL-SpecForge) ![](https://img.shields.io/github/stars/Lucas-TY/D-PAL-SpecForge.svg?style=social) |
 | 2026.10 | [**Target Regeneration**] Target Regeneration Shrinks the Gains of Draft-Training Objectives in Speculative Decoding (@高丽大学) | 在 DFlash 式 block drafter 上检验 target 重生成语料后，蒸馏和 verification gate 的增益是否仍成立。 | [[paper]](https://arxiv.org/abs/2610.29013) | [[code]](https://github.com/js-lee-AI/TargetRegeneration) ![](https://img.shields.io/github/stars/js-lee-AI/TargetRegeneration.svg?style=social) |
 | 2026.10 | [**TVP**] TV is Almost All You Need for Speculative Decoding (@Baseten) | 在 DFlash / DSpark / DFlash2 等架构上系统验证总变差（TV）损失，指出 TV 几乎足以作为投机草稿器的核心训练目标。 | [[paper]](https://arxiv.org/abs/2611.00588) | — |
+| 2026.10 | [**Millrace**] Millrace: Efficient Pipelined Training for Speculative Decoding (@南京大学) | 提前规划训练输入，按需求生成与复用目标隐藏特征，缩短草稿器训练时间。 | [[paper]](https://arxiv.org/abs/2612.17468) | — |
 | 2026.11 | [**D-REAL**] Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding (@AQ MedicalAI) | 在草稿自采样前缀上直接优化固定上下文的一轮期望接受长度。 | [[paper]](https://arxiv.org/abs/2611.10432) | — |
 
 <div id="post-training-opd"></div>
@@ -207,11 +209,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="budget-memory"></div>
 
-## 📗 长度调度与显存 (22)
+## 📗 长度调度与显存 (24)
 
 <div id="dynamic-budgeting"></div>
 
-### 动态预算与调度 · Dynamic Budgeting (14)
+### 动态预算与调度 · Dynamic Budgeting (15)
 
 > 按并发负载、请求难度与硬件延迟模型动态分配草稿长度和验证预算，避免高并发浪费
 
@@ -231,10 +233,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**CORE-DRAFT**] Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding (@港科大) | 把整批验证成本和每条请求的预期 token 收益放进同一个优化问题，逐轮分配验证深度。 | [[paper]](https://arxiv.org/abs/2612.06332) | — |
 | 2026.11 | [**ForeSpark** ★] Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding (@Meta) | 在草拟前预测接受收益，再按请求联合分配草稿长度和验证长度。 | [[paper]](https://arxiv.org/abs/2611.13442) | — |
 | 2026.12 | [**Cadence**] Regulating the Speculation Externality in LLM Serving (@Stanford) | 用逐请求的延迟上限约束整批验证开销，避免高吞吐掩盖部分请求变慢。 | [[paper]](https://arxiv.org/abs/2612.04294) | — |
+| 2026.12 | [**BudgetSpec**] Reducing Verification and Drafting Costs in Lossless Speculative Decoding (@弗吉尼亚大学) | 按 CUDA Graph 的实际执行代价分配验证预算，并只对入选草稿位置做词表投影和采样。 | [[paper]](https://arxiv.org/abs/2612.17739) | — |
 
 <div id="long-context-memory"></div>
 
-### 长上下文与去草稿 KV · Long Context & No-KV (8)
+### 长上下文与去草稿 KV · Long Context & No-KV (9)
 
 > 去掉独立草稿 KV 或将草稿注意力收窄为固定成本窗口，解决超长上下文稀释与显存膨胀
 
@@ -248,6 +251,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.10 | [**DLite** ★] History-free Speculative Decoding for Agentic AI (@上交) | 不维护 drafter 历史 KV，直接借用 target 隐状态做局部并行预测，以轻量顺序头恢复块内依赖。 | [[paper]](https://arxiv.org/abs/2610.23787) | [[code]](https://github.com/SJTU-DAI-Sys/DLite) ![](https://img.shields.io/github/stars/SJTU-DAI-Sys/DLite.svg?style=social) |
 | 2026.12 | [**FreeLong**] Far, Not Just Long: What Limits Long-Context Speculative Decoding (@TU Darmstadt) | 把与当前生成有关的远处句子放到草稿的近端工作集，目标模型仍保留完整上下文。 | [[paper]](https://arxiv.org/abs/2612.03576) | — |
 | 2026.12 | [**HiDraft**] Long Context Speculative Decoding with Hierarchical Drafter KV (@阳明交大) | 用目标验证层的注意力选择远端草稿 KV 页，在 GPU 滑窗预算内恢复远距证据。 | [[paper]](https://arxiv.org/abs/2612.14420) | [[code]](https://github.com/sharar-project/HiDraft) |
+| 2026.12 | [**DSparse**] DSparse: A Block Diffusion Drafter with Block-Shared Sparse Attention (@南京大学) | 让整块候选共享同一组动态选出的历史 KV，减少长前缀下的草拟读带宽。 | [[paper]](https://arxiv.org/abs/2612.19852) | — |
 
 <div id="special-multimodal"></div>
 
@@ -320,6 +324,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 日期 | 方法 | 它解决的问题 |
 |---|---|---|
+| 12-16 | [DSparse、PivotDraft、BudgetSpec 与 Millrace](daily/2026-12-16.md) | 块共享稀疏草拟、同轮扩树、高并发预算与特征流水线 |
 | 12-13 | [HiDraft、VistaSpec、Packed-SS 与 E2E-TV](daily/2026-12-13.md) | 远端草稿页、多轮特征校正、单调用调度和接受感知训练 |
 | 12-10 | [LoopMax、DICE v2、Spancast、Cadence、CORE-DRAFT](daily/2026-12-10.md) | 循环分层验证、随机构树、迁移草稿与高并发预算 |
 | 12-07 | [HeadStart、FreeLong、LoopD、Arbora、SpecZip](daily/2026-12-07.md) | 提前草拟、远距证据、循环模型、候选树和离线训练 |
@@ -336,7 +341,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：117 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、134 条关系、125 组基准对照、43 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：121 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、140 条关系、129 组基准对照、44 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |

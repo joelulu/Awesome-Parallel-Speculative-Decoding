@@ -1070,5 +1070,53 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2610.33379v1#page=5",
     "note": "相关工作将 DFlash 列作目标特征条件化的块扩散草拟。两者共享草拟等待验证的系统问题；Packed-SS 实现属于同模型 AR／扩散双模式。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "dsparse",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.19852v1#page=8",
+    "note": "相关工作明确说明沿用 DFlash2 草稿架构，新增每层每 KV 头组的块共享动态稀疏注意力。"
+  },
+  {
+    "source": "domino",
+    "target": "pivotdraft",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.18073v1#page=3",
+    "note": "预览 Domino 首棵树后，仍用 Domino 在暂定端点并行草拟续写子树。"
+  },
+  {
+    "source": "dflash",
+    "target": "pivotdraft",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.18073v1#page=6",
+    "note": "都采用并行草拟。DFlash 是表 1 的已发布实现对照，PivotDraft 的草稿器为 Domino。"
+  },
+  {
+    "source": "dspark",
+    "target": "budgetspec",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.17739v1#page=7",
+    "note": "实装在 SGLang 的 DSpark Markov 草稿上，增加图桶成本模型、置信度校准和预算感知稀疏投影。"
+  },
+  {
+    "source": "dspark",
+    "target": "millrace",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.17468v1#page=9",
+    "note": "以 DSpark 草稿训练验证目标特征生成、缓存中继和训练流水线。"
+  },
+  {
+    "source": "dflash",
+    "target": "millrace",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.17468v1#page=13",
+    "note": "相关工作将 DFlash 列为并行草拟方法，目标特征流水线与其训练问题相关；主实验使用 DSpark。"
   }
 ]

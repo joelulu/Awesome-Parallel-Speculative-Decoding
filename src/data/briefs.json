@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "DSparse 共享稀疏草拟、PivotDraft 续写候选树、BudgetSpec 动态预算与 Millrace 训练流水线，以及 SGLang 的 Qwen4 DMTP",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-16.md",
+    "items": [
+      {
+        "title": "DSparse",
+        "summary": "让整块候选共享同一组动态选出的历史 KV，减少长前缀下的草拟读带宽。",
+        "sourceUrl": "https://arxiv.org/abs/2612.19852",
+        "methodIds": [
+          "dsparse"
+        ]
+      },
+      {
+        "title": "PivotDraft",
+        "summary": "先用共享目标 KV 的低精度代理预览候选树，再从预测端点续写子树。",
+        "sourceUrl": "https://arxiv.org/abs/2612.18073",
+        "methodIds": [
+          "pivotdraft"
+        ]
+      },
+      {
+        "title": "BudgetSpec",
+        "summary": "按 CUDA Graph 的实际执行代价分配验证预算，并只对入选草稿位置做词表投影和采样。",
+        "sourceUrl": "https://arxiv.org/abs/2612.17739",
+        "methodIds": [
+          "budgetspec"
+        ]
+      },
+      {
+        "title": "Millrace",
+        "summary": "提前规划训练输入，按需求生成与复用目标隐藏特征，缩短草稿器训练时间。",
+        "sourceUrl": "https://arxiv.org/abs/2612.17468",
+        "methodIds": [
+          "millrace"
+        ]
+      },
+      {
+        "title": "SGLang 为 Qwen4 合入 DMTP",
+        "summary": "Qwen4 的原生 MTP 提议首 token，再由双锚点 DFlash2 草拟器接续整块。",
+        "sourceUrl": "https://github.com/sgl-project/sglang/pull/55468",
+        "methodIds": []
+      }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "title": "HiDraft 远端选页、VistaSpec 多轮校正与 E2E-TV",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-13.md",

@@ -700,5 +700,29 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-13",
     "text": "Packed-SS 同时把现有候选提交给同一个模型的自回归验证模式，并用其扩散模式草拟后续片段；下一轮继续处理未决后缀。单轮打包的位置数量随宽度线性增长。在 A100 的单请求贪心实验中，Nemotron 3B／8B 的吞吐较两调用 Linear-SS 提高 3.5% 至 9.3%。"
+  },
+  "dsparse": {
+    "sourceUrl": "https://arxiv.org/abs/2612.19852",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-16",
+    "text": "DSparse 在块扩散草稿器中，将历史检索的粒度从单个查询位置改为整块。每层每 KV 头组学习挑选历史块，使用轮初可用特征批量检索，并在注意力内核复用键值读入。长上下文和 Agent 任务下，它在接近全注意力草稿接受长度的同时降低草拟开销，在 32 并发的两种目标模型上均提高解码吞吐。"
+  },
+  "pivotdraft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.18073",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-16",
+    "text": "PivotDraft 在正式验证前插入低精度预览与二次草拟。预览读取目标模型已确认的 BF16 前缀缓存，定位暂定主干和端点，平行草稿器从端点扩展新子树。最终以单次 BF16 验证提交输出。五组任务的单请求结果报告平均每轮输出 16.75–19.57 token，并在相同宽度 BF16 参考对照中报告 token 级一致。"
+  },
+  "budgetspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.17739",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-16",
+    "text": "BudgetSpec 把 CUDA Graph 桶边界纳入验证耗时估计，再用位置校准估计草稿前缀收益。借助提前确定的验证预算，它仅对选中的位置做词表投影和采样，同时沿用保持目标分布的验证。留出配置上耗时预测 MAPE 相对加性模型降低 49%，64 并发实验中稀疏投影相对融合密集投影单独贡献 1.62% 吞吐。"
+  },
+  "millrace": {
+    "sourceUrl": "https://arxiv.org/abs/2612.17468",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-16",
+    "text": "Millrace 通过提前重放已配置的采样器估计训练记录的下一次需求，把特征提取、通过独立 HBM 中继交付和参数训练安排为流水线。在可复用时将目标特征保留在高速内存，对低复用记录按代价决定重算。主实验比较 SpecForge、DeepSpec 和 vLLM Speculators，并另以 92B 特征生产模型展示持续训练。"
   }
 }

@@ -50,5 +50,14 @@
   {"source":"hidraft","target":"dspark","role":"组合与实验对照","location":"表 1、图 7b","evidenceUrl":"https://arxiv.org/pdf/2612.14420v1#page=6","note":"表 1 测滑窗 DSpark，图 7b 另测试 Qwen3.8-Flash-Next 原全注意力 DSpark。"},
   {"source":"vistaspec","target":"dflash","role":"组合与实验对照","location":"§4、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.14598v1#page=7","note":"表 1 在 Gemma 4 12B 和 Qwen3.5-9B 上测试加压缩和低秩校准的 DFlash。"},
   {"source":"vistaspec","target":"mmflash","role":"组合与实验对照","location":"§4、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.14598v1#page=7","note":"表 1 直接比较 Qwen3.5-9B 的原始 MMFlash 与加入 VistaSpec 的版本。"},
-  {"source":"packed-ss","target":"dflash","role":"技术背景","location":"相关工作","evidenceUrl":"https://arxiv.org/pdf/2610.33379v1#page=5","note":"相关工作将 DFlash 列作目标特征条件化的块扩散草拟。两者共享草拟等待验证的系统问题；Packed-SS 实现属于同模型 AR／扩散双模式。"}
+  {"source":"packed-ss","target":"dflash","role":"技术背景","location":"相关工作","evidenceUrl":"https://arxiv.org/pdf/2610.33379v1#page=5","note":"相关工作将 DFlash 列作目标特征条件化的块扩散草拟。两者共享草拟等待验证的系统问题；Packed-SS 实现属于同模型 AR／扩散双模式。"},
+  {"source":"dsparse","target":"dflash-2","role":"架构继承与主基线","location":"相关工作、表 1–3、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.19852v1#page=8","note":"沿用 DFlash2 架构，实验对比全注意力和滑窗版本。"},
+  {"source":"dsparse","target":"dflash","role":"技术背景","location":"§2","evidenceUrl":"https://arxiv.org/pdf/2612.19852v1#page=2","note":"将 DFlash 描述为基于目标特征在单次前向并行草拟整块的方法。"},
+  {"source":"pivotdraft","target":"domino","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.18073v1#page=6","note":"同套 BF16 验证器下调优直接树，是主要吞吐对照。"},
+  {"source":"pivotdraft","target":"dflash","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.18073v1#page=6","note":"表 1 的已发布实现对照。"},
+  {"source":"pivotdraft","target":"dspark","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.18073v1#page=6","note":"表 1 的 DSpark 树使用同套 BF16 验证器。"},
+  {"source":"budgetspec","target":"dspark","role":"系统继承与主基线","location":"§5.1、表 1","evidenceUrl":"https://arxiv.org/pdf/2612.17739v1#page=7","note":"使用公开 DSpark 草稿，对照原始置信度与作者复现的 STS。"},
+  {"source":"budgetspec","target":"dflash","role":"技术背景","location":"§1","evidenceUrl":"https://arxiv.org/pdf/2612.17739v1#page=1","note":"引言将 DFlash 作为轻量扩散模型单次草拟整块的先例。"},
+  {"source":"millrace","target":"dspark","role":"训练系统实测对象","location":"§5、§6","evidenceUrl":"https://arxiv.org/pdf/2612.17468v1#page=9","note":"使用 DSpark 草稿评估特征准备与训练的总用时。"},
+  {"source":"millrace","target":"dflash","role":"技术背景","location":"相关工作","evidenceUrl":"https://arxiv.org/pdf/2612.17468v1#page=13","note":"正文把 DFlash 与 DSpark 列为并行生成草稿方法。"}
 ]

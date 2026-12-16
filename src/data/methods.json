@@ -5429,5 +5429,180 @@
     "importanceBasis": "正文和主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "dsparse",
+    "name": "DSparse",
+    "title": "DSparse: A Block Diffusion Drafter with Block-Shared Sparse Attention",
+    "dateLabel": "2026-12-12",
+    "affiliation": "Nanjing University",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash2",
+      "块共享稀疏注意力",
+      "草稿 KV",
+      "索引器",
+      "长上下文",
+      "高并发"
+    ],
+    "summary": "让整块候选共享同一组动态选出的历史 KV，减少长前缀下的草拟读带宽。",
+    "problem": "全注意力草拟的历史读取随上下文变长，固定滑窗会丢掉远距证据，逐位置检索又会重复搜索并减少 KV 复用。",
+    "solution": "训练每层每 KV 头组的历史索引器，以块内预测位置的注意力为监督。轮初并行选块，同组候选位置共享历史 KV 读取。",
+    "reason": "继承 DFlash2 草稿架构。三项长上下文任务在 32 并发时，相对全注意力 DFlash2，4B 解码吞吐增加 21–30%，9B 增加 16–24%。纳入长上下文路线，需额外训练草稿索引器。",
+    "date": "2026-12-12",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [
+        "sparse_attn"
+      ],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.19852",
+    "sourceUrl": "https://arxiv.org/abs/2612.19852",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "pivotdraft",
+    "name": "PivotDraft",
+    "title": "PivotDraft: Redrafting Beyond the First Tree in Speculative Decoding",
+    "dateLabel": "2026-12-11",
+    "affiliation": "Henan University",
+    "category": "tree-search",
+    "tags": [
+      "候选树",
+      "同轮二次草拟",
+      "Domino",
+      "FP8 预览",
+      "共享目标 KV",
+      "BF16 验证"
+    ],
+    "summary": "先用共享目标 KV 的低精度代理预览候选树，再从预测端点续写子树。",
+    "problem": "固定验证预算下，树的宽度和深度此消彼长。只剪枝无法超越叶子，重复草拟又会增加缓存访问并放大代理错误。",
+    "solution": "复用目标 BF16 已确认前缀 KV，用 FP8 代理确定暂定主干和树内或树外端点，再用 Domino 并行草稿器扩树，最后统一进行 BF16 验证。",
+    "reason": "DFlash 和 DSpark 树是表 1 对照，技术上组合 Domino。在 Qwen3-4B/8B 单请求试验中，比同套 BF16 验证下最快直接 Domino 树快 9.28–13.87%。纳入候选搜索路线，部署时需计入预览开销。",
+    "date": "2026-12-11",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.18073",
+    "sourceUrl": "https://arxiv.org/abs/2612.18073",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "budgetspec",
+    "name": "BudgetSpec",
+    "title": "Reducing Verification and Drafting Costs in Lossless Speculative Decoding",
+    "dateLabel": "2026-12-10",
+    "affiliation": "University of Virginia",
+    "category": "dynamic-budgeting",
+    "tags": [
+      "DSpark",
+      "SGLang",
+      "CUDA Graph",
+      "联合预算",
+      "置信度校准",
+      "高并发"
+    ],
+    "summary": "按 CUDA Graph 的实际执行代价分配验证预算，并只对入选草稿位置做词表投影和采样。",
+    "problem": "DSpark 的加性成本模型难覆盖 CUDA Graph 桶边界，且验证裁短后，部分草稿位置仍支付词表投影和采样开销。",
+    "solution": "用图桶特征拟合验证时间，按位置校准接受预测；在采样前选择草稿前缀，把入选位置打包做 LM head 投影和采样。",
+    "reason": "在 SGLang 的 DSpark 上扩展。Qwen3-8B、A100、64 并发时，端到端吞吐比原始置信度配置高 6.07%、比作者复现的 STS 高 7.90%。纳入高并发验证预算路线，收益需按硬件与图桶重测。",
+    "date": "2026-12-10",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "joint_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.17739",
+    "sourceUrl": "https://arxiv.org/abs/2612.17739",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "millrace",
+    "name": "Millrace",
+    "title": "Millrace: Efficient Pipelined Training for Speculative Decoding",
+    "dateLabel": "2026-10-26",
+    "affiliation": "Nanjing University",
+    "category": "training-objective",
+    "tags": [
+      "DSpark",
+      "DFlash",
+      "草稿器训练",
+      "目标隐藏特征",
+      "训练流水线",
+      "特征复用"
+    ],
+    "summary": "提前规划训练输入，按需求生成与复用目标隐藏特征，缩短草稿器训练时间。",
+    "problem": "依赖目标中间层特征的草稿训练会遇到离线特征存储过大、在线生成供给不稳的问题，单个样本的缺段就能阻塞训练。",
+    "solution": "重放采样器预知样本需求，协调推理、独立 HBM 中继与训练池，根据复用和重算成本决定保留哪些特征。",
+    "reason": "实测使用 DSpark 草稿，为 DFlash 类特征条件化草稿提供训练基础设施参考。Qwen3-8B、8K–32K 的特征准备加训练时间比各长度最快对照缩短 40.5–57.6%。纳入训练系统路线。",
+    "date": "2026-10-26",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.17468",
+    "sourceUrl": "https://arxiv.org/abs/2612.17468",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 3,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-16"
   }
 ]

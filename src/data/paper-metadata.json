@@ -1912,5 +1912,73 @@
     "pdfUrl": "https://arxiv.org/pdf/2610.33379v1",
     "thumbnail": "papers/packed-ss.jpg",
     "fetchedAt": "2026-12-13"
+  },
+  "dsparse": {
+    "sourceUrl": "https://arxiv.org/abs/2612.19852",
+    "status": "fetched",
+    "title": "DSparse: A Block Diffusion Drafter with Block-Shared Sparse Attention",
+    "authors": [
+      "Nuo Shen",
+      "Ziyu Zhong",
+      "Yuhuan Zhao",
+      "Zhibin Wang",
+      "Sheng Zhong",
+      "Chen Tian"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.19852v1",
+    "thumbnail": "papers/dsparse.jpg",
+    "fetchedAt": "2026-12-16"
+  },
+  "pivotdraft": {
+    "sourceUrl": "https://arxiv.org/abs/2612.18073",
+    "status": "fetched",
+    "title": "PivotDraft: Redrafting Beyond the First Tree in Speculative Decoding",
+    "authors": [
+      "Lingxiao Fu",
+      "Tianci Meng",
+      "Wenji Wang",
+      "Haoyu Li",
+      "Xiaotong Ji",
+      "Rui Zhai",
+      "Ke Lu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.18073v1",
+    "thumbnail": "papers/pivotdraft.jpg",
+    "fetchedAt": "2026-12-16"
+  },
+  "budgetspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.17739",
+    "status": "fetched",
+    "title": "Reducing Verification and Drafting Costs in Lossless Speculative Decoding",
+    "authors": [
+      "Haoxuan Luo",
+      "Jameson Sandler",
+      "Ferdinando Fioretto"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.17739v1",
+    "thumbnail": "papers/budgetspec.jpg",
+    "fetchedAt": "2026-12-16"
+  },
+  "millrace": {
+    "sourceUrl": "https://arxiv.org/abs/2612.17468",
+    "status": "fetched",
+    "title": "Millrace: Efficient Pipelined Training for Speculative Decoding",
+    "authors": [
+      "Si Shen",
+      "Chen Chen",
+      "Hao-Yuan He",
+      "Jiajie Huang",
+      "Pengfei Liu",
+      "Tingxuan Han",
+      "Jiaqi Zheng",
+      "Runzhou Liu",
+      "Xinqi Li",
+      "Zhongzhe Hu",
+      "Zhenhua Dong",
+      "Guihai Chen"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.17468v1",
+    "thumbnail": "papers/millrace.jpg",
+    "fetchedAt": "2026-12-16"
   }
 }
