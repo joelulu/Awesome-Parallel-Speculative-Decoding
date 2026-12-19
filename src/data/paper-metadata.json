@@ -1980,5 +1980,91 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.17468v1",
     "thumbnail": "papers/millrace.jpg",
     "fetchedAt": "2026-12-16"
+  },
+  "dspruce": {
+    "sourceUrl": "https://arxiv.org/abs/2612.25909",
+    "status": "fetched",
+    "title": "DSpruce: Shortlist-Restricted Serial Correction for Parallel Block Speculative Decoding",
+    "authors": [
+      "Shiyu Nagao",
+      "Akihiro Inokuchi"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.25909v1",
+    "thumbnail": "papers/dspruce.jpg",
+    "fetchedAt": "2026-12-19"
+  },
+  "ocyroe": {
+    "sourceUrl": "https://arxiv.org/abs/2612.26162",
+    "status": "fetched",
+    "title": "Ocyroe: Learning and Verifying Draft Trees for Long-Horizon Speculative Decoding",
+    "authors": [
+      "Hui Zeng",
+      "Xinran Wei",
+      "Wenxuan Hou",
+      "Zixiang Wei",
+      "Xuwen Xiang",
+      "Hui Li",
+      "Tianyang Zheng",
+      "Fusong Ju",
+      "Huanhuan Xia",
+      "Pengfei Yang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.26162v1",
+    "thumbnail": "papers/ocyroe.jpg",
+    "fetchedAt": "2026-12-19"
+  },
+  "retree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.26034",
+    "status": "fetched",
+    "title": "ReTree: Reusing Target-Scored Branches for Training-Free Speculative Decoding to Accelerate LLM Inference",
+    "authors": [
+      "Yongji Long",
+      "Jintao Li",
+      "Hanlin Xu",
+      "Shijun Liang",
+      "Yaojie Zhang",
+      "Chengjun Zhan",
+      "Fengyu Sun",
+      "Yun Li"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.26034v1",
+    "thumbnail": "papers/retree.jpg",
+    "fetchedAt": "2026-12-19"
+  },
+  "speco": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23918",
+    "status": "fetched",
+    "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+    "authors": [
+      "Peixiang Tan",
+      "Shuang Li",
+      "Runping Chen",
+      "Shuai Yuan",
+      "Jihuan Li",
+      "Yiran Xiong",
+      "Hengan Zhou",
+      "Minjie Zhang",
+      "Zeyong Cai",
+      "Yunxing Chen",
+      "Beirong Zhou",
+      "Meiqing Zhang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.23918v1",
+    "thumbnail": "papers/speco.jpg",
+    "fetchedAt": "2026-12-19"
+  },
+  "dfusion": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23699",
+    "status": "fetched",
+    "title": "Feeding Draft Models Richer Target Features: Sparse Feature Fusion and Slot Mixing for Speculative Decoding",
+    "authors": [
+      "Rui Guo",
+      "Xiandong Zhao",
+      "Tiantian Han",
+      "Lu Tian"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.23699v1",
+    "thumbnail": "papers/dfusion.jpg",
+    "fetchedAt": "2026-12-19"
   }
 }

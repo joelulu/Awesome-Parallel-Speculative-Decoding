@@ -1118,5 +1118,109 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2612.17468v1#page=13",
     "note": "相关工作将 DFlash 列为并行草拟方法，目标特征流水线与其训练问题相关；主实验使用 DSpark。"
+  },
+  {
+    "source": "dflash",
+    "target": "dspruce",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.25909v1#page=7",
+    "note": "以预训练 DFlash 初始化草稿骨干，联合训练短名单循环纠偏头和骨干。"
+  },
+  {
+    "source": "domino",
+    "target": "dspruce",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.25909v1#page=2",
+    "note": "两者都恢复块内条件依赖。DSpruce 只修正短名单，并保留词表其余分数。"
+  },
+  {
+    "source": "dominotree",
+    "target": "ocyroe",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26162v1#page=5",
+    "note": "两者均用块草稿建树。Ocyroe 另外用路径蒸馏和前缀/后缀分解验证，并与 DominoTree 比较。"
+  },
+  {
+    "source": "dspark",
+    "target": "ocyroe",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26162v1#page=6",
+    "note": "在同一 SGLang/H100 下比较 DSpark 与 Ocyroe 的长思考表现。"
+  },
+  {
+    "source": "ddtree",
+    "target": "retree",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26034v1#page=8",
+    "note": "与 DDTree 共用固定节点数的树候选对照，附加近似兄弟恢复和局部候选先验。"
+  },
+  {
+    "source": "dflash",
+    "target": "retree",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26034v1#page=7",
+    "note": "沿用 DFlash 基准的解码计时口径，并用线性 DFlash 作实验参照。"
+  },
+  {
+    "source": "dspark",
+    "target": "speco",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23918v1#page=8",
+    "note": "在线共训实测以 DSpark 作草稿器。同步实测包含冻结草稿的 No-Train 对照。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "dfusion",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23699v1#page=8",
+    "note": "表 1 对比原宿主与接入稀疏层混合、SlotMix 的版本。"
+  },
+  {
+    "source": "dspark",
+    "target": "dfusion",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23699v1#page=8",
+    "note": "表 1 对比原宿主与接入稀疏层混合、SlotMix 的版本。"
+  },
+  {
+    "source": "domino",
+    "target": "dfusion",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23699v1#page=8",
+    "note": "表 1 对比原宿主与接入稀疏层混合、SlotMix 的版本。"
+  },
+  {
+    "source": "dflare",
+    "target": "dfusion",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23699v1#page=2",
+    "note": "两者都融合多层目标特征；DFusion 进一步学习稀疏层组并在目标前向中累加。"
+  },
+  {
+    "source": "dflash",
+    "target": "ocyroe",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26162v1#page=5",
+    "note": "Qwen3-14B 从 DFlash 初始化，增加零初始化 GRU 残差头并做双头蒸馏。"
+  },
+  {
+    "source": "domino",
+    "target": "ocyroe",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.26162v1#page=5",
+    "note": "Qwen3-4B／8B 的 Ocyroe 草稿器从 Domino 初始化，再做双头蒸馏。"
   }
 ]

@@ -724,5 +724,35 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-16",
     "text": "Millrace 通过提前重放已配置的采样器估计训练记录的下一次需求，把特征提取、通过独立 HBM 中继交付和参数训练安排为流水线。在可复用时将目标特征保留在高速内存，对低复用记录按代价决定重算。主实验比较 SpecForge、DeepSpec 和 vLLM Speculators，并另以 92B 特征生产模型展示持续训练。"
+  },
+  "dspruce": {
+    "sourceUrl": "https://arxiv.org/abs/2612.25909",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-19",
+    "text": "DSpruce 把块并行预测与循环纠偏结合。纠偏头根据已选 token 更新短名单中的分数，同时保留其余词表的原始权重。整块的一次并行前向可供多条分支共享，分支只逐步更新循环状态。论文在三种目标模型及多个推理框架中测量接受长度和速度。"
+  },
+  "ocyroe": {
+    "sourceUrl": "https://arxiv.org/abs/2612.26162",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-19",
+    "text": "Ocyroe 同时处理候选树覆盖与长前缀验证成本。训练时蒸馏全词表分布与候选路径，验证时把树掩码限制在候选后缀；前缀可使用标准注意力内核。论文在 Qwen3-4B／8B／14B 的长思考任务上比较多种草拟器，并报告长前缀及并发场景的收益。"
+  },
+  "retree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.26034",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-19",
+    "text": "ReTree 先执行严格树跟随，遇到目标 token 缺失才尝试近似恢复。它复用同一轮已算出的目标分数和后代，并用请求局部先验分配候选预算。七任务平均速度和接受长度均高于同节点数 DDTree；恢复策略可能改变目标输出，任务准确率是单独评估的指标。"
+  },
+  "speco": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23918",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-19",
+    "text": "SpeCo 为独立草稿训练和在线共训复用同一套调度与特征交付。独立训练异步产生特征并传递引用，共训则利用已有的旧策略前向和 rollout 数据。草稿权重可独立更新，实际报告包括在线适配开销，但排除检查点和验证开销。"
+  },
+  "dfusion": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23699",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-19",
+    "text": "DFusion 联合优化目标特征收集和草稿槽位区分。源层混合通过稀疏约束减少需捕获的层，并在目标前向积累加权结果。SlotMix 在草稿器残差处对不同位置使用不同通道变换。主实验分别与三种未接入 DFusion 的宿主做配对比较。"
   }
 }

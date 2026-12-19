@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "DSpruce 短名单纠偏、Ocyroe 长程树验证、ReTree 分支复用、SpeCo 共训与 DFusion 特征融合",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-19.md",
+    "items": [
+      {
+        "title": "DSpruce",
+        "summary": "只串行修正各位置的候选短名单，同时保留词表尾部的概率质量。",
+        "sourceUrl": "https://arxiv.org/abs/2612.25909",
+        "methodIds": [
+          "dspruce"
+        ]
+      },
+      {
+        "title": "Ocyroe",
+        "summary": "训练可覆盖长接受路径的候选树，并把长前缀和短候选树的注意力验证拆开。",
+        "sourceUrl": "https://arxiv.org/abs/2612.26162",
+        "methodIds": [
+          "ocyroe"
+        ]
+      },
+      {
+        "title": "ReTree",
+        "summary": "严格匹配停止后，有条件地复用同一棵树中已打分的兄弟分支。",
+        "sourceUrl": "https://arxiv.org/abs/2612.26034",
+        "methodIds": [
+          "retree"
+        ]
+      },
+      {
+        "title": "SpeCo",
+        "summary": "复用 RL 已有的旧策略计算采集目标特征，让草稿随策略在线更新。",
+        "sourceUrl": "https://arxiv.org/abs/2612.23918",
+        "methodIds": [
+          "speco"
+        ]
+      },
+      {
+        "title": "DFusion",
+        "summary": "在目标前向内稀疏混合层特征，并用按槽位区分的算子改善块草稿。",
+        "sourceUrl": "https://arxiv.org/abs/2612.23699",
+        "methodIds": [
+          "dfusion"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-16",
     "title": "DSparse 共享稀疏草拟、PivotDraft 续写候选树、BudgetSpec 动态预算与 Millrace 训练流水线，以及 SGLang 的 Qwen4 DMTP",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-16.md",

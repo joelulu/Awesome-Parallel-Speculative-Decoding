@@ -136,7 +136,7 @@ try {
   await methodNotes.click();
   await page.getByRole('button', { name: '技术演进', exact: true }).click();
   const searchMap = page.getByRole('textbox', { name: '搜索方法、问题或关键词' });
-  for (const methodName of ['JetSpec', 'JetSpec++', 'DSpark', 'DDTree', 'JetSpec', 'SpecOPD']) {
+  for (const methodName of ['JetSpec', 'JetSpec++', 'DSpark', 'DDTree', 'JetSpec', 'SpeCo', 'SpecOPD']) {
     await searchMap.fill(methodName);
     await searchMap.press('Enter');
     await searchMap.fill('');

@@ -219,7 +219,14 @@ export default function App() {
     setActive(null);
   }
 
-  const searchMatches = query.trim() ? filterMethods(methods, query).slice(0, 5) as Method[] : [];
+  const searchTerm = query.trim().toLowerCase();
+  const matchingMethods = searchTerm ? filterMethods(methods, query) as Method[] : [];
+  const exactMatch = matchingMethods.find(method =>
+    method.name.toLowerCase() === searchTerm || method.id === searchTerm
+  );
+  const searchMatches = (
+    exactMatch ? [exactMatch, ...matchingMethods.filter(method => method.id !== exactMatch.id)] : matchingMethods
+  ).slice(0, 5);
   const showBriefs = atlas.features.briefs && briefs.length > 0;
   const showRadar = atlas.features.engineering && radar.events.length > 0;
   const briefsNumber = showBriefs ? '03' : '';

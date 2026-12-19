@@ -5604,5 +5604,265 @@
     "importanceBasis": "正文及主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "dspruce",
+    "name": "DSpruce",
+    "title": "DSpruce: Shortlist-Restricted Serial Correction for Parallel Block Speculative Decoding",
+    "dateLabel": "2026-12-16",
+    "affiliation": "Kwansei Gakuin University",
+    "category": "intra-block-causality",
+    "tags": [
+      "DFlash",
+      "块内因果",
+      "短名单",
+      "循环纠偏",
+      "候选树"
+    ],
+    "summary": "只串行修正各位置的候选短名单，同时保留词表尾部的概率质量。",
+    "problem": "DFlash 并行生成整块时看不到前面刚选出的 token。按位置对全词表做串行纠偏又会抬高草拟成本。",
+    "solution": "在预训练 DFlash 上联合训练轻量循环纠偏头。并行预计算未入选 token 的归一化量和最大分数，沿每条树分支只推进纠偏状态。",
+    "reason": "直接扩展 DFlash。H100 单请求表 1 中，Qwen3-8B 贪心下 256 节点平均 11.41× AR，MFD 为 7.20×。vLLM、SGLang 的实验另列，纳入块内纠偏和树草拟路线。",
+    "date": "2026-12-16",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "vllm",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.25909",
+    "sourceUrl": "https://arxiv.org/abs/2612.25909",
+    "code": [
+      {
+        "repo": "Piyo-fluck/DSpruce",
+        "url": "https://github.com/Piyo-fluck/DSpruce",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/Piyo-fluck/DSpruce",
+        "checkedAt": "2026-12-19"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-19"
+  },
+  {
+    "id": "ocyroe",
+    "name": "Ocyroe",
+    "title": "Ocyroe: Learning and Verifying Draft Trees for Long-Horizon Speculative Decoding",
+    "dateLabel": "2026-12-16",
+    "affiliation": "Xidian University",
+    "category": "tree-search",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "树蒸馏",
+      "分解验证",
+      "长程推理",
+      "高并发"
+    ],
+    "summary": "训练可覆盖长接受路径的候选树，并把长前缀和短候选树的注意力验证拆开。",
+    "problem": "长程生成中，树剪枝可能丢掉目标会选的路径。对完整上下文施加树掩码又会削弱并发时的验证效率。",
+    "solution": "用双头草稿对完整词表和候选路径进行蒸馏；验证把无树掩码的长前缀与有掩码的短后缀分别计算，再用 log-sum-exp 合并。",
+    "reason": "4B／8B 从 Domino 初始化，14B 从 DFlash 初始化。表 1 另有 DSpark、DDTree 和 DominoTree 对照。Qwen3-8B、T=1、AIME 2024 为 4.19× AR，DSpark 为 2.98×。纳入候选搜索与验证成本路线。",
+    "date": "2026-12-16",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.26162",
+    "sourceUrl": "https://arxiv.org/abs/2612.26162",
+    "code": [
+      {
+        "repo": "hzeng2000/Ocyroe",
+        "url": "https://github.com/hzeng2000/Ocyroe",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/hzeng2000/Ocyroe",
+        "checkedAt": "2026-12-19"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-19"
+  },
+  {
+    "id": "retree",
+    "name": "ReTree",
+    "title": "ReTree: Reusing Target-Scored Branches for Training-Free Speculative Decoding to Accelerate LLM Inference",
+    "dateLabel": "2026-12-16",
+    "affiliation": "University of Electronic Science and Technology of China",
+    "category": "tree-search",
+    "tags": [
+      "DFlash",
+      "DDTree",
+      "近似验证",
+      "兄弟分支",
+      "目标分数复用",
+      "请求局部先验"
+    ],
+    "summary": "严格匹配停止后，有条件地复用同一棵树中已打分的兄弟分支。",
+    "problem": "固定候选预算下，目标选中的 token 不在树中会使严格跟随停止，邻近兄弟及已打分的后代作废。",
+    "solution": "用历史失配次数、当前目标概率差和停止词保护决定是否沿兄弟续走，请求内路径先验引导预算；复用发生在同一轮验证内。",
+    "reason": "DFlash、DDTree 为表 1 对照。16 节点、T=0 下，4B／8B 较 DDTree 的解码加速高 9.3–10.5%。可能提交不同 token，作为有损参考纳入，不能代替无损验证。",
+    "date": "2026-12-16",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "lossy",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.26034",
+    "sourceUrl": "https://arxiv.org/abs/2612.26034",
+    "code": [
+      {
+        "repo": "Adamlong3/ReTree",
+        "url": "https://github.com/Adamlong3/ReTree",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/Adamlong3/ReTree",
+        "checkedAt": "2026-12-19"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-19"
+  },
+  {
+    "id": "speco",
+    "name": "SpeCo",
+    "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+    "dateLabel": "2026-12-15",
+    "affiliation": "China Merchants Bank",
+    "category": "post-training-opd",
+    "tags": [
+      "DSpark",
+      "在线共训",
+      "目标隐藏特征",
+      "RL rollout",
+      "权重发布"
+    ],
+    "summary": "复用 RL 已有的旧策略计算采集目标特征，让草稿随策略在线更新。",
+    "problem": "强化学习不断更新目标策略，固定草稿器接受率可能下降；额外的目标前向与草稿更新会侵占 rollout 时间。",
+    "solution": "通过旧策略 log-prob 前向捕获隐藏特征，复用 rollout 样本，用接受长度控制训练和权重发布，并在空闲阶段重叠更新。",
+    "reason": "表 1 实测 DSpark。相对各自同步无投机基线，异步共训的端到端 RL 步加速在 GPU 为 1.50×、NPU 为 1.58×。纳入在线共训路线，收益包含异步调度。",
+    "date": "2026-12-15",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "rl_rollout"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "vllm",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.23918",
+    "sourceUrl": "https://arxiv.org/abs/2612.23918",
+    "code": [
+      {
+        "repo": "verl-project/verl-SpeCo",
+        "url": "https://github.com/verl-project/verl-SpeCo",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/verl-project/verl-SpeCo",
+        "checkedAt": "2026-12-19"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-19"
+  },
+  {
+    "id": "dfusion",
+    "name": "DFusion",
+    "title": "Feeding Draft Models Richer Target Features: Sparse Feature Fusion and Slot Mixing for Speculative Decoding",
+    "dateLabel": "2026-12-15",
+    "affiliation": "SiOrigin",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash2",
+      "DSpark",
+      "Domino",
+      "稀疏特征融合",
+      "SlotMix"
+    ],
+    "summary": "在目标前向内稀疏混合层特征，并用按槽位区分的算子改善块草稿。",
+    "problem": "DFlash 类草拟器需要更丰富的目标层信息，但捕获和拼接开销会抵消收益。并行 mask 槽也缺少逐步反馈。",
+    "solution": "学习稀疏层权重，让目标前向就地累加特征；SlotMix 在残差边界施加按槽位学习的带符号逐通道变换。",
+    "reason": "可组合 DFlash2、DSpark、Domino。Qwen3-4B 六项评测中，论文报告接受长度最多增加 5.9%，SGLang 输出吞吐最多提高 13.8%。纳入特征融合路线，峰值依赖宿主和负载。",
+    "date": "2026-12-15",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.23699",
+    "sourceUrl": "https://arxiv.org/abs/2612.23699",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文及主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-19"
   }
 ]
