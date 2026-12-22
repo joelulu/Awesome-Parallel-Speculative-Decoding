@@ -754,5 +754,23 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-19",
     "text": "DFusion 联合优化目标特征收集和草稿槽位区分。源层混合通过稀疏约束减少需捕获的层，并在目标前向积累加权结果。SlotMix 在草稿器残差处对不同位置使用不同通道变换。主实验分别与三种未接入 DFusion 的宿主做配对比较。"
+  },
+  "sparse-dflash": {
+    "sourceUrl": "https://arxiv.org/abs/2612.30324",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-22",
+    "text": "SparseDFlash 保留完整的多模态上下文，并用草稿现有注意力参数动态挑选相关历史。三维 Hilbert 排序让时空邻近的视觉 token 尽可能落在同一块。与使用相同草稿权重的全注意力 DFlash 相比，两个目标模型的平均端到端速度均提高；Qwen3-VL-8B 的平均接受长度接近原模型。"
+  },
+  "draftbridge": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23924",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-22",
+    "text": "DraftBridge 把神经草稿用于连接已确认前缀与可检索的长续写。它在 prompt 和已提交输出中精确查找候选前缀，把命中的延伸路径和原候选合入同一棵树。研究按原宿主做对照，涵盖 DFlash 与 CaDDTree；论文的实验针对贪心解码。"
+  },
+  "solospec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23239",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-22",
+    "text": "SoloSpec 用轻量适配器让目标主干生成块草稿，与无适配器的目标验证共享权重。在下一轮利用未提交位置的目标预测，配合期望接受长度训练与 LiteTree 候选重排。论文另训练单次前向版本，在验证当前候选时生成下一块；使用低精度草稿时仍由原目标执行精确验证。"
   }
 }

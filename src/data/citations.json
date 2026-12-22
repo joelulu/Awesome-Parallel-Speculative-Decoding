@@ -77,5 +77,12 @@
   {"source":"dfusion","target":"dflash-2","role":"技术组合与实验对照","location":"表 1、图 8","evidenceUrl":"https://arxiv.org/pdf/2612.23699v1#page=8","note":"有接入前后的配对实测。"},
   {"source":"dfusion","target":"dspark","role":"技术组合与实验对照","location":"表 1、图 8","evidenceUrl":"https://arxiv.org/pdf/2612.23699v1#page=8","note":"有接入前后的配对实测。"},
   {"source":"dfusion","target":"domino","role":"技术组合与实验对照","location":"表 1、图 7","evidenceUrl":"https://arxiv.org/pdf/2612.23699v1#page=8","note":"有接入前后的配对实测。"},
-  {"source":"dfusion","target":"dflare","role":"技术背景","location":"§1、相关工作","evidenceUrl":"https://arxiv.org/pdf/2612.23699v1#page=2","note":"将 DFlare 的层级加权融合列作技术前序。"}
+  {"source":"dfusion","target":"dflare","role":"技术背景","location":"§1、相关工作","evidenceUrl":"https://arxiv.org/pdf/2612.23699v1#page=2","note":"将 DFlare 的层级加权融合列作技术前序。"},
+  {"source":"sparse-dflash","target":"dflash","role":"架构继承与实验对照","location":"表 1、§5.2","evidenceUrl":"https://arxiv.org/pdf/2612.30324v1#page=7","note":"用相同检查点的全注意力 DFlash 作为首要对照。"},
+  {"source":"draftbridge","target":"dflash","role":"技术组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.23924v1#page=5","note":"同宿主对比原版本、草稿前缀检索及检索替代对照。"},
+  {"source":"draftbridge","target":"caddtree","role":"技术组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.23924v1#page=5","note":"同宿主对比原版本、草稿前缀检索及检索替代对照。"},
+  {"source":"solospec","target":"dflash","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
+  {"source":"solospec","target":"dflash-2","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
+  {"source":"solospec","target":"dspark","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
+  {"source":"solospec","target":"dflow","role":"技术背景","location":"附录 A","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=19","note":"列为跨轮使用验证信息的并行草稿相关工作。"}
 ]

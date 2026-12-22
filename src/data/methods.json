@@ -5864,5 +5864,144 @@
     "importanceBasis": "正文及主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-19"
+  },
+  {
+    "id": "sparse-dflash",
+    "name": "SparseDFlash",
+    "title": "SparseDFlash: Dynamic Context Retrieval for Long-Video Speculative Decoding",
+    "dateLabel": "2026-12-18",
+    "affiliation": "PYLER",
+    "category": "multimodal",
+    "tags": [
+      "DFlash",
+      "长视频",
+      "多模态",
+      "动态检索",
+      "Hilbert 曲线",
+      "草稿注意力"
+    ],
+    "summary": "保留完整视频上下文，按草拟轮动态取用相关视觉块。",
+    "problem": "DFlash 每轮读完整视频历史会拖慢草拟。固定窗口或永久剪枝可能删去后续预测需要的远处事件。",
+    "solution": "按三维 Hilbert 曲线组织时空邻近的视觉 token，每轮筛选相关历史块供草稿注意力读取；保持同一 DFlash 检查点，目标模型照常验证。",
+    "reason": "直接扩展 DFlash 草稿注意力。Qwen3-VL-8B 四项任务平均端到端加速从 1.924× AR 升到 2.269×（T=0），从 1.474× 升到 1.767×（T=1）。纳入多模态长上下文路线。",
+    "date": "2026-12-18",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.30324",
+    "sourceUrl": "https://arxiv.org/abs/2612.30324",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "draftbridge",
+    "name": "DraftBridge",
+    "title": "DraftBridge: Bridging Neural Drafts and Context Reuse for Speculative Decoding",
+    "dateLabel": "2026-12-15",
+    "affiliation": "Shuihua Future (Sichuan) Technology Co., Ltd.",
+    "category": "retrieval-grammar",
+    "tags": [
+      "DFlash",
+      "CaDDTree",
+      "候选树",
+      "上下文检索",
+      "代码编辑"
+    ],
+    "summary": "用神经草稿前缀跨过新写片段，再到上下文中检索长续写。",
+    "problem": "代码编辑常在复制旧内容前先生成几个新 token，直接按当前前缀检索容易失配；单靠神经草稿又无法低成本提出长复用片段。",
+    "solution": "用宿主候选前缀做精确检索，命中后与原候选合成共享前缀树，统一分配验证预算。能命中且宿主草拟开销偏高时，可跳过宿主草拟。",
+    "reason": "与 DFlash、CaDDTree 均有配对实验。Qwen3-8B 的 CanItEdit 上，DFlash 从 7.95× AR 到 10.44×，CaDDTree 从 8.36× 到 10.86×。纳入检索和候选树组合路线，主要收益来自可复用文本。",
+    "date": "2026-12-15",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.23924",
+    "sourceUrl": "https://arxiv.org/abs/2612.23924",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "solospec",
+    "name": "SoloSpec",
+    "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+    "dateLabel": "2026-12-14",
+    "affiliation": "NVIDIA",
+    "category": "rejected-state-reuse",
+    "tags": [
+      "DFlash2",
+      "DSpark",
+      "预测携带",
+      "LiteTree",
+      "期望接受长度",
+      "单次前向"
+    ],
+    "summary": "用同一目标模型切换出扩散草稿，并把验证时计算的未用预测分布带入下一块。",
+    "problem": "外置块草稿器增加权重和草稿缓存。拒绝后缀中目标已算出的分布常被丢弃，下一轮要重新草拟。",
+    "solution": "训练轻量适配器复用目标主干进行扩散草拟，用被拒位置的验证分布初始化新草稿，以期望接受长度训练，并用 LiteTree 重排候选；单次前向版本合并相邻草拟与验证。",
+    "reason": "主实验对比 DFlash／DFlash2、DSpark 和 MTP。Qwen3.8-27B 在 RTX PRO 6000 的四组测试中，双次前向平均 3.07× AR，单次前向 3.15×。纳入跨轮复用和草拟验证重叠路线，收益依赖适配器与硬件。",
+    "date": "2026-12-14",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.23239",
+    "sourceUrl": "https://arxiv.org/abs/2612.23239",
+    "code": [
+      {
+        "repo": "NVlabs/SoloSpec",
+        "url": "https://github.com/NVlabs/SoloSpec",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/NVlabs/SoloSpec",
+        "checkedAt": "2026-12-22"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-22"
   }
 ]

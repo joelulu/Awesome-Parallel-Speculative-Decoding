@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-126 个方法 · 148 条已核验关系 · 134 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-19
+129 个方法 · 153 条已核验关系 · 137 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-22
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -47,7 +47,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-generation"></div>
 
-## 📘 草稿怎么生成 (52)
+## 📘 草稿怎么生成 (53)
 
 <div id="draft-architecture"></div>
 
@@ -127,7 +127,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="retrieval-grammar"></div>
 
-### 检索与语法辅助 · Retrieval & Grammar (3)
+### 检索与语法辅助 · Retrieval & Grammar (4)
 
 > 用上下文 n-gram 检索或确定性语法约束替代无效 mask，减少可预知 token 的草拟与验证开销
 
@@ -136,6 +136,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**Hybrid Spark**] Adaptive Speculative Decoding That Lets the Content Choose the Drafter (@Cohere) | 根据当前生成内容在 DSpark 神经草稿器与免模型 n-gram 检索草稿器之间自适应切换，兼顾泛化与复制场景。 | [[paper]](https://arxiv.org/abs/2611.05611) | — |
 | 2026.11 | [**CoPyro** ★] Feeding Copy Proposals to Parallel Drafters (@南航) | 用 n-gram 检索出的续写替代部分 mask，由并行草稿模型筛改候选。 | [[paper]](https://arxiv.org/abs/2611.27217) | — |
 | 2026.11 | [**Grammar-as-a-Draft** ★] More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs (@Google) | 把语法唯一确定的 token 加进草稿行，验证时不为这些位置计算 logits。 | [[paper]](https://arxiv.org/abs/2611.28349) | — |
+| 2026.12 | [**DraftBridge**] DraftBridge: Bridging Neural Drafts and Context Reuse for Speculative Decoding (@水华未来（四川）) | 用神经草稿前缀跨过新写片段，再到上下文中检索长续写。 | [[paper]](https://arxiv.org/abs/2612.23924) | — |
 
 <div id="draft-training"></div>
 
@@ -181,11 +182,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="cross-round-loop"></div>
 
-## 📕 跨轮复用与循环 (11)
+## 📕 跨轮复用与循环 (12)
 
 <div id="rejected-state-reuse"></div>
 
-### 被拒状态复用 · Rejected State Reuse (4)
+### 被拒状态复用 · Rejected State Reuse (5)
 
 > 回收上一轮已计算但被拒绝的 verifier 隐藏状态，作为下一轮草稿的条件或移位锚点
 
@@ -195,6 +196,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.09 | [**DFlow** ★] Enabling Verifier Information Flow in Block Diffusion Speculative Decoding (@北大) | 复用 first rejection 后的 target verifier hidden states，让上一轮验证信息继续指导下一轮 block drafting。 | [[paper]](https://arxiv.org/abs/2609.06498) | — |
 | 2026.09 | [**Carryover Drafting** ★] Recycling Rejected States for Speculative Decoding (@NAVER) | 把 target verification 已计算但被拒绝的 hidden states 作为临时 KV context 交给下一轮 drafter。 | [[paper]](https://arxiv.org/abs/2609.14717) | — |
 | 2026.10 | [**ReAnchor**] Reusing Rejected Verifier States for Diffusion Drafting (@KAIST) | 将被拒后缀的 verifier hidden 用作移位锚点，免训练地重新起草和延长候选。 | [[paper]](https://arxiv.org/abs/2610.26531) | — |
+| 2026.12 | [**SoloSpec**] SoloSpec: Turning Any LLM into Its Own Diffusion Drafter (@NVIDIA) | 用同一目标模型切换出扩散草稿，并把验证时计算的未用预测分布带入下一块。 | [[paper]](https://arxiv.org/abs/2612.23239) | [[code]](https://github.com/NVlabs/SoloSpec) |
 
 <div id="macro-parallel-loop"></div>
 
@@ -260,7 +262,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="special-multimodal"></div>
 
-## 📓 特殊模型与多模态 (13)
+## 📓 特殊模型与多模态 (14)
 
 <div id="looped-transformer"></div>
 
@@ -278,7 +280,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="multimodal"></div>
 
-### 多模态 · Multimodal (8)
+### 多模态 · Multimodal (9)
 
 > 将并行块扩散投机解码扩展至 VLM、文档 OCR 与自动驾驶 VLA 场景
 
@@ -292,6 +294,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**VisHead-Spec**] Head-Routed Visual Attention for Multimodal Speculative Decoding (@Meta) | 仅让多模态草稿器中少量固定 KV 头读取目标顶层视觉特征，其余头只看文本，显著降低高并发 VLM 草拟开销。 | [[paper]](https://arxiv.org/abs/2611.21839) | — |
 | 2026.12 | [**LinearSpec**] Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models (@Meta) | 直接读取混合 VLM 已缓存的 Gated DeltaNet 状态和目标注意力 KV，省去独立草稿 KV 与草稿 prefill。 | [[paper]](https://arxiv.org/abs/2612.02985) | — |
 | 2026.12 | [**VistaSpec**] Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents (@中科院信工所) | 按轮压缩草稿上下文，再校正历史图像导致的目标隐藏特征漂移。 | [[paper]](https://arxiv.org/abs/2612.14598) | [[code]](https://github.com/Senmo996/VistaSpec-official-code) |
+| 2026.12 | [**SparseDFlash**] SparseDFlash: Dynamic Context Retrieval for Long-Video Speculative Decoding (@PYLER) | 保留完整视频上下文，按草拟轮动态取用相关视觉块。 | [[paper]](https://arxiv.org/abs/2612.30324) | — |
 
 <div id="other-group"></div>
 
@@ -329,6 +332,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 日期 | 方法 | 它解决的问题 |
 |---|---|---|
+| 12-22 | [SparseDFlash、DraftBridge、SoloSpec 与 SGLang](daily/2026-12-22.md) | 长视频动态检索、神经草稿续写、跨轮预测复用 |
 | 12-19 | [DSpruce、Ocyroe、ReTree、SpeCo 与 DFusion](daily/2026-12-19.md) | 短名单纠偏、长程树验证、分支复用、在线共训与特征融合 |
 | 12-16 | [DSparse、PivotDraft、BudgetSpec 与 Millrace](daily/2026-12-16.md) | 块共享稀疏草拟、同轮扩树、高并发预算与特征流水线 |
 | 12-13 | [HiDraft、VistaSpec、Packed-SS 与 E2E-TV](daily/2026-12-13.md) | 远端草稿页、多轮特征校正、单调用调度和接受感知训练 |
@@ -347,7 +351,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：126 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、153 条关系、134 组基准对照、45 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：129 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、158 条关系、137 组基准对照、46 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |

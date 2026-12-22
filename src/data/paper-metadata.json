@@ -2066,5 +2066,58 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.23699v1",
     "thumbnail": "papers/dfusion.jpg",
     "fetchedAt": "2026-12-19"
+  },
+  "sparse-dflash": {
+    "sourceUrl": "https://arxiv.org/abs/2612.30324",
+    "status": "fetched",
+    "title": "SparseDFlash: Dynamic Context Retrieval for Long-Video Speculative Decoding",
+    "authors": [
+      "Won Young Jhoo",
+      "Youngjae Cho",
+      "Jongsuk Kim"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.30324v1",
+    "thumbnail": "papers/sparse-dflash.jpg",
+    "fetchedAt": "2026-12-22"
+  },
+  "draftbridge": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23924",
+    "status": "fetched",
+    "title": "DraftBridge: Bridging Neural Drafts and Context Reuse for Speculative Decoding",
+    "authors": [
+      "Steven Lee",
+      "Xudong Yang",
+      "Yurun Miao",
+      "Gang Kou",
+      "Jiang Zhu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.23924v1",
+    "thumbnail": "papers/draftbridge.jpg",
+    "fetchedAt": "2026-12-22"
+  },
+  "solospec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.23239",
+    "status": "fetched",
+    "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+    "authors": [
+      "Pavlo Molchanov",
+      "Ali Taghibakhshi",
+      "Gongfan Fang",
+      "Yonggan Fu",
+      "Shih-Yang Liu",
+      "Jindong Jiang",
+      "Lexington Whalen",
+      "Ruisi Cai",
+      "Marianne Arriola",
+      "Pin-Jui Ku",
+      "Hao Guo",
+      "Chenhan Yu",
+      "Nicolai Oswald",
+      "Andrii Skliar",
+      "Jan Kautz"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.23239v1",
+    "thumbnail": "papers/solospec.jpg",
+    "fetchedAt": "2026-12-22"
   }
 }

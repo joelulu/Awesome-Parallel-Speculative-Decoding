@@ -1222,5 +1222,45 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2612.26162v1#page=5",
     "note": "Qwen3-4B／8B 的 Ocyroe 草稿器从 Domino 初始化，再做双头蒸馏。"
+  },
+  {
+    "source": "dflash",
+    "target": "sparse-dflash",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.30324v1#page=7",
+    "note": "同草稿权重、同目标验证，更换为动态检索的视觉草稿注意力。"
+  },
+  {
+    "source": "dflash",
+    "target": "draftbridge",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23924v1#page=5",
+    "note": "表 1 对比原始 DFlash 和加上检索与共享验证预算后的版本。"
+  },
+  {
+    "source": "caddtree",
+    "target": "draftbridge",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23924v1#page=5",
+    "note": "表 1 对比原始 CaDDTree 和加上检索与共享验证预算后的版本。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "solospec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23239v1#page=8",
+    "note": "同为块并行草拟。Qwen3.8 使用外置 DFlash2 对照，SoloSpec 则复用目标主干。"
+  },
+  {
+    "source": "dflow",
+    "target": "solospec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.23239v1#page=19",
+    "note": "附录 A 比对验证信息跨轮使用：SoloSpec 带入目标预测分布，DFlow 复用验证状态。"
   }
 ]
