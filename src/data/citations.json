@@ -84,5 +84,15 @@
   {"source":"solospec","target":"dflash","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
   {"source":"solospec","target":"dflash-2","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
   {"source":"solospec","target":"dspark","role":"实验对照","location":"§4、图 5","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=8","note":"配对比较已发布的外置草稿器，按模型分别报告。"},
-  {"source":"solospec","target":"dflow","role":"技术背景","location":"附录 A","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=19","note":"列为跨轮使用验证信息的并行草稿相关工作。"}
+  {"source":"solospec","target":"dflow","role":"技术背景","location":"附录 A","evidenceUrl":"https://arxiv.org/pdf/2612.23239v1#page=19","note":"列为跨轮使用验证信息的并行草稿相关工作。"},
+  {"source":"draftport","target":"dflash","role":"技术组合","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.39087v1#page=6","note":"复用已训练草稿并在异族目标上校准。"},
+  {"source":"draftport","target":"dflash-2","role":"技术组合","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.39087v1#page=6","note":"复用已训练草稿并在异族目标上校准。"},
+  {"source":"draftport","target":"dspark","role":"技术组合","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.39087v1#page=6","note":"复用已训练草稿并在异族目标上校准。"},
+  {"source":"pastree","target":"dflash-2","role":"技术组合与实验对照","location":"§5、图 7","evidenceUrl":"https://arxiv.org/pdf/2612.38485v1#page=8","note":"线性基线，并复用其条件打分。"},
+  {"source":"pastree","target":"ddtree","role":"实验对照","location":"§5、图 7","evidenceUrl":"https://arxiv.org/pdf/2612.38485v1#page=8","note":"同类树选取与验证对照。"},
+  {"source":"dash","target":"dflash-2","role":"技术继承与实验对照","location":"表 2","evidenceUrl":"https://arxiv.org/pdf/2612.38234v1#page=10","note":"公开 DFlash2 草稿检查点和 DASH 在同一目标上比较。"},
+  {"source":"fusespec","target":"dflash","role":"实验对照","location":"§5、图 6","evidenceUrl":"https://arxiv.org/pdf/2612.37709v1#page=11","note":"SPEED-Bench 外置草稿对照。"},
+  {"source":"fusespec","target":"dspark","role":"实验对照","location":"§5、图 6","evidenceUrl":"https://arxiv.org/pdf/2612.37709v1#page=11","note":"SPEED-Bench 外置草稿对照。"},
+  {"source":"2dsd","target":"dflash","role":"技术组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.35772v1#page=6","note":"并行草稿宿主，也是单独对照。"},
+  {"source":"2dsd","target":"loopspec","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.35772v1#page=6","note":"循环模型投机对照。"}
 ]

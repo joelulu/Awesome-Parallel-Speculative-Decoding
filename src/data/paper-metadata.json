@@ -2119,5 +2119,87 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.23239v1",
     "thumbnail": "papers/solospec.jpg",
     "fetchedAt": "2026-12-22"
+  },
+  "draftport": {
+    "sourceUrl": "https://arxiv.org/abs/2612.39087",
+    "status": "fetched",
+    "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+    "authors": [
+      "Kai Syun Hou",
+      "James Kwok"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.39087v1",
+    "thumbnail": "papers/draftport.jpg",
+    "fetchedAt": "2026-12-25"
+  },
+  "pastree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.38485",
+    "status": "fetched",
+    "title": "PASTree: Pairwise-Scored Tree-Based Speculative Decoding for Block-Parallel Drafters",
+    "authors": [
+      "Soohyun Cha",
+      "Joonseok Oh",
+      "Jungwon Lee",
+      "Eunji Jeong",
+      "Jijoong Moon"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.38485v1",
+    "thumbnail": "papers/pastree.jpg",
+    "fetchedAt": "2026-12-25"
+  },
+  "dash": {
+    "sourceUrl": "https://arxiv.org/abs/2612.38234",
+    "status": "fetched",
+    "title": "DASH: Drafting from Activations and State of Hybrids",
+    "authors": [
+      "Wentao Lu",
+      "Li Wan",
+      "Jesse Clark"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.38234v1",
+    "thumbnail": "papers/dash.jpg",
+    "fetchedAt": "2026-12-25"
+  },
+  "fusespec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.37709",
+    "status": "fetched",
+    "title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+    "authors": [
+      "Marianne Arriola",
+      "Yonggan Fu",
+      "Nicolai Oswald",
+      "Jindong Jiang",
+      "Nima Fathi",
+      "Shih-Yang Liu",
+      "Qi Cheng",
+      "Ali Taghibakhshi",
+      "Rui Pan",
+      "Xin Li",
+      "Volodymyr Kuleshov",
+      "Pavlo Molchanov"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.37709v1",
+    "thumbnail": "papers/fusespec.jpg",
+    "fetchedAt": "2026-12-25"
+  },
+  "2dsd": {
+    "sourceUrl": "https://arxiv.org/abs/2612.35772",
+    "status": "fetched",
+    "title": "2DSD: Two-Dimensional Speculative Decoding for Looped Language Models",
+    "authors": [
+      "Minseo Kim",
+      "Arnav Chavan",
+      "Minhyuk Seo",
+      "Yuezhou Hu",
+      "Minjae Lee",
+      "Wonjun Kang",
+      "Michael W. Mahoney",
+      "Kurt Keutzer",
+      "Coleman Hooper",
+      "Amir Gholami"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.35772v1",
+    "thumbnail": "papers/2dsd.jpg",
+    "fetchedAt": "2026-12-25"
   }
 }

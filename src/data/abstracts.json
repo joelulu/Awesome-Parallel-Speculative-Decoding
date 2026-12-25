@@ -772,5 +772,35 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-22",
     "text": "SoloSpec 用轻量适配器让目标主干生成块草稿，与无适配器的目标验证共享权重。在下一轮利用未提交位置的目标预测，配合期望接受长度训练与 LiteTree 候选重排。论文另训练单次前向版本，在验证当前候选时生成下一块；使用低精度草稿时仍由原目标执行精确验证。"
+  },
+  "draftport": {
+    "sourceUrl": "https://arxiv.org/abs/2612.39087",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-25",
+    "text": "DraftPort 冻结现成并行草稿器，用少量配对样本学习新目标与原目标隐藏特征间的仿射映射。跨分词器时按共同文本的字符末位对齐训练样本，并把草稿翻回目标词表；确定性候选使验证可定义精确的提议分布。"
+  },
+  "pastree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.38485",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-25",
+    "text": "PASTree 利用块并行草稿器已经能提供的相邻 token 对分数，无需额外训练即可按路径构建候选树。验证阶段利用树拓扑改善 attention 与 GDN 操作，论文分别对比仅替换选树策略和同时采用验证内核的版本。"
+  },
+  "dash": {
+    "sourceUrl": "https://arxiv.org/abs/2612.38234",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-25",
+    "text": "DASH 为混合注意力与 Gated DeltaNet 的目标模型设计块草稿器。草稿器同时接收目标隐藏激活、GDN 循环状态和上一轮被拒位置的目标特征，经过两次共享权重的草拟与低秩修正，再用学习型选择器构建验证树。"
+  },
+  "fusespec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.37709",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-25",
+    "text": "FuseSpec 让冻结的目标模型同时承担两项工作：严格验证当前草稿与对下一轮位置并行起草。微验证器用已有草稿侧特征提前选择少数前缀，最终输出仍由原始目标分布决定。论文比较 DFlash、DSpark 等外置草稿器及顺序自草拟。"
+  },
+  "2dsd": {
+    "sourceUrl": "https://arxiv.org/abs/2612.35772",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-25",
+    "text": "2DSD 在循环模型的 token 轴和计算深度轴上安排投机，复用早期循环结果起草多 token，在后续循环执行中完成验证。文中还讨论经过自蒸馏的末轮 KV 共用，以压缩循环状态存储；精确验证针对实际服务的目标配置。"
   }
 }

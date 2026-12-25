@@ -1262,5 +1262,85 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2612.23239v1#page=19",
     "note": "附录 A 比对验证信息跨轮使用：SoloSpec 带入目标预测分布，DFlow 复用验证状态。"
+  },
+  {
+    "source": "dflash",
+    "target": "draftport",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.39087v1#page=6",
+    "note": "Ministral 表 1 以同一迁移方案分别适配 Qwen3-4B 的 dflash 草稿。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "draftport",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.39087v1#page=6",
+    "note": "Ministral 表 1 以同一迁移方案分别适配 Qwen3-4B 的 dflash-2 草稿。"
+  },
+  {
+    "source": "dspark",
+    "target": "draftport",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.39087v1#page=6",
+    "note": "Ministral 表 1 以同一迁移方案分别适配 Qwen3-4B 的 dspark 草稿。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "pastree",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.38485v1#page=4",
+    "note": "用 DFlash2 路径选择器的相邻 token 打分改进树节点排序。"
+  },
+  {
+    "source": "ddtree",
+    "target": "pastree",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.38485v1#page=2",
+    "note": "与按位置边缘分数选树的 DDTree 对照，改用条件近似。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "dash",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.38234v1#page=3",
+    "note": "扩充 DFlash2 草拟器的输入，读取目标 GDN 状态并携带拒绝位置激活。"
+  },
+  {
+    "source": "dspark",
+    "target": "fusespec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.37709v1#page=11",
+    "note": "论文用 DSpark 作吞吐对照；FuseSpec 改用统一权重和同轮多前缀起草。"
+  },
+  {
+    "source": "solospec",
+    "target": "fusespec",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.37709v1#page=22",
+    "note": "论文讨论两种单次前向自草拟对接受前缀的选择差异。"
+  },
+  {
+    "source": "dflash",
+    "target": "2dsd",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.35772v1#page=6",
+    "note": "以 DFlash 作为并行块草稿器，在循环模型增加深度方向调度。"
+  },
+  {
+    "source": "loopspec",
+    "target": "2dsd",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.35772v1#page=6",
+    "note": "同一批循环模型上的早退出草拟基线。"
   }
 ]

@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "DraftPort 草稿迁移、PASTree 条件选树、DASH 状态融合、FuseSpec 并行验证与 2DSD",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-25.md",
+    "items": [
+      {
+        "title": "DraftPort",
+        "summary": "通过小规模特征校准，把现成 DFlash 草稿器迁移到其他目标模型和分词器。",
+        "sourceUrl": "https://arxiv.org/abs/2612.39087",
+        "methodIds": [
+          "draftport"
+        ]
+      },
+      {
+        "title": "PASTree",
+        "summary": "用相邻 token 对的条件分数构树，并针对树结构优化验证 kernel。",
+        "sourceUrl": "https://arxiv.org/abs/2612.38485",
+        "methodIds": [
+          "pastree"
+        ]
+      },
+      {
+        "title": "DASH",
+        "summary": "同时读目标激活和 GDN 循环状态，并把拒绝位置的目标隐藏状态带入下一轮。",
+        "sourceUrl": "https://arxiv.org/abs/2612.38234",
+        "methodIds": [
+          "dash"
+        ]
+      },
+      {
+        "title": "FuseSpec",
+        "summary": "在同一次目标前向中精确验证当前块，并沿少数可能接受的前缀预草拟下一块。",
+        "sourceUrl": "https://arxiv.org/abs/2612.37709",
+        "methodIds": [
+          "fusespec"
+        ]
+      },
+      {
+        "title": "2DSD",
+        "summary": "在早期循环层读出 DFlash 块草稿，同时重叠已确认与暂定路径的循环计算。",
+        "sourceUrl": "https://arxiv.org/abs/2612.35772",
+        "methodIds": [
+          "2dsd"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "title": "SparseDFlash 长视频草拟、DraftBridge 检索续写与 SoloSpec 跨轮预测复用",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-22.md",

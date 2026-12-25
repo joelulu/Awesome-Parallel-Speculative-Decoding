@@ -6003,5 +6003,220 @@
     "importanceBasis": "正文与主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "draftport",
+    "name": "DraftPort",
+    "title": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+    "dateLabel": "2026-12-23",
+    "affiliation": "HKUST",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash",
+      "特征对齐",
+      "跨模型复用",
+      "跨 tokenizer"
+    ],
+    "summary": "通过小规模特征校准，把现成 DFlash 草稿器迁移到其他目标模型和分词器。",
+    "problem": "DFlash 草稿依赖特定目标隐藏空间，换模型通常要重新训练；分词差异也使逐 token 配对和验证概率不再直接可用。",
+    "solution": "拟合仿射特征映射，按字符结束位置对齐不同分词。草稿以贪心方式产生确定候选，重分词后用点质量提议分布做随机验证。",
+    "reason": "Qwen3-4B 的 DFlash 迁移至 Ministral-3-14B 后，表 1 贪心和随机采样平均达 2.60×／2.33× AR。论文估算从头训练达到相同速度约需 87 倍校准算力。纳入低成本草稿迁移路线。",
+    "date": "2026-12-23",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.39087",
+    "sourceUrl": "https://arxiv.org/abs/2612.39087",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "pastree",
+    "name": "PASTree",
+    "title": "PASTree: Pairwise-Scored Tree-Based Speculative Decoding for Block-Parallel Drafters",
+    "dateLabel": "2026-12-23",
+    "affiliation": "Samsung Research",
+    "category": "tree-search",
+    "tags": [
+      "DFlash2",
+      "DDTree",
+      "候选树",
+      "相邻 token 对",
+      "Gated DeltaNet",
+      "SGLang"
+    ],
+    "summary": "用相邻 token 对的条件分数构树，并针对树结构优化验证 kernel。",
+    "problem": "只按边缘概率构树会忽略前一个 token 对后续选择的影响；即使树的接受长度增加，验证 attention 和 GDN 开销仍可能抵消收益。",
+    "solution": "直接复用块草稿已有的相邻 token 打分模块近似条件概率。SGLang 验证重用树的拓扑信息，分别优化注意力掩码和 GDN 状态更新。",
+    "reason": "图 7 的主实验相对 DFlash2 线性链与 DDTree 分别平均快 1.17× 和 1.14×。纳入候选搜索与验证内核路线；收益取决于树宽、上下文和硬件。",
+    "date": "2026-12-23",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.38485",
+    "sourceUrl": "https://arxiv.org/abs/2612.38485",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "dash",
+    "name": "DASH",
+    "title": "DASH: Drafting from Activations and State of Hybrids",
+    "dateLabel": "2026-12-23",
+    "affiliation": "Celeris",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash2",
+      "Gated DeltaNet",
+      "目标隐藏状态",
+      "拒绝位置复用",
+      "候选树"
+    ],
+    "summary": "同时读目标激活和 GDN 循环状态，并把拒绝位置的目标隐藏状态带入下一轮。",
+    "problem": "混合目标模型的上下文部分存在 GDN 循环状态中，单靠目标各层隐藏激活可能漏掉这部分信息。",
+    "solution": "以 DFlash2 为起点，联合条件化目标激活和四个深度的 GDN 状态，加入共享权重的第二次草拟、低秩 logits 纠偏、拒绝位置携带与树选择器。",
+    "reason": "Qwen3.8-27B 关闭思考时，14 项基准的平均每轮接受长度为 7.07，对比 DFlash2 的 4.37。纳入混合模型特征融合和跨轮复用路线。当前主要证据是贪心接受长度。作者将逐 token 差异归于 BF16 近似并列，实际吞吐仍需验证。",
+    "date": "2026-12-23",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "tree"
+      ],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.38234",
+    "sourceUrl": "https://arxiv.org/abs/2612.38234",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "fusespec",
+    "name": "FuseSpec",
+    "title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+    "dateLabel": "2026-12-22",
+    "affiliation": "NVIDIA / Cornell Tech",
+    "category": "macro-parallel-loop",
+    "tags": [
+      "DSpark",
+      "DFlash",
+      "自投机",
+      "LoRA",
+      "草拟验证重叠",
+      "micro-verifier"
+    ],
+    "summary": "在同一次目标前向中精确验证当前块，并沿少数可能接受的前缀预草拟下一块。",
+    "problem": "串行等待验证会留下空档；若为每种可能接受长度提前起草，又会浪费算力。",
+    "solution": "复用草稿置信度等特征，用轻量 micro-verifier 估计各位置的接受概率，只为选出的临时前缀并行调用 LoRA 草拟；由原目标验证决定提交结果。",
+    "reason": "论文在 8B–27B 目标的 SPEED-Bench 上报告，平均解码速度较 DSpark 提高 30–51%。纳入草拟与验证重叠路线，需结合误判造成的额外草稿开销评估。",
+    "date": "2026-12-22",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.37709",
+    "sourceUrl": "https://arxiv.org/abs/2612.37709",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "2dsd",
+    "name": "2DSD",
+    "title": "2DSD: Two-Dimensional Speculative Decoding for Looped Language Models",
+    "dateLabel": "2026-11-19",
+    "affiliation": "UC Berkeley",
+    "category": "looped-transformer",
+    "tags": [
+      "DFlash",
+      "LoopSpec",
+      "循环语言模型",
+      "提前草拟",
+      "跨循环执行"
+    ],
+    "summary": "在早期循环层读出 DFlash 块草稿，同时重叠已确认与暂定路径的循环计算。",
+    "problem": "循环模型每生成一个 token 都需多次读权重和 KV；仅沿 token 维度做块草拟，无法利用循环深度上的执行机会。",
+    "solution": "结合早期循环读出与分阶段块验证。可选的末轮 KV 共用结合轻量蒸馏，减少多循环读取；精确性以同配置的服务模型为参照。",
+    "reason": "原文用 DFlash 做实验草稿器。Ouro-2.6B-Thinking 贪心表 1 为 7.64× 原生 AR，DFlash 为 4.70×。纳入循环模型方向；带 KV 共用的配置需单独评估模型质量。",
+    "date": "2026-11-19",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [
+        "loop"
+      ],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.35772",
+    "sourceUrl": "https://arxiv.org/abs/2612.35772",
+    "code": [
+      {
+        "repo": "SqueezeAILab/2DSD",
+        "url": "https://github.com/SqueezeAILab/2DSD",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/SqueezeAILab/2DSD",
+        "checkedAt": "2026-12-25"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-25"
   }
 ]
