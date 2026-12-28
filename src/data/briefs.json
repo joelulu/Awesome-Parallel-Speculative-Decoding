@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "TorchSpec 草稿训练、PlateauTree 昇腾验证、Uno-Half 自草拟与 DFly2",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-28.md",
+    "items": [
+      {
+        "title": "TorchSpec",
+        "summary": "拆分目标推理和草稿训练 GPU 池，以有界内存流转长序列隐藏状态。",
+        "sourceUrl": "https://arxiv.org/abs/2612.40677",
+        "methodIds": [
+          "torchspec"
+        ]
+      },
+      {
+        "title": "PlateauTree",
+        "summary": "让树预算贴合昇腾矩阵算子的低延迟区间，并把验证与缓存提交放进静态图。",
+        "sourceUrl": "https://arxiv.org/abs/2612.40521",
+        "methodIds": [
+          "plateautree"
+        ]
+      },
+      {
+        "title": "Uno-Half",
+        "summary": "把 Uno 自草拟适配到 GDN 混合模型，再把草稿侧计算裁到半深度。",
+        "sourceUrl": "https://arxiv.org/abs/2612.33910",
+        "methodIds": [
+          "uno-half"
+        ]
+      },
+      {
+        "title": "DFly2",
+        "summary": "草稿层同时复用目标稀疏注意力的 KV 与索引器选定位置，省掉独立草稿 KV。",
+        "sourceUrl": "https://arxiv.org/abs/2611.34776",
+        "methodIds": [
+          "dfly-2"
+        ]
+      },
+      {
+        "title": "AngelSpec 发布 DFly2.1 训练代码",
+        "summary": "Hy4.1 flash 的草稿训练方案公开。",
+        "sourceUrl": "https://github.com/Tencent/AngelSpec#news",
+        "methodIds": []
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "title": "DraftPort 草稿迁移、PASTree 条件选树、DASH 状态融合、FuseSpec 并行验证与 2DSD",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-25.md",

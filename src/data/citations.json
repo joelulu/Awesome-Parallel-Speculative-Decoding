@@ -94,5 +94,11 @@
   {"source":"fusespec","target":"dflash","role":"实验对照","location":"§5、图 6","evidenceUrl":"https://arxiv.org/pdf/2612.37709v1#page=11","note":"SPEED-Bench 外置草稿对照。"},
   {"source":"fusespec","target":"dspark","role":"实验对照","location":"§5、图 6","evidenceUrl":"https://arxiv.org/pdf/2612.37709v1#page=11","note":"SPEED-Bench 外置草稿对照。"},
   {"source":"2dsd","target":"dflash","role":"技术组合与实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.35772v1#page=6","note":"并行草稿宿主，也是单独对照。"},
-  {"source":"2dsd","target":"loopspec","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.35772v1#page=6","note":"循环模型投机对照。"}
+  {"source":"2dsd","target":"loopspec","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.35772v1#page=6","note":"循环模型投机对照。"},
+  {"source":"torchspec","target":"dflash-2","role":"实测宿主","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.40677v1#page=8","note":"发布草稿检查点接受长度及吞吐。"},
+  {"source":"torchspec","target":"dspark","role":"实测宿主","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.40677v1#page=8","note":"发布草稿检查点接受长度及吞吐。"},
+  {"source":"plateautree","target":"dflash-2","role":"技术组合与实验对照","location":"表 5","evidenceUrl":"https://arxiv.org/pdf/2612.40521v1#page=12","note":"同草稿对照不同验证与预算方式。"},
+  {"source":"uno-half","target":"dflash-2","role":"实验对照","location":"表 1–2","evidenceUrl":"https://arxiv.org/pdf/2612.33910v1#page=10","note":"公开草稿检查点与 Uno 的不同深度和服务配置对照。"},
+  {"source":"dfly-2","target":"dspark","role":"实验对照","location":"图 7","evidenceUrl":"https://arxiv.org/pdf/2611.34776v1#page=15","note":"匹配单用户速度，比较总吞吐。"},
+  {"source":"dfly-2","target":"dflash","role":"实验对照","location":"图 1、表 6–9","evidenceUrl":"https://arxiv.org/pdf/2611.34776v1#page=2","note":"比较接受长度与解码速度。"}
 ]

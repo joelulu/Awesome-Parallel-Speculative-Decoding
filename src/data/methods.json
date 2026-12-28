@@ -6218,5 +6218,214 @@
     "importanceBasis": "正文与主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "torchspec",
+    "name": "TorchSpec",
+    "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+    "dateLabel": "2026-12-24",
+    "affiliation": "LightSeek Foundation",
+    "category": "training-objective",
+    "tags": [
+      "DFlash2",
+      "DSpark",
+      "草稿训练",
+      "解耦 GPU 池",
+      "目标隐藏状态",
+      "Mooncake"
+    ],
+    "summary": "拆分目标推理和草稿训练 GPU 池，以有界内存流转长序列隐藏状态。",
+    "problem": "长序列训练要么把巨量目标状态落盘，要么与大目标模型共享 GPU，显存和目标计算供给都可能限制训练。",
+    "solution": "独立扩缩容目标推理池与草稿训练池，经共享存储传送状态。多轮训练可先采集再回放，控制活跃状态的内存占用。",
+    "reason": "用该框架训练到 64K 的 Kimi-K3 草稿。DSpark 单次训练约处理 21.8 亿输入 token、耗时约 1100 GPU 小时。DFlash2 成品相对无投机吞吐在并发 1／32 为 2.10×／1.16×。纳入草稿训练基础设施路线。",
+    "date": "2026-12-24",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.40677",
+    "sourceUrl": "https://arxiv.org/abs/2612.40677",
+    "code": [
+      {
+        "repo": "lightseekorg/TorchSpec",
+        "url": "https://github.com/lightseekorg/TorchSpec",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/lightseekorg/TorchSpec",
+        "checkedAt": "2026-12-28"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "plateautree",
+    "name": "PlateauTree",
+    "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+    "dateLabel": "2026-12-24",
+    "affiliation": "Huawei R&D",
+    "category": "tree-search",
+    "tags": [
+      "DFlash2",
+      "vLLM Ascend",
+      "Ascend 950DT",
+      "静态图",
+      "候选树",
+      "GDN"
+    ],
+    "summary": "让树预算贴合昇腾矩阵算子的低延迟区间，并把验证与缓存提交放进静态图。",
+    "problem": "增加树节点可拉长接受路径，但跨过矩阵分块阈值会陡增延迟；分支状态保存也可能耗尽 HBM。",
+    "solution": "按实测硬件台阶限树预算，低置信时启用梳状分支。用只读 Split-KV、接受后再提交和片上 GDN 验证减少内存开销，并用 Triton 融合树构建。",
+    "reason": "可直接组合 DFlash2。Muse Glimmer 1.5 30B、Ascend 950DT 上，GSM8K 贪心并发 16 时较线性 DFlash2 吞吐提高 14.9%。纳入硬件感知树预算路线，阈值随硬件、模型与批量变化。",
+    "date": "2026-12-24",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "training_free",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "tree",
+        "verify_only_dynamic"
+      ],
+      "backbones": [],
+      "engineering": [
+        "vllm"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.40521",
+    "sourceUrl": "https://arxiv.org/abs/2612.40521",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "uno-half",
+    "name": "Uno-Half",
+    "title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
+    "dateLabel": "2026-12-21",
+    "affiliation": "Celeris",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash2",
+      "LoRA",
+      "混合模型",
+      "Gated DeltaNet",
+      "自草拟",
+      "草稿深度"
+    ],
+    "summary": "把 Uno 自草拟适配到 GDN 混合模型，再把草稿侧计算裁到半深度。",
+    "problem": "GDN 循环状态使原 Uno 的掩码训练失效；全深自草拟虽能提高接受长度，读取权重和层间成本会拖慢生成。",
+    "solution": "训练时为不同块重建相应循环状态并向量化；vLLM 验证避免保存每个草稿 token 的完整状态。草稿侧用学习出的映射裁半深，并合并 LoRA 后低精度运行。",
+    "reason": "H200 单请求、贪心和思考开启时，Uno-Half 比发布版 DFlash2 快 9.6%，达到约 3.6× AR；并发增加后优势消失。纳入混合架构自草拟路线，重点关注草稿成本。",
+    "date": "2026-12-21",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "greedy_only_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "vllm",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.33910",
+    "sourceUrl": "https://arxiv.org/abs/2612.33910",
+    "code": [
+      {
+        "repo": "ai-celeris/vllm-uno",
+        "url": "https://github.com/ai-celeris/vllm-uno",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/ai-celeris/vllm-uno",
+        "checkedAt": "2026-12-28"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "dfly-2",
+    "name": "DFly2",
+    "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+    "dateLabel": "2026-11-25",
+    "affiliation": "Tencent",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "目标 KV",
+      "Index Sharing",
+      "稀疏注意力",
+      "长上下文"
+    ],
+    "summary": "草稿层同时复用目标稀疏注意力的 KV 与索引器选定位置，省掉独立草稿 KV。",
+    "problem": "原 DFlash／DSpark 草稿需要独立全量或滑窗缓存。长上下文中这会增加预填充和显存成本，滑窗也可能遗漏远端证据。",
+    "solution": "草稿层配对目标稀疏层，直接读取已缓存的 KV 和该层索引器的 top-k 位置，同时保留近端窗口，并训练块内校正头。",
+    "reason": "DS-V4.1-Flash 高并发、贪心且单用户解码速度匹配时，CodeSpan 64K 与 SWE 64K 相对 DSpark 的总吞吐高 62%／81%。纳入目标稀疏性复用路线；依赖目标架构和专用草稿训练。",
+    "date": "2026-11-25",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "no_draft_kv"
+      ],
+      "backbones": [],
+      "engineering": [
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2611.34776",
+    "sourceUrl": "https://arxiv.org/abs/2611.34776",
+    "code": [
+      {
+        "repo": "Tencent/AngelSpec",
+        "url": "https://github.com/Tencent/AngelSpec",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/Tencent/AngelSpec",
+        "checkedAt": "2026-12-28"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-28"
   }
 ]

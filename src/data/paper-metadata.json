@@ -2201,5 +2201,69 @@
     "pdfUrl": "https://arxiv.org/pdf/2612.35772v1",
     "thumbnail": "papers/2dsd.jpg",
     "fetchedAt": "2026-12-25"
+  },
+  "torchspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.40677",
+    "status": "fetched",
+    "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+    "authors": [
+      "Yubo Wang",
+      "Yinghui Liu",
+      "Qingyang Wu",
+      "Doğaç Eldenk",
+      "Yineng Zhang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.40677v1",
+    "thumbnail": "papers/torchspec.jpg",
+    "fetchedAt": "2026-12-28"
+  },
+  "plateautree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.40521",
+    "status": "fetched",
+    "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+    "authors": [
+      "Ahmet Emin Yetkin",
+      "Huang Zijun",
+      "Li Jinxi"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.40521v1",
+    "thumbnail": "papers/plateautree.jpg",
+    "fetchedAt": "2026-12-28"
+  },
+  "uno-half": {
+    "sourceUrl": "https://arxiv.org/abs/2612.33910",
+    "status": "fetched",
+    "title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
+    "authors": [
+      "Li Wan",
+      "Wentao Lu",
+      "Jesse Clark"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.33910v1",
+    "thumbnail": "papers/uno-half.jpg",
+    "fetchedAt": "2026-12-28"
+  },
+  "dfly-2": {
+    "sourceUrl": "https://arxiv.org/abs/2611.34776",
+    "status": "fetched",
+    "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+    "authors": [
+      "Hong Liu",
+      "Rui Cen",
+      "Junhan Shi",
+      "Lin Niu",
+      "Runzhi Fan",
+      "Zhaojing Zhou",
+      "Haodi Lei",
+      "Jiebin Zhang",
+      "Saiyong Yang",
+      "Junqiang Zheng",
+      "Zhenghai Xue",
+      "Guanghua Yu",
+      "Jianchen Zhu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2611.34776v1",
+    "thumbnail": "papers/dfly-2.jpg",
+    "fetchedAt": "2026-12-28"
   }
 }

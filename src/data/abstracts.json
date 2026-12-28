@@ -802,5 +802,29 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-25",
     "text": "2DSD 在循环模型的 token 轴和计算深度轴上安排投机，复用早期循环结果起草多 token，在后续循环执行中完成验证。文中还讨论经过自蒸馏的末轮 KV 共用，以压缩循环状态存储；精确验证针对实际服务的目标配置。"
+  },
+  "torchspec": {
+    "sourceUrl": "https://arxiv.org/abs/2612.40677",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-28",
+    "text": "TorchSpec 把冻结目标的前向与草稿优化拆到独立 GPU 池，通过有界状态存储异步传送隐藏特征。论文比较离线全量落盘、共置和解耦方案，训练并发布 Kimi-K3 的几种草稿器。服务测试评估训练所得检查点。"
+  },
+  "plateautree": {
+    "sourceUrl": "https://arxiv.org/abs/2612.40521",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-28",
+    "text": "PlateauTree 为 vLLM-Ascend 构建免训练的树投机执行路径。静态图内按置信度和矩阵算子台阶决定是否扩枝，注意力与 GDN 分别使用适配分支的验证方式。论文对比同草稿的线性基线，以及 GDN 验证内核和状态快照的成本。"
+  },
+  "uno-half": {
+    "sourceUrl": "https://arxiv.org/abs/2612.33910",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-28",
+    "text": "Uno-Half 把低秩自草拟适配到带 48 个 GDN 层的 Qwen3.8-27B。混合感知训练恢复块局部循环状态，部署通过半深草稿与紧凑状态验证降低额外开销。原文分别测量接受长度、单轮成本和并发吞吐。"
+  },
+  "dfly-2": {
+    "sourceUrl": "https://arxiv.org/abs/2611.34776",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-28",
+    "text": "DFly2 将目标稀疏层已选出的历史位置及对应 KV 直接用作草稿注意力上下文。这样既可读取远处证据，也避免给草稿另建缓存或再运行一套索引器。论文对 DeepSeek、GLM 和混元三种目标评估接受长度，在 DS-V4.1-Flash 上进行并发吞吐扫测。"
   }
 }

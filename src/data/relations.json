@@ -1342,5 +1342,61 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2612.35772v1#page=6",
     "note": "同一批循环模型上的早退出草拟基线。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "torchspec",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.40677v1#page=8",
+    "note": "用 TorchSpec 训练并评测 Kimi-K3 草稿。"
+  },
+  {
+    "source": "dspark",
+    "target": "torchspec",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.40677v1#page=8",
+    "note": "用 TorchSpec 训练并评测 Kimi-K3 草稿。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "plateautree",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.40521v1#page=12",
+    "note": "固定 Muse Glimmer 与 DFlash2 草稿，在 vLLM-Ascend 对比梳状树和线性验证。"
+  },
+  {
+    "source": "dflash-2",
+    "target": "uno-half",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.33910v1#page=10",
+    "note": "同一混合目标上的外置块草稿对照。"
+  },
+  {
+    "source": "angelspec",
+    "target": "dfly-2",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.34776v1#page=1",
+    "note": "AngelSpec 新一代 DFly 草稿面向原生稀疏目标，统一共享 KV 和索引位置。"
+  },
+  {
+    "source": "dspark",
+    "target": "dfly-2",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.34776v1#page=15",
+    "note": "在相同单用户速度下测并发吞吐差异。"
+  },
+  {
+    "source": "dflash",
+    "target": "dfly-2",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2611.34776v1#page=8",
+    "note": "论文对比另建草稿 KV 的并行草稿器与复用目标稀疏 KV 的方案。"
   }
 ]
