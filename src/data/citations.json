@@ -100,5 +100,19 @@
   {"source":"plateautree","target":"dflash-2","role":"技术组合与实验对照","location":"表 5","evidenceUrl":"https://arxiv.org/pdf/2612.40521v1#page=12","note":"同草稿对照不同验证与预算方式。"},
   {"source":"uno-half","target":"dflash-2","role":"实验对照","location":"表 1–2","evidenceUrl":"https://arxiv.org/pdf/2612.33910v1#page=10","note":"公开草稿检查点与 Uno 的不同深度和服务配置对照。"},
   {"source":"dfly-2","target":"dspark","role":"实验对照","location":"图 7","evidenceUrl":"https://arxiv.org/pdf/2611.34776v1#page=15","note":"匹配单用户速度，比较总吞吐。"},
-  {"source":"dfly-2","target":"dflash","role":"实验对照","location":"图 1、表 6–9","evidenceUrl":"https://arxiv.org/pdf/2611.34776v1#page=2","note":"比较接受长度与解码速度。"}
+  {"source":"dfly-2","target":"dflash","role":"实验对照","location":"图 1、表 6–9","evidenceUrl":"https://arxiv.org/pdf/2611.34776v1#page=2","note":"比较接受长度与解码速度。"},
+  {"source":"bifocal","target":"dflash","role":"实验对照","location":"表 2","evidenceUrl":"https://arxiv.org/pdf/2612.47059v1#page=6","note":"全私有 KV 对照。"},
+  {"source":"bifocal","target":"hidraft","role":"实验对照","location":"表 2","evidenceUrl":"https://arxiv.org/pdf/2612.47059v1#page=6","note":"检索保留私有草稿 KV 的对照。"},
+  {"source":"bifocal","target":"dfly-2","role":"实验对照","location":"表 2","evidenceUrl":"https://arxiv.org/pdf/2612.47059v1#page=6","note":"目标共享 KV 对照。"},
+  {"source":"dstream","target":"dflash","role":"实验对照","location":"表 1","evidenceUrl":"https://arxiv.org/pdf/2612.46599v1#page=7","note":"论文报告 28 组同块长配对设置。"},
+  {"source":"flashlight","target":"dflash","role":"实验对照","location":"图 6","evidenceUrl":"https://arxiv.org/pdf/2612.46042v1#page=9","note":"同一 W4A4 目标搭配不同精度的对应草稿。"},
+  {"source":"flashlight","target":"dspark","role":"实验对照","location":"图 6","evidenceUrl":"https://arxiv.org/pdf/2612.46042v1#page=9","note":"同一 W4A4 目标搭配不同精度的对应草稿。"},
+  {"source":"lend","target":"dflash","role":"实验对照","location":"表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.45079v1#page=6","note":"原草稿与加装远端读取前后的对照。"},
+  {"source":"lend","target":"dspark","role":"实验对照","location":"表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.45079v1#page=6","note":"原草稿与加装远端读取前后的对照。"},
+  {"source":"lend","target":"longspark","role":"实验对照","location":"表 2–3","evidenceUrl":"https://arxiv.org/pdf/2612.45079v1#page=6","note":"长上下文草稿对照。"},
+  {"source":"dspine-2","target":"dspine","role":"实验对照","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.42290v1#page=10","note":"匹配训练的目标配对基线；H-Spec 在 Qwen3.5-9B 对比。"},
+  {"source":"dspine-2","target":"dfly-2","role":"实验对照","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.42290v1#page=10","note":"匹配训练的目标配对基线；H-Spec 在 Qwen3.5-9B 对比。"},
+  {"source":"dspine-2","target":"dspark","role":"实验对照","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.42290v1#page=10","note":"匹配训练的目标配对基线；H-Spec 在 Qwen3.5-9B 对比。"},
+  {"source":"dspine-2","target":"dflash-2","role":"实验对照","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.42290v1#page=10","note":"匹配训练的目标配对基线；H-Spec 在 Qwen3.5-9B 对比。"},
+  {"source":"dspine-2","target":"h-spec","role":"实验对照","location":"表 3","evidenceUrl":"https://arxiv.org/pdf/2612.42290v1#page=10","note":"匹配训练的目标配对基线；H-Spec 在 Qwen3.5-9B 对比。"}
 ]

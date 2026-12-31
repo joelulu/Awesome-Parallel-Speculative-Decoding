@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "Bifocal 近远 KV、DStream 重叠草拟、FLASHLight 量化、LEND 与 DSpine2",
+    "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-31.md",
+    "items": [
+      {
+        "title": "Bifocal",
+        "summary": "用固定大小的私有环形缓存看近处，从目标 KV 直接读取筛出的远处证据。",
+        "sourceUrl": "https://arxiv.org/abs/2612.47059",
+        "methodIds": [
+          "bifocal"
+        ]
+      },
+      {
+        "title": "DStream",
+        "summary": "目标模型还在验证当前块时，就用逐层到达的隐藏特征提前草拟并修订下一块。",
+        "sourceUrl": "https://arxiv.org/abs/2612.46599",
+        "methodIds": [
+          "dstream"
+        ]
+      },
+      {
+        "title": "FLASHLight",
+        "summary": "让 W4A4 草稿量化直接对齐量化后目标的连续接受前缀，缓解块后段一致性下滑。",
+        "sourceUrl": "https://arxiv.org/abs/2612.46042",
+        "methodIds": [
+          "flashlight"
+        ]
+      },
+      {
+        "title": "LEND",
+        "summary": "固定大小的近端 KV 保留局部历史，在很少的头组内从目标缓存读稀疏远端位置。",
+        "sourceUrl": "https://arxiv.org/abs/2612.45079",
+        "methodIds": [
+          "lend"
+        ]
+      },
+      {
+        "title": "DSpine2",
+        "summary": "同时共享目标注意力 KV、延拓目标线性状态，并让草稿槽位传递 token 级信息。",
+        "sourceUrl": "https://arxiv.org/abs/2612.42290",
+        "methodIds": [
+          "dspine-2"
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "title": "TorchSpec 草稿训练、PlateauTree 昇腾验证、Uno-Half 自草拟与 DFly2",
     "archiveUrl": "https://github.com/joelulu/Awesome-Parallel-Speculative-Decoding/blob/main/daily/2026-12-28.md",

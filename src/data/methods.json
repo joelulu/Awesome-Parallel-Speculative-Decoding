@@ -6427,5 +6427,228 @@
     "importanceBasis": "正文与主要实验对照已核验",
     "pinned": false,
     "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "bifocal",
+    "name": "Bifocal",
+    "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+    "dateLabel": "2026-12-29",
+    "affiliation": "Meituan LongCat Team",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash",
+      "HiDraft",
+      "DFly2",
+      "长上下文",
+      "近端私有 KV",
+      "远端共享 KV"
+    ],
+    "summary": "用固定大小的私有环形缓存看近处，从目标 KV 直接读取筛出的远处证据。",
+    "problem": "全量草稿 KV 会挤占并发容量，滑窗又会截断远端证据；独立的近远 KV 在 GQA 共享 softmax 时还可能失衡。",
+    "solution": "用一个目标层无参数筛选远端 KV。MLA 版近远共用压缩布局，GQA 的 Anchor 版在目标 KV 基底上学习近端残差，使两者对齐。",
+    "reason": "表 2 的 Qwen3-8B 在 128K 下，私有草稿 KV 从 DFlash 的 2.50 GiB 降至 10.31 MiB。五项基准平均接受长度为 2.65，DFlash 为 2.37、HiDraft 为 2.59。纳入长上下文草稿路线。",
+    "date": "2026-12-29",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.47059",
+    "sourceUrl": "https://arxiv.org/abs/2612.47059",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "dstream",
+    "name": "DStream",
+    "title": "DStream: Parallel Speculative Decoding with Streaming Target Features",
+    "dateLabel": "2026-12-29",
+    "affiliation": "AMAP / Nanjing University",
+    "category": "macro-parallel-loop",
+    "tags": [
+      "DFlash",
+      "目标隐藏状态",
+      "多次草拟",
+      "草拟验证重叠",
+      "分支打分"
+    ],
+    "summary": "目标模型还在验证当前块时，就用逐层到达的隐藏特征提前草拟并修订下一块。",
+    "problem": "DFlash 的后部位置容易掉接受率。顺序追加草稿细化会加长单轮关键路径。",
+    "solution": "重打分当前草稿，选出可能的验收结果；用中间层特征生成初稿，等更深层特征可用时修订，同一草稿器共享各阶段权重。",
+    "reason": "Qwen3-4B／8B 的七项基准、块长 32 下，28 组设置均优于 DFlash；论文平均加速最高为贪心 5.56× AR、随机采样 4.14× AR。纳入草拟验证重叠方向。",
+    "date": "2026-12-29",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "post_train_only",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.46599",
+    "sourceUrl": "https://arxiv.org/abs/2612.46599",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "flashlight",
+    "name": "FLASHLight",
+    "title": "FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding",
+    "dateLabel": "2026-12-29",
+    "affiliation": "Sungkyunkwan University",
+    "category": "draft-architecture",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "W4A4",
+      "量化校准",
+      "连续接受前缀"
+    ],
+    "summary": "让 W4A4 草稿量化直接对齐量化后目标的连续接受前缀，缓解块后段一致性下滑。",
+    "problem": "低比特目标缩短验证后，草稿成为明显开销；只补偿逐 token 的量化误差可能损伤连续接受前缀。",
+    "solution": "冻结模型权重，先校准特征接口，再以量化目标作为参考选择草稿旋转基，用前缀耦合的分布重叠目标优化。",
+    "reason": "在 RTX 4090、单请求贪心和同一 W4A4 目标下，较 16 位草稿端到端吞吐高 36.2–36.7%，保留 99.0–100.2% 的接受长度。纳入面向验收的量化校准路线。",
+    "date": "2026-12-29",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "light_calibration",
+      "losslessness": "strict_lossless",
+      "regimes": [],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": []
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.46042",
+    "sourceUrl": "https://arxiv.org/abs/2612.46042",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "lend",
+    "name": "LEND",
+    "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+    "dateLabel": "2026-12-28",
+    "affiliation": "TU Darmstadt",
+    "category": "long-context-memory",
+    "tags": [
+      "DFlash",
+      "DSpark",
+      "LongSpark",
+      "目标 KV",
+      "远端检索",
+      "超长上下文"
+    ],
+    "summary": "固定大小的近端 KV 保留局部历史，在很少的头组内从目标缓存读稀疏远端位置。",
+    "problem": "全历史草稿 KV 随长度增长，纯滑窗忽略远端上下文。给所有头都拉远端也会增加读写成本。",
+    "solution": "组合已训练的近端注意力与特殊远端读取头组，用目标注意力信号筛选历史位置。近端缓存保持固定，远端从目标缓存读取。",
+    "reason": "Qwen3.5-4B 的 20 组 32K–1M 任务，LendSpark 平均接受 4.91 token／轮，普通 DSpark 为 1.87，长上下文训练对照为 3.73。纳入超长上下文方向；仍需目标本身支持对应长度。",
+    "date": "2026-12-28",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context"
+      ],
+      "mechanisms": [],
+      "backbones": [],
+      "engineering": [
+        "sglang",
+        "code_open"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.45079",
+    "sourceUrl": "https://arxiv.org/abs/2612.45079",
+    "code": [
+      {
+        "repo": "TUDa-HWAI/LEND",
+        "url": "https://github.com/TUDa-HWAI/LEND",
+        "kind": "official",
+        "availability": "available",
+        "evidenceUrl": "https://github.com/TUDa-HWAI/LEND",
+        "checkedAt": "2026-12-31"
+      }
+    ],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "dspine-2",
+    "name": "DSpine2",
+    "title": "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation",
+    "dateLabel": "2026-12-25",
+    "affiliation": "Tencent / Shanghai Jiao Tong University",
+    "category": "draft-architecture",
+    "tags": [
+      "DSpine",
+      "DFly2",
+      "DFlash2",
+      "混合模型",
+      "GDN 循环状态",
+      "共享目标 KV",
+      "Token Spine"
+    ],
+    "summary": "同时共享目标注意力 KV、延拓目标线性状态，并让草稿槽位传递 token 级信息。",
+    "problem": "只读目标注意力缓存会漏掉混合架构写进线性状态的上下文。块内低秩表示也可能抹去 token 身份。",
+    "solution": "双路径分别读取目标注意力缓存和延拓循环状态。Token Spine 在上层 FFN 前传递原生嵌入空间中的稀疏 token 期望，再做融合读出。",
+    "reason": "表 3 的匹配训练中，Qwen4-35B-A3B 八项贪心平均接受长度为 4.249；DFly2 为 4.016、DSpine1 为 3.952。纳入混合状态与块内协同方向。",
+    "date": "2026-12-25",
+    "anchor": false,
+    "facets": {
+      "trainingCost": "train_from_scratch",
+      "losslessness": "strict_lossless",
+      "regimes": [
+        "long_context",
+        "high_concurrency"
+      ],
+      "mechanisms": [
+        "no_draft_kv"
+      ],
+      "backbones": [],
+      "engineering": [
+        "sglang"
+      ]
+    },
+    "paperUrl": "https://arxiv.org/abs/2612.42290",
+    "sourceUrl": "https://arxiv.org/abs/2612.42290",
+    "code": [],
+    "status": "verified",
+    "citationStatus": "confirmed",
+    "benchmarkReview": "verified",
+    "importance": 4,
+    "importanceBasis": "正文与主要实验对照已核验",
+    "pinned": false,
+    "updatedAt": "2026-12-31"
   }
 ]

@@ -13,7 +13,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 <img src="assets/atlas-globe.png" width="880" alt="DFlash Atlas 星际图：按研究主线组织的方法围绕 DFlash 中心，按五大类与十二细分方向着色，虚线表示已核验的研究关系">
 </a>
 
-138 个方法 · 170 条已核验关系 · 146 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-28
+143 个方法 · 180 条已核验关系 · 151 组基准对照 · 5 大类 12+1 细分方向 · 42 条工程雷达 PR/Issue · 数据更新至 2026-12-31
 
 每个节点都带证据等级：**实心 = 已核验，空心 = 论文身份或实验数字尚未二次核对**。不确定的条目不藏起来，但也不假装确定。
 
@@ -47,11 +47,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="draft-generation"></div>
 
-## 📘 草稿怎么生成 (58)
+## 📘 草稿怎么生成 (60)
 
 <div id="draft-architecture"></div>
 
-### 草稿器结构与特征注入 · Draft Architecture (16)
+### 草稿器结构与特征注入 · Draft Architecture (18)
 
 > 改并行草稿器骨干、宽度或目标隐藏层特征注入，提升单次前向的草稿上限
 
@@ -73,6 +73,8 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.12 | [**DraftPort**] Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding (@HKUST) | 通过小规模特征校准，把现成 DFlash 草稿器迁移到其他目标模型和分词器。 | [[paper]](https://arxiv.org/abs/2612.39087) | — |
 | 2026.12 | [**DASH**] DASH: Drafting from Activations and State of Hybrids (@Celeris) | 同时读目标激活和 GDN 循环状态，并把拒绝位置的目标隐藏状态带入下一轮。 | [[paper]](https://arxiv.org/abs/2612.38234) | — |
 | 2026.12 | [**Uno-Half**] Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B (@Celeris) | 把 Uno 自草拟适配到 GDN 混合模型，再把草稿侧计算裁到半深度。 | [[paper]](https://arxiv.org/abs/2612.33910) | [[code]](https://github.com/ai-celeris/vllm-uno) |
+| 2026.12 | [**FLASHLight**] FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding (@Sungkyunkwan University) | 让 W4A4 草稿量化直接对齐量化后目标的连续接受前缀，缓解块后段一致性下滑。 | [[paper]](https://arxiv.org/abs/2612.46042) | — |
+| 2026.12 | [**DSpine2**] DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation (@Tencent / Shanghai Jiao Tong University) | 同时共享目标注意力 KV、延拓目标线性状态，并让草稿槽位传递 token 级信息。 | [[paper]](https://arxiv.org/abs/2612.42290) | — |
 
 <div id="intra-block-causality"></div>
 
@@ -188,7 +190,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="cross-round-loop"></div>
 
-## 📕 跨轮复用与循环 (13)
+## 📕 跨轮复用与循环 (14)
 
 <div id="rejected-state-reuse"></div>
 
@@ -206,7 +208,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="macro-parallel-loop"></div>
 
-### 多轮循环与边验边猜 · Multi-round & Overlap (8)
+### 多轮循环与边验边猜 · Multi-round & Overlap (9)
 
 > 在验证前连续多轮起草或把下一块草拟与当前验证异步重叠，把草稿器移出关键路径
 
@@ -220,10 +222,11 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.11 | [**PaPaSpec** ★] Parallel-Parallel Speculative Decoding (@IBM) | 在验证上一块时启动下一块草拟，逐层吸收刚计算出的 target latent。 | [[paper]](https://arxiv.org/abs/2611.37439) | — |
 | 2026.12 | [**HeadStart**] Verifier-Guided Parallel Drafting for Speculative Decoding (@Georgia Tech) | 验证尚未完成时预测拒绝位置和纠正 token，提前起草最可能被复用的下一块。 | [[paper]](https://arxiv.org/abs/2612.06227) | — |
 | 2026.12 | [**FuseSpec**] FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding (@NVIDIA / Cornell Tech) | 在同一次目标前向中精确验证当前块，并沿少数可能接受的前缀预草拟下一块。 | [[paper]](https://arxiv.org/abs/2612.37709) | — |
+| 2026.12 | [**DStream**] DStream: Parallel Speculative Decoding with Streaming Target Features (@AMAP / Nanjing University) | 目标模型还在验证当前块时，就用逐层到达的隐藏特征提前草拟并修订下一块。 | [[paper]](https://arxiv.org/abs/2612.46599) | — |
 
 <div id="budget-memory"></div>
 
-## 📗 长度调度与显存 (25)
+## 📗 长度调度与显存 (27)
 
 <div id="dynamic-budgeting"></div>
 
@@ -251,7 +254,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 <div id="long-context-memory"></div>
 
-### 长上下文与去草稿 KV · Long Context & No-KV (10)
+### 长上下文与去草稿 KV · Long Context & No-KV (12)
 
 > 去掉独立草稿 KV 或将草稿注意力收窄为固定成本窗口，解决超长上下文稀释与显存膨胀
 
@@ -267,6 +270,8 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 | 2026.12 | [**HiDraft**] Long Context Speculative Decoding with Hierarchical Drafter KV (@阳明交大) | 用目标验证层的注意力选择远端草稿 KV 页，在 GPU 滑窗预算内恢复远距证据。 | [[paper]](https://arxiv.org/abs/2612.14420) | [[code]](https://github.com/sharar-project/HiDraft) |
 | 2026.12 | [**DSparse**] DSparse: A Block Diffusion Drafter with Block-Shared Sparse Attention (@南京大学) | 让整块候选共享同一组动态选出的历史 KV，减少长前缀下的草拟读带宽。 | [[paper]](https://arxiv.org/abs/2612.19852) | — |
 | 2026.11 | [**DFly2**] DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity (@Tencent) | 草稿层同时复用目标稀疏注意力的 KV 与索引器选定位置，省掉独立草稿 KV。 | [[paper]](https://arxiv.org/abs/2611.34776) | [[code]](https://github.com/Tencent/AngelSpec) |
+| 2026.12 | [**Bifocal**] Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding (@Meituan LongCat Team) | 用固定大小的私有环形缓存看近处，从目标 KV 直接读取筛出的远处证据。 | [[paper]](https://arxiv.org/abs/2612.47059) | — |
+| 2026.12 | [**LEND**] LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader (@TU Darmstadt) | 固定大小的近端 KV 保留局部历史，在很少的头组内从目标缓存读稀疏远端位置。 | [[paper]](https://arxiv.org/abs/2612.45079) | [[code]](https://github.com/TUDa-HWAI/LEND) |
 
 <div id="special-multimodal"></div>
 
@@ -341,6 +346,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 日期 | 方法 | 它解决的问题 |
 |---|---|---|
+| 12-31 | [Bifocal、DStream、FLASHLight、LEND 与 DSpine2](daily/2026-12-31.md) | 长上下文草稿缓存、重叠草拟与量化保前缀 |
 | 12-28 | [TorchSpec、PlateauTree、Uno-Half 与 DFly2](daily/2026-12-28.md) | 长序列训练、昇腾树验证、混合自草拟与索引复用 |
 | 12-25 | [DraftPort、PASTree、DASH、FuseSpec 与 2DSD](daily/2026-12-25.md) | 草稿迁移、条件选树、混合状态融合与并行验证 |
 | 12-22 | [SparseDFlash、DraftBridge、SoloSpec 与 SGLang](daily/2026-12-22.md) | 长视频动态检索、神经草稿续写、跨轮预测复用 |
@@ -362,7 +368,7 @@ DFlash（Block Diffusion for Flash Speculative Decoding）之后，并行投机�
 
 | 路径 | 内容 |
 |---|---|
-| `src/data/` | 唯一数据源：138 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、175 条关系、146 组基准对照、48 篇日报、42 条工程雷达 PR/Issue |
+| `src/data/` | 唯一数据源：143 个方法（含 6 组正交 facets、第一单位与标杆标记）、5 大类 12+1 子类、185 条关系、151 组基准对照、49 篇日报、42 条工程雷达 PR/Issue |
 | `src/` | 站点实现（React 19 + Vite 7，方法全景思维导图 + 方向总览对比表 / 星球关系图 / 平行时间线 / 工程雷达四视图工作台） |
 | `daily/` | 每日简报原始记录，含当日的路线判断 |
 | `engineering/` | 工程雷达：vLLM、Speculators、SGLang、SpecForge、TensorRT-LLM 的 PR 与 Issue |

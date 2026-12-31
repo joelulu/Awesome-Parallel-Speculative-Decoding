@@ -2265,5 +2265,112 @@
     "pdfUrl": "https://arxiv.org/pdf/2611.34776v1",
     "thumbnail": "papers/dfly-2.jpg",
     "fetchedAt": "2026-12-28"
+  },
+  "bifocal": {
+    "sourceUrl": "https://arxiv.org/abs/2612.47059",
+    "status": "fetched",
+    "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+    "authors": [
+      "Jikai Wang",
+      "Mingliang Zhang",
+      "Haolin Chu",
+      "Zixv Jiang",
+      "Tianyu Liu",
+      "Jiacheng Li",
+      "Jianchao Tan",
+      "Fengcun Li",
+      "Jiaqi Zhang",
+      "Kefeng Zhang",
+      "Yuchen Xie",
+      "Xunliang Cai"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.47059v1",
+    "thumbnail": "papers/bifocal.jpg",
+    "fetchedAt": "2026-12-31"
+  },
+  "dstream": {
+    "sourceUrl": "https://arxiv.org/abs/2612.46599",
+    "status": "fetched",
+    "title": "DStream: Parallel Speculative Decoding with Streaming Target Features",
+    "authors": [
+      "Jinwei Gan",
+      "Zhihao Chen",
+      "Yong Wang",
+      "Zifeng Cheng",
+      "Dunyao Xue",
+      "Zhiwei Jiang",
+      "Qing Gu",
+      "Xiangxiang Chu"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.46599v1",
+    "thumbnail": "papers/dstream.jpg",
+    "fetchedAt": "2026-12-31"
+  },
+  "flashlight": {
+    "sourceUrl": "https://arxiv.org/abs/2612.46042",
+    "status": "fetched",
+    "title": "FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding",
+    "authors": [
+      "Taehyun An",
+      "Dongkun Shin"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.46042v1",
+    "thumbnail": "papers/flashlight.jpg",
+    "fetchedAt": "2026-12-31"
+  },
+  "lend": {
+    "sourceUrl": "https://arxiv.org/abs/2612.45079",
+    "status": "fetched",
+    "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+    "authors": [
+      "Xiaolin Lin",
+      "Jingcun Wang",
+      "Kai-Chiang Wu",
+      "Bing Li",
+      "Grace Li Zhang"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.45079v1",
+    "thumbnail": "papers/lend.jpg",
+    "fetchedAt": "2026-12-31"
+  },
+  "dspine-2": {
+    "sourceUrl": "https://arxiv.org/abs/2612.42290",
+    "status": "fetched",
+    "title": "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation",
+    "authors": [
+      "Haohui Zhang",
+      "Keyu Chen",
+      "Bo Ke",
+      "Yuchen Shi",
+      "Jianfeng He",
+      "Dahu Feng",
+      "Wei Wen",
+      "Di Yin",
+      "Bo Jiang",
+      "Ruizhi Qiao",
+      "Zhifeng Shen",
+      "Wensheng Lu",
+      "Taian Guo",
+      "Longhui Zhang",
+      "Qiang Liu",
+      "Jiahao Wang",
+      "Shuhao Chen",
+      "Zhenglei Zhou",
+      "Xinpeng Zhang",
+      "Junru Lu",
+      "Lingfeng Qiao",
+      "Zihan Xu",
+      "Mengdan Zhang",
+      "Peixian Chen",
+      "Sihan Liu",
+      "Pengcheng Yang",
+      "Xiaoqian Ma",
+      "Ke Li",
+      "Weibo Gu",
+      "Fan Ye"
+    ],
+    "pdfUrl": "https://arxiv.org/pdf/2612.42290v1",
+    "thumbnail": "papers/dspine-2.jpg",
+    "fetchedAt": "2026-12-31"
   }
 }

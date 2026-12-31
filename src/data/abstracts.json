@@ -826,5 +826,35 @@
     "kind": "translated-summary",
     "translatedAt": "2026-12-28",
     "text": "DFly2 将目标稀疏层已选出的历史位置及对应 KV 直接用作草稿注意力上下文。这样既可读取远处证据，也避免给草稿另建缓存或再运行一套索引器。论文对 DeepSeek、GLM 和混元三种目标评估接受长度，在 DS-V4.1-Flash 上进行并发吞吐扫测。"
+  },
+  "bifocal": {
+    "sourceUrl": "https://arxiv.org/abs/2612.47059",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-31",
+    "text": "Bifocal 把有限大小的私有近端历史与从目标读取的远端证据结合起来。对于 GQA，Anchor 版本让近端状态以目标 KV 为基底通过残差学习，缓解近远特征不对齐。论文在 MLA 和 GQA 目标上比较接受长度、私有状态和并发效率。"
+  },
+  "dstream": {
+    "sourceUrl": "https://arxiv.org/abs/2612.46599",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-31",
+    "text": "DStream 利用目标验证过程中逐步就绪的层特征，对候选验收分支预先起草，再用更深信息改写。多次草拟与一次验证重叠，减少在关键路径上额外付出的细化开销。论文实测包括贪心与随机采样。"
+  },
+  "flashlight": {
+    "sourceUrl": "https://arxiv.org/abs/2612.46042",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-31",
+    "text": "FLASHLight 专门针对 DFlash 和 DSpark 草稿在低比特下的后缀退化。方法先校准量化敏感接口，再优化低比特草稿基底以保留目标可接受的前缀。精确验证针对实际部署的量化目标。"
+  },
+  "lend": {
+    "sourceUrl": "https://arxiv.org/abs/2612.45079",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-31",
+    "text": "LEND 用有限近端窗口承载局部信息，再用少量头组借用目标缓存中的远距证据。论文以 LendFlash 和 LendSpark 验证这套设计在仅用短上下文训练后，仍能在大幅扩展的上下文长度保持接受率。"
+  },
+  "dspine-2": {
+    "sourceUrl": "https://arxiv.org/abs/2612.42290",
+    "kind": "translated-summary",
+    "translatedAt": "2026-12-31",
+    "text": "DSpine2 针对同时具备线性状态及注意力缓存的目标架构，以双路径承载两类上下文，并用层间 token 传播提高块内一致性。对比覆盖三种目标架构及匹配训练的 SWA、共享 KV 草稿。"
   }
 }

@@ -1398,5 +1398,85 @@
     "status": "verified",
     "evidenceUrl": "https://arxiv.org/pdf/2611.34776v1#page=8",
     "note": "论文对比另建草稿 KV 的并行草稿器与复用目标稀疏 KV 的方案。"
+  },
+  {
+    "source": "dflash",
+    "target": "bifocal",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.47059v1#page=6",
+    "note": "全私有 KV 对照。"
+  },
+  {
+    "source": "hidraft",
+    "target": "bifocal",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.47059v1#page=6",
+    "note": "检索保留私有草稿 KV 的对照。"
+  },
+  {
+    "source": "dfly-2",
+    "target": "bifocal",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.47059v1#page=6",
+    "note": "目标共享 KV 对照。"
+  },
+  {
+    "source": "dflash",
+    "target": "dstream",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.46599v1#page=7",
+    "note": "块长 32 的同设置对照，DStream 额外重叠多阶段草拟。"
+  },
+  {
+    "source": "dflash",
+    "target": "flashlight",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.46042v1#page=9",
+    "note": "在统一量化目标下校准低比特草稿。"
+  },
+  {
+    "source": "dspark",
+    "target": "flashlight",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.46042v1#page=9",
+    "note": "在统一量化目标下校准低比特草稿。"
+  },
+  {
+    "source": "dflash",
+    "target": "lend",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.45079v1#page=6",
+    "note": "论文将此草稿改为近端窗口与远端共享组合。"
+  },
+  {
+    "source": "dspark",
+    "target": "lend",
+    "type": "combines",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.45079v1#page=6",
+    "note": "论文将此草稿改为近端窗口与远端共享组合。"
+  },
+  {
+    "source": "dspine",
+    "target": "dspine-2",
+    "type": "extends",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.42290v1#page=10",
+    "note": "对比第一代 DSpine，新增共享注意力和线性状态双路径及 token 空间脊柱。"
+  },
+  {
+    "source": "dfly-2",
+    "target": "dspine-2",
+    "type": "related",
+    "status": "verified",
+    "evidenceUrl": "https://arxiv.org/pdf/2612.42290v1#page=10",
+    "note": "同数据对照共享 KV 草稿，DSpine2 另用目标线性状态。"
   }
 ]
